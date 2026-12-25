@@ -13,6 +13,16 @@ A clean, zero-build-step showcase bringing together **self-contained HTML5/Tailw
 
 ---
 
+## VS Code Extensions (Free & Zero-Dependency)
+
+| Extension | Description | Repo |
+| --- | --- | --- |
+| **Tailwind Class Organizer** | Sort & deduplicate Tailwind classes (`Ctrl+Alt+T`), usage analyzer, live status bar count, optional sort-on-save | [GitHub](https://github.com/kadammahesh1804-creator/vscode-tailwind-class-organizer) |
+| **Clean Console & TODO Hunter** | Highlight, comment out, or remove debug logs & summarize `TODO`/`FIXME` comments (`Ctrl+Alt+C`) | [GitHub](https://github.com/kadammahesh1804-creator/vscode-clean-console-hunter) |
+| **Quick Boilerplate & Snippet Smith** | Template Quick Pick (`Ctrl+Alt+B`), HTML5+Tailwind starter, accessible modal/navbar, README generator & snippets | [GitHub](https://github.com/kadammahesh1804-creator/vscode-quick-boilerplate-smith) |
+
+---
+
 ## Self-Contained Zero-Build Projects (Built in This Repo)
 
 | # | Project | Category | Tech Stack | Live Demo | Notes |

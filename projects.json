@@ -1,5 +1,59 @@
 [
   {
+    "title": "Tailwind Class Organizer (VS Code Extension)",
+    "slug": "vscode-tailwind-class-organizer",
+    "date": "2026-12-25",
+    "category": "VS Code Extensions",
+    "summary": "Free zero-dependency VS Code extension that sorts & deduplicates Tailwind CSS classes (Ctrl+Alt+T), tracks token counts in the status bar, analyzes class usage, and optionally sorts on save.",
+    "tech": [
+      "JavaScript",
+      "VS Code API",
+      "Tailwind CSS",
+      "MIT License"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/vscode-tailwind-class-organizer",
+    "accent": "#06B6D4",
+    "featured": true,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "Clean Console & TODO Hunter (VS Code Extension)",
+    "slug": "vscode-clean-console-hunter",
+    "date": "2026-12-25",
+    "category": "VS Code Extensions",
+    "summary": "Free zero-dependency VS Code extension that highlights console.log/debugger lines, displays a live status bar warning badge, comments/removes debug logs safely, and summarizes TODO/FIXME comments.",
+    "tech": [
+      "JavaScript",
+      "VS Code API",
+      "Developer Tooling",
+      "MIT License"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/vscode-clean-console-hunter",
+    "accent": "#F59E0B",
+    "featured": true,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "Quick Boilerplate & Snippet Smith (VS Code Extension)",
+    "slug": "vscode-quick-boilerplate-smith",
+    "date": "2026-12-25",
+    "category": "VS Code Extensions",
+    "summary": "Free zero-dependency VS Code extension with a Quick Pick template menu (Ctrl+Alt+B), HTML5+Tailwind starter, accessible modal/navbar, async fetch/localStorage helpers, README generator, and snippets.",
+    "tech": [
+      "JavaScript",
+      "VS Code API",
+      "Snippets",
+      "MIT License"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/vscode-quick-boilerplate-smith",
+    "accent": "#10B981",
+    "featured": true,
+    "external": true,
+    "source": "github"
+  },
+  {
     "title": "teenage engineering — Vector-Animated Showcase",
     "slug": "teenage-engineering-studio",
     "date": "2026-12-25",
