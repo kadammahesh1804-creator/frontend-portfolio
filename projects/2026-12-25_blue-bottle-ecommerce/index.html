@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Bottle Coffee — Specialty Roaster Storefront (Portfolio Concept)</title>
+  <meta
+    name="description"
+    content="Interactive specialty coffee e-commerce storefront inspired by Blue Bottle Coffee with real publicly listed blends, tasting notes, cafe locations, grind options, subscription toggle, and persistent shopping bag."
+  />
+
+  <!-- Apply saved or system color theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bottle: '#01A1DD',
+            'bottle-dark': '#0082B3',
+            cream: '#FAFAF7',
+            espresso: '#151412'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    :focus-visible {
+      outline: 2px solid #01A1DD;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-espresso dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased selection:bg-bottle selection:text-white min-h-screen flex flex-col">
+  <a
+    href="#catalog"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-bottle focus:text-white focus:text-sm focus:font-medium focus:rounded"
+  >
+    Skip to coffee catalog
+  </a>
+
+  <!-- Announcement Bar -->
+  <div class="bg-espresso text-cream dark:bg-bottle dark:text-white text-[11px] sm:text-xs font-mono tracking-wide text-center py-2 px-4">
+    Free US shipping on orders $50+ &middot; Demo code <span class="underline underline-offset-2 font-semibold">WELCOME10</span> for 10% off &middot; Unofficial portfolio concept
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-cream/95 dark:bg-neutral-950/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Blue Bottle Coffee concept home">
+          <!-- Minimal geometric bottle silhouette SVG -->
+          <svg class="w-5 h-7 text-bottle shrink-0" viewBox="0 0 24 36" fill="currentColor" aria-hidden="true">
+            <rect x="9" y="1" width="6" height="3" rx="1" />
+            <path d="M9.5 4h5v5.5c0 1.4.8 2.6 2 3.5C18.5 14.5 20 16.9 20 20v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V20c0-3.1 1.5-5.5 3.5-7 1.2-.9 2-2.1 2-3.5V4z" />
+          </svg>
+          <span class="font-semibold tracking-tight text-sm sm:text-base uppercase">Blue Bottle</span>
+        </a>
+
+        <span class="hidden sm:inline-block h-4 w-px bg-neutral-300 dark:bg-neutral-700" aria-hidden="true"></span>
+        <a href="../../index.html" class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-neutral-500 hover:text-espresso dark:text-neutral-400 dark:hover:text-white transition-colors">
+          &larr; Portfolio
+        </a>
+      </div>
+
+      <nav aria-label="Store navigation" class="flex items-center gap-3 sm:gap-6">
+        <a href="#catalog" class="hidden md:inline-block text-sm text-neutral-600 hover:text-espresso dark:text-neutral-400 dark:hover:text-white transition-colors">Shop</a>
+        <a href="#story" class="hidden md:inline-block text-sm text-neutral-600 hover:text-espresso dark:text-neutral-400 dark:hover:text-white transition-colors">Our Story</a>
+        <a href="#cafes" class="hidden md:inline-block text-sm text-neutral-600 hover:text-espresso dark:text-neutral-400 dark:hover:text-white transition-colors">Cafes</a>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-9 h-9 inline-flex items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-espresso dark:hover:border-white transition-colors"
+        >
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="openCartBtn"
+          type="button"
+          aria-label="Open shopping bag"
+          aria-haspopup="dialog"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-espresso text-cream dark:bg-white dark:text-espresso text-xs font-mono font-medium hover:opacity-90 transition-opacity"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-bottle text-white text-[10px] font-bold tabular-nums">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Editorial Hero -->
+    <section class="border-b border-neutral-200 dark:border-neutral-800">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 px-4 sm:px-6 lg:px-12 py-14 sm:py-20 lg:py-24 flex flex-col justify-center">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-bottle mb-4">
+            Oakland, CA &middot; Est. 2002
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-espresso dark:text-white">
+            Freshly roasted blends, brewed with quiet precision.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
+            Explore signature whole bean coffees, house espresso, craft matcha, and pour-over essentials —
+            featuring publicly listed US retail pricing and tasting notes inspired by W. James Freeman&rsquo;s
+            Oakland roastery.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#catalog"
+              class="inline-flex items-center gap-2 px-6 py-3 bg-bottle hover:bg-bottle-dark text-white text-sm font-medium rounded-full transition-colors"
+            >
+              Shop Signature Coffee
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a
+              href="#cafes"
+              class="inline-flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white text-sm font-medium rounded-full transition-colors"
+            >
+              Explore Global Cafes
+            </a>
+          </div>
+
+          <dl class="mt-10 pt-8 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-3 gap-4 max-w-md">
+            <div>
+              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Founded</dt>
+              <dd class="mt-1 text-lg font-semibold tabular-nums">2002</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Origin</dt>
+              <dd class="mt-1 text-lg font-semibold">Oakland</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Cafes</dt>
+              <dd class="mt-1 text-lg font-semibold tabular-nums">150+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-[580px] bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80"
+            alt="Minimalist sunlit specialty coffee cafe interior and espresso bar"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute bottom-5 left-5 right-5 sm:right-auto sm:max-w-xs bg-cream/95 dark:bg-neutral-950/90 backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 p-4 rounded">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-bottle">Featured Espresso</p>
+            <p class="mt-1 text-sm font-semibold">Hayes Valley Espresso &mdash; $22.00</p>
+            <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Baking chocolate, orange zest, brown sugar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Catalog -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-bottle mb-2">Roastery Shop</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Signature Coffees &amp; Essentials</h2>
+          <p id="catalogStatus" class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400" aria-live="polite">
+            Showing all 9 items
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <label for="searchInput" class="sr-only">Search coffees</label>
+            <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search blend or note..."
+              class="w-full h-10 pl-9 pr-3 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-full focus:border-bottle transition-colors"
+            />
+          </div>
+
+          <select
+            id="sortSelect"
+            aria-label="Sort products"
+            class="h-10 px-4 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded-full focus:border-bottle transition-colors"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 py-6" role="group" aria-label="Filter by product category"></div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10"></div>
+    </section>
+
+    <!-- Brand Story Split -->
+    <section id="story" class="border-y border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/50">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-6 aspect-[4/3] lg:aspect-auto lg:min-h-[460px] bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80"
+            alt="Roasted specialty coffee beans and warm artisanal brewing setup"
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="lg:col-span-6 px-4 sm:px-6 lg:px-14 py-14 sm:py-20 flex flex-col justify-center">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-bottle mb-3">Our Origins</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight leading-tight">
+            From a 170-sq-ft garage to Tokyo&rsquo;s kissaten tradition.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            In 2002, freelance musician W. James Freeman began roasting micro-batches in Oakland, California,
+            naming the venture after Central Europe&rsquo;s first coffee house established in Vienna in 1683.
+            Inspired by the hospitality and precision of Japanese kissaten cafes, Blue Bottle opened its first
+            international roastery in Kiyosumi-Shirakawa, Tokyo in February 2015.
+          </p>
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="border-l-2 border-bottle pl-4">
+              <p class="font-semibold">Micro-batch craft</p>
+              <p class="mt-0.5 text-neutral-600 dark:text-neutral-400">Built on peak freshness and single-origin clarity.</p>
+            </div>
+            <div class="border-l-2 border-bottle pl-4">
+              <p class="font-semibold">Architectural cafes</p>
+              <p class="mt-0.5 text-neutral-600 dark:text-neutral-400">From a Hayes Valley kiosk to a century-old Kyoto machiya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Cafe Locations Explorer -->
+    <section id="cafes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-bottle mb-2">Global Presence</p>
+          <h2 class="font-serif text-3xl sm:text-4xl tracking-tight">Iconic Cafe Destinations</h2>
+        </div>
+        <div id="cityTabs" class="flex flex-wrap gap-2" role="group" aria-label="Select cafe city"></div>
+      </div>
+
+      <div id="cafeCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-6 text-bottle" viewBox="0 0 24 36" fill="currentColor" aria-hidden="true">
+            <rect x="9" y="1" width="6" height="3" rx="1" />
+            <path d="M9.5 4h5v5.5c0 1.4.8 2.6 2 3.5C18.5 14.5 20 16.9 20 20v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V20c0-3.1 1.5-5.5 3.5-7 1.2-.9 2-2.1 2-3.5V4z" />
+          </svg>
+          <span class="font-semibold tracking-tight uppercase text-sm">Blue Bottle Coffee &mdash; Concept</span>
+        </div>
+        <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
+          Unofficial frontend portfolio concept built with publicly documented product/cafe facts and Unsplash photography.
+          Not affiliated with or endorsed by Blue Bottle Coffee, Inc. No real orders or payments are processed.
+        </p>
+      </div>
+      <div class="flex items-center gap-5 text-xs font-mono text-neutral-500 dark:text-neutral-400 shrink-0">
+        <a href="./README.md" class="hover:text-espresso dark:hover:text-white transition-colors">README</a>
+        <a href="../../index.html" class="hover:text-espresso dark:hover:text-white transition-colors">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Quick-View Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div id="pmBackdrop" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-cream dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-[90vh] overflow-y-auto">
+      <div class="aspect-[4/3] md:aspect-auto bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
+        <img id="pmImg" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 flex flex-col">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p id="pmMeta" class="font-mono text-[11px] uppercase tracking-wider text-bottle"></p>
+            <h3 id="pmTitle" class="mt-1 font-serif text-2xl leading-snug"></h3>
+          </div>
+          <button id="pmClose" type="button" aria-label="Close product modal" class="w-8 h-8 inline-flex items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <p id="pmNotes" class="mt-2 text-xs font-mono text-neutral-500 dark:text-neutral-400"></p>
+        <p id="pmDesc" class="mt-3 text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed"></p>
+
+        <div id="pmRoastWrap" class="mt-4">
+          <div class="flex justify-between text-[11px] font-mono text-neutral-500 mb-1">
+            <span>Roast Profile</span>
+            <span id="pmRoastLabel"></span>
+          </div>
+          <div class="h-1.5 w-full bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+            <div id="pmRoastBar" class="h-full bg-espresso dark:bg-bottle rounded-full transition-all"></div>
+          </div>
+        </div>
+
+        <div id="pmGrindWrap" class="mt-4">
+          <label for="pmGrind" class="block text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Grind Style</label>
+          <select id="pmGrind" class="w-full h-10 px-3 text-sm bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded">
+            <option value="Whole Bean">Whole Bean</option>
+            <option value="Pour Over">Pour Over</option>
+            <option value="Espresso">Espresso</option>
+            <option value="French Press">French Press</option>
+          </select>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <button id="pmOneTime" type="button" aria-pressed="true" class="py-2 px-3 text-xs font-medium border rounded transition-colors">
+            One-time
+          </button>
+          <button id="pmSubscribe" type="button" aria-pressed="false" class="py-2 px-3 text-xs font-medium border rounded transition-colors">
+            Subscribe (-15%)
+          </button>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between gap-3">
+          <div class="flex items-center border border-neutral-300 dark:border-neutral-700 rounded-full">
+            <button id="pmQtyMinus" type="button" aria-label="Decrease quantity" class="w-9 h-9 text-base">&minus;</button>
+            <span id="pmQty" class="w-8 text-center text-sm font-mono tabular-nums">1</span>
+            <button id="pmQtyPlus" type="button" aria-label="Increase quantity" class="w-9 h-9 text-base">+</button>
+          </div>
+          <button id="pmAddBtn" type="button" class="flex-1 py-2.5 px-4 bg-bottle hover:bg-bottle-dark text-white text-sm font-medium rounded-full transition-colors tabular-nums">
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Bag Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div id="cartBackdrop" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-md bg-cream dark:bg-neutral-950 border-l border-neutral-200 dark:border-neutral-800 h-full flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+        <div>
+          <h3 id="cartTitle" class="font-serif text-xl">Your Bag</h3>
+          <p id="cartShippingText" class="text-xs font-mono text-neutral-500 mt-0.5"></p>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Close shopping bag" class="w-8 h-8 inline-flex items-center justify-center rounded-full border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Free shipping progress bar -->
+      <div class="px-6 py-2.5 bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
+        <div class="h-1.5 w-full bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
+          <div id="shippingBar" class="h-full bg-bottle rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-neutral-200 dark:divide-neutral-800"></div>
+
+      <div class="px-6 py-5 border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 space-y-4">
+        <div class="flex gap-2">
+          <label for="promoInput" class="sr-only">Promo code</label>
+          <input id="promoInput" type="text" placeholder="Promo code (WELCOME10)" class="flex-1 h-9 px-3 text-xs font-mono bg-cream dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded uppercase" />
+          <button id="applyPromoBtn" type="button" class="px-4 h-9 text-xs font-mono font-medium border border-espresso dark:border-white rounded hover:bg-espresso hover:text-white dark:hover:bg-white dark:hover:text-espresso transition-colors">
+            Apply
+          </button>
+        </div>
+        <p id="promoFeedback" class="text-xs font-mono text-emerald-700 dark:text-emerald-400 empty:hidden" aria-live="polite"></p>
+
+        <dl class="space-y-1.5 text-sm">
+          <div class="flex justify-between">
+            <dt class="text-neutral-600 dark:text-neutral-400">Subtotal</dt>
+            <dd id="cartSubtotal" class="font-mono tabular-nums">$0.00</dd>
+          </div>
+          <div id="discountRow" class="hidden flex justify-between text-emerald-700 dark:text-emerald-400">
+            <dt>Promo (WELCOME10)</dt>
+            <dd id="cartDiscount" class="font-mono tabular-nums">-$0.00</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-neutral-600 dark:text-neutral-400">Shipping</dt>
+            <dd id="cartShipping" class="font-mono tabular-nums">$5.00</dd>
+          </div>
+          <div class="pt-2 border-t border-neutral-200 dark:border-neutral-800 flex justify-between font-semibold text-base">
+            <dt>Estimated Total</dt>
+            <dd id="cartTotal" class="font-mono tabular-nums">$0.00</dd>
+          </div>
+        </dl>
+
+        <button id="checkoutBtn" type="button" class="w-full py-3 bg-bottle hover:bg-bottle-dark disabled:opacity-40 text-white text-sm font-medium rounded-full transition-colors">
+          Demo Checkout
+        </button>
+        <p class="text-[11px] font-mono text-center text-neutral-500">Demo bag only &mdash; no payment is collected.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-espresso text-cream dark:bg-white dark:text-espresso text-xs font-mono shadow-lg opacity-0 translate-y-2 transition-all duration-200" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Theme ---
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeAria() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+      }
+      syncThemeAria();
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeAria();
+      });
+
+      // --- Real Publicly Documented Product Data (Blue Bottle Coffee US Store) ---
+      const PRODUCTS = [
+        {
+          id: 'bella-donovan',
+          name: 'Bella Donovan',
+          category: 'Blends',
+          price: 23.00,
+          size: '11 oz / 340g',
+          roast: 'Dark Roast',
+          roastLevel: 78,
+          notes: 'Raspberry · Chocolate · Molasses',
+          description: 'Comforting Moka-Java style blend anchored by natural-processed Ethiopian coffee for a jammy berry shimmer over rich chocolate.',
+          image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'Bestseller'
+        },
+        {
+          id: 'three-africas',
+          name: 'Three Africas',
+          category: 'Blends',
+          price: 23.00,
+          size: '11 oz / 340g',
+          roast: 'Light–Medium',
+          roastLevel: 42,
+          notes: 'Golden Raisin · Blueberry · Lemon Zest',
+          description: 'Signature blend combining washed and natural Ethiopian coffees with East African brightness for a crisp, fruit-forward cup.',
+          image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'Balanced'
+        },
+        {
+          id: 'giant-steps',
+          name: 'Giant Steps',
+          category: 'Blends',
+          price: 22.00,
+          size: '11 oz / 340g',
+          roast: 'Dark Roast',
+          roastLevel: 90,
+          notes: 'Cocoa · Toasted Marshmallow · Graham',
+          description: 'Blue Bottle’s boldest, deepest dark roast crafted for maximum body in drip, French press, or daily pour-over.',
+          image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'Bold'
+        },
+        {
+          id: 'hayes-valley-espresso',
+          name: 'Hayes Valley Espresso',
+          category: 'Espresso & Decaf',
+          price: 22.00,
+          size: '11 oz / 340g',
+          roast: 'Dark Espresso',
+          roastLevel: 85,
+          notes: 'Baking Chocolate · Orange Zest · Brown Sugar',
+          description: 'House espresso named after the Hayes Valley kiosk in San Francisco. Low-acid, syrupy crema built to shine straight or in milk.',
+          image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'House Espresso'
+        },
+        {
+          id: 'beta-blend',
+          name: 'Beta Blend',
+          category: 'Blends',
+          price: 22.50,
+          size: '12 oz / 340g',
+          roast: 'Medium Roast',
+          roastLevel: 58,
+          notes: 'Seasonal Harvest · Sweet · Crisp Finish',
+          description: 'A rotating seasonal expression balancing current-harvest lots into an approachable, clean everyday cup.',
+          image: 'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'Seasonal'
+        },
+        {
+          id: 'night-light-decaf',
+          name: 'Night Light Decaf',
+          category: 'Espresso & Decaf',
+          price: 23.00,
+          size: '12 oz / 340g',
+          roast: 'Medium–Dark Decaf',
+          roastLevel: 68,
+          notes: 'Caramelized Sugar · Milk Chocolate · Smooth',
+          description: 'Designed for evening brewing with gentle sweetness and rich body—minus the caffeine jolt.',
+          image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: true,
+          badge: 'Decaf'
+        },
+        {
+          id: 'craft-matcha',
+          name: 'Craft Matcha Tin',
+          category: 'Instant & Matcha',
+          price: 35.00,
+          size: 'Cafe-Quality Tin',
+          roast: 'Ceremonial Grade',
+          roastLevel: 20,
+          notes: 'Sweet Umami · Vibrant Green · Velvety',
+          description: 'Stone-milled matcha crafted for hot or iced cafe-style lattes with naturally smooth finish and deep green aroma.',
+          image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: false,
+          badge: 'Matcha'
+        },
+        {
+          id: 'craft-instant-espresso',
+          name: 'Craft Instant Espresso',
+          category: 'Instant & Matcha',
+          price: 28.00,
+          size: 'Glass Jar',
+          roast: 'Espresso Instant',
+          roastLevel: 82,
+          notes: 'Dark Cocoa · Molasses · Instant Crema',
+          description: 'Dissolves effortlessly in hot water or chilled milk to deliver a rich, velvety espresso base anywhere.',
+          image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: false,
+          badge: 'Travel Ready'
+        },
+        {
+          id: 'dripper-starter-kit',
+          name: 'Blue Bottle Dripper Kit',
+          category: 'Equipment',
+          price: 45.00,
+          size: 'Dripper + Carafe',
+          roast: 'Brew Gear',
+          roastLevel: 0,
+          notes: 'Precision Flow · Glass Carafe · Filters',
+          description: 'Flat-bottomed pour-over starter kit engineered with physicists for consistent drawdown and sweet extraction at home.',
+          image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80',
+          isCoffeeBean: false,
+          badge: 'Pour Over'
+        }
+      ];
+
+      // --- Real Cafe Locations ---
+      const CAFES = [
+        {
+          city: 'Oakland',
+          name: 'Old Oakland Cafe',
+          area: 'Old Oakland, California',
+          detail: 'Close to where W. James Freeman launched the original Blue Bottle farmers market cart in 2002.'
+        },
+        {
+          city: 'Oakland',
+          name: 'Webster Street Cafe',
+          area: 'Uptown / Jack London District',
+          detail: 'Community neighborhood hub honoring Blue Bottle’s birthplace and roasting roots.'
+        },
+        {
+          city: 'San Francisco',
+          name: 'Hayes Valley Kiosk',
+          area: 'Linden Street, San Francisco',
+          detail: 'The iconic compact cafe kiosk that inspired the global Hayes Valley Espresso blend.'
+        },
+        {
+          city: 'San Francisco',
+          name: 'Ferry Building Marketplace',
+          area: 'Embarcadero Waterfront, SF',
+          detail: 'Historic waterfront stall serving classic pour-over flights and espresso drinks.'
+        },
+        {
+          city: 'San Francisco',
+          name: 'Mint Plaza Flagship',
+          area: 'SoMa / Mint Plaza, SF',
+          detail: 'Industrial-chic flagship featuring an expansive slow-bar coffee counter.'
+        },
+        {
+          city: 'Tokyo',
+          name: 'Kiyosumi-Shirakawa Roastery',
+          area: 'Koto City, Tokyo',
+          detail: 'Opened in February 2015 as Blue Bottle’s very first international cafe and anchor roastery.'
+        },
+        {
+          city: 'Kyoto',
+          name: 'Kyoto Cafe (Nanzenji)',
+          area: 'Sakyo Ward, Kyoto',
+          detail: 'Housed inside a restored century-old traditional wooden machiya townhouse with an inner courtyard.'
+        },
+        {
+          city: 'Kyoto',
+          name: 'Kyoto Rokkaku',
+          area: 'Nakagyo Ward, Kyoto',
+          detail: 'Central neighborhood shop offering local pairings alongside single-origin pour-overs.'
+        }
+      ];
+
+      // --- State ---
+      const FREE_SHIPPING_THRESHOLD = 50;
+      const STORAGE_KEY = 'bbc-demo-cart-v1';
+
+      let state = {
+        category: 'All',
+        query: '',
+        sort: 'featured',
+        city: 'All',
+        promoApplied: false,
+        cart: loadCart(),
+        activeProduct: null,
+        modalQty: 1,
+        modalSub: false
+      };
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = JSON.parse(raw || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart)); } catch (e) {}
+      }
+
+      function money(n) {
+        return '$' + Number(n).toFixed(2);
+      }
+
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      // --- Render Category Tabs ---
+      const categoryTabs = document.getElementById('categoryTabs');
+      function renderCategories() {
+        const cats = ['All', ...new Set(PRODUCTS.map((p) => p.category))];
+        categoryTabs.innerHTML = cats.map((cat) => {
+          const active = cat === state.category;
+          const cls = active
+            ? 'bg-espresso text-cream border-espresso dark:bg-white dark:text-espresso dark:border-white'
+            : 'bg-white text-neutral-700 border-neutral-300 hover:border-espresso dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:border-white';
+          return `<button type="button" data-cat="${esc(cat)}" aria-pressed="${active}" class="px-4 py-1.5 text-xs font-mono uppercase tracking-wider border rounded-full transition-colors ${cls}">${esc(cat)}</button>`;
+        }).join('');
+      }
+
+      // --- Render Products ---
+      const productGrid = document.getElementById('productGrid');
+      const catalogStatus = document.getElementById('catalogStatus');
+      function renderProducts() {
+        const q = state.query.trim().toLowerCase();
+        let list = PRODUCTS.filter((p) => {
+          if (state.category !== 'All' && p.category !== state.category) return false;
+          if (!q) return true;
+          return `${p.name} ${p.notes} ${p.roast} ${p.category}`.toLowerCase().includes(q);
+        });
+
+        if (state.sort === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+        if (state.sort === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+
+        catalogStatus.textContent = `Showing ${list.length} of ${PRODUCTS.length} items`;
+
+        if (list.length === 0) {
+          productGrid.innerHTML = `<div class="col-span-full py-12 text-center border border-dashed border-neutral-300 dark:border-neutral-700 rounded-lg text-sm text-neutral-500">No products match your search.</div>`;
+          return;
+        }
+
+        productGrid.innerHTML = list.map((p) => `
+          <article class="group flex flex-col bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden hover:border-bottle transition-colors">
+            <button type="button" data-open="${esc(p.id)}" class="relative block aspect-[4/3] w-full overflow-hidden bg-neutral-200 dark:bg-neutral-800 text-left">
+              <img src="${esc(p.image)}" alt="${esc(p.name)} — ${esc(p.notes)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider bg-cream/95 dark:bg-neutral-950/90 text-espresso dark:text-white rounded-full">
+                ${esc(p.badge)}
+              </span>
+            </button>
+            <div class="p-5 flex flex-col flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl leading-snug">
+                  <button type="button" data-open="${esc(p.id)}" class="text-left hover:text-bottle transition-colors">${esc(p.name)}</button>
+                </h3>
+                <span class="font-mono text-sm font-semibold tabular-nums shrink-0">${money(p.price)}</span>
+              </div>
+              <p class="mt-1 text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                ${esc(p.roast)} &middot; ${esc(p.size)}
+              </p>
+              <p class="mt-2.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed flex-1">
+                ${esc(p.notes)}
+              </p>
+              <div class="mt-5 pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center gap-2">
+                <button type="button" data-quick-add="${esc(p.id)}" class="flex-1 py-2 px-3 bg-espresso hover:bg-bottle text-cream dark:bg-white dark:text-espresso dark:hover:bg-bottle dark:hover:text-white text-xs font-mono font-medium rounded-full transition-colors">
+                  Quick Add
+                </button>
+                <button type="button" data-open="${esc(p.id)}" class="py-2 px-3.5 border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white text-xs font-mono rounded-full transition-colors">
+                  Options
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // --- Render Cafes ---
+      const cityTabs = document.getElementById('cityTabs');
+      const cafeCards = document.getElementById('cafeCards');
+      function renderCafes() {
+        const cities = ['All', ...new Set(CAFES.map((c) => c.city))];
+        cityTabs.innerHTML = cities.map((city) => {
+          const active = city === state.city;
+          const cls = active
+            ? 'bg-bottle text-white border-bottle'
+            : 'bg-white text-neutral-700 border-neutral-300 hover:border-bottle dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700';
+          return `<button type="button" data-city="${esc(city)}" aria-pressed="${active}" class="px-3.5 py-1.5 text-xs font-mono border rounded-full transition-colors ${cls}">${esc(city)}</button>`;
+        }).join('');
+
+        const shown = state.city === 'All' ? CAFES : CAFES.filter((c) => c.city === state.city);
+        cafeCards.innerHTML = shown.map((c) => `
+          <article class="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded-lg p-5">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-bottle">${esc(c.city)}</p>
+            <h3 class="mt-1 font-serif text-xl">${esc(c.name)}</h3>
+            <p class="mt-0.5 text-xs font-mono text-neutral-500">${esc(c.area)}</p>
+            <p class="mt-3 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">${esc(c.detail)}</p>
+          </article>
+        `).join('');
+      }
+
+      // --- Cart Logic ---
+      function addToCart(product, qty, grind, subscribed) {
+        const unitPrice = subscribed ? +(product.price * 0.85).toFixed(2) : product.price;
+        const key = `${product.id}|${product.isCoffeeBean ? grind : 'std'}|${subscribed ? 'sub' : 'one'}`;
+        const existing = state.cart.find((item) => item.key === key);
+        if (existing) {
+          existing.qty += qty;
+        } else {
+          state.cart.push({
+            key,
+            id: product.id,
+            name: product.name,
+            image: product.image,
+            grind: product.isCoffeeBean ? grind : product.size,
+            subscribed,
+            unitPrice,
+            qty
+          });
+        }
+        saveCart();
+        renderCart();
+        showToast(`Added ${product.name} to bag`);
+      }
+
+      function renderCart() {
+        const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+        document.getElementById('cartCount').textContent = String(count);
+
+        const itemsEl = document.getElementById('cartItems');
+        const subtotal = state.cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
+        const discount = state.promoApplied ? subtotal * 0.1 : 0;
+        const afterDiscount = Math.max(0, subtotal - discount);
+        const shipping = subtotal === 0 ? 0 : (afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 5);
+        const total = afterDiscount + shipping;
+
+        const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount);
+        const pct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
+        document.getElementById('shippingBar').style.width = `${pct}%`;
+        document.getElementById('cartShippingText').textContent =
+          subtotal === 0
+            ? 'Free shipping on orders $50+'
+            : remaining > 0
+              ? `Add ${money(remaining)} more for free shipping`
+              : 'Free US shipping unlocked!';
+
+        document.getElementById('cartSubtotal').textContent = money(subtotal);
+        document.getElementById('discountRow').classList.toggle('hidden', !state.promoApplied || subtotal === 0);
+        document.getElementById('cartDiscount').textContent = '-' + money(discount);
+        document.getElementById('cartShipping').textContent = shipping === 0 && subtotal > 0 ? 'Free' : money(shipping);
+        document.getElementById('cartTotal').textContent = money(total);
+        document.getElementById('checkoutBtn').disabled = state.cart.length === 0;
+
+        if (state.cart.length === 0) {
+          itemsEl.innerHTML = `<div class="py-16 text-center text-sm text-neutral-500">Your bag is empty.<br/>Add a coffee blend or dripper kit to get started.</div>`;
+          return;
+        }
+
+        itemsEl.innerHTML = state.cart.map((item) => `
+          <div class="py-4 flex gap-3.5">
+            <img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-16 h-16 rounded object-cover shrink-0 bg-neutral-200 dark:bg-neutral-800" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between gap-2">
+                <p class="font-medium text-sm truncate">${esc(item.name)}</p>
+                <p class="font-mono text-sm tabular-nums shrink-0">${money(item.unitPrice * item.qty)}</p>
+              </div>
+              <p class="text-[11px] font-mono text-neutral-500 mt-0.5">
+                ${esc(item.grind)}${item.subscribed ? ' · Subscribe (-15%)' : ''}
+              </p>
+              <div class="mt-2.5 flex items-center justify-between">
+                <div class="inline-flex items-center border border-neutral-300 dark:border-neutral-700 rounded-full">
+                  <button type="button" data-dec="${esc(item.key)}" aria-label="Decrease quantity" class="w-7 h-7 text-xs">&minus;</button>
+                  <span class="w-6 text-center text-xs font-mono tabular-nums">${item.qty}</span>
+                  <button type="button" data-inc="${esc(item.key)}" aria-label="Increase quantity" class="w-7 h-7 text-xs">+</button>
+                </div>
+                <button type="button" data-rem="${esc(item.key)}" class="text-xs font-mono text-neutral-500 hover:text-red-600 transition-colors">Remove</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // --- Quick-View Modal ---
+      const productModal = document.getElementById('productModal');
+      function updateModalPrice() {
+        const p = state.activeProduct;
+        if (!p) return;
+        const unit = state.modalSub ? p.price * 0.85 : p.price;
+        document.getElementById('pmAddBtn').textContent = `Add to Bag · ${money(unit * state.modalQty)}`;
+        const oneBtn = document.getElementById('pmOneTime');
+        const subBtn = document.getElementById('pmSubscribe');
+        oneBtn.setAttribute('aria-pressed', String(!state.modalSub));
+        subBtn.setAttribute('aria-pressed', String(state.modalSub));
+        oneBtn.className = `py-2 px-3 text-xs font-medium border rounded transition-colors ${!state.modalSub ? 'bg-espresso text-cream border-espresso dark:bg-white dark:text-espresso dark:border-white' : 'border-neutral-300 dark:border-neutral-700'}`;
+        subBtn.className = `py-2 px-3 text-xs font-medium border rounded transition-colors ${state.modalSub ? 'bg-bottle text-white border-bottle' : 'border-neutral-300 dark:border-neutral-700'}`;
+        document.getElementById('pmQty').textContent = String(state.modalQty);
+      }
+
+      function openProductModal(id) {
+        const p = PRODUCTS.find((item) => item.id === id);
+        if (!p) return;
+        state.activeProduct = p;
+        state.modalQty = 1;
+        state.modalSub = false;
+        document.getElementById('pmImg').src = p.image;
+        document.getElementById('pmImg').alt = p.name;
+        document.getElementById('pmMeta').textContent = `${p.category} · ${p.size}`;
+        document.getElementById('pmTitle').textContent = p.name;
+        document.getElementById('pmNotes').textContent = p.notes;
+        document.getElementById('pmDesc').textContent = p.description;
+        document.getElementById('pmRoastWrap').classList.toggle('hidden', p.roastLevel === 0);
+        document.getElementById('pmRoastLabel').textContent = p.roast;
+        document.getElementById('pmRoastBar').style.width = `${p.roastLevel}%`;
+        document.getElementById('pmGrindWrap').classList.toggle('hidden', !p.isCoffeeBean);
+        updateModalPrice();
+        productModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        document.getElementById('pmClose').focus();
+      }
+
+      function closeProductModal() {
+        productModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // --- Cart Drawer Open/Close ---
+      const cartDrawer = document.getElementById('cartDrawer');
+      function openCart() {
+        cartDrawer.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        document.getElementById('closeCartBtn').focus();
+      }
+      function closeCart() {
+        cartDrawer.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      // --- Event Bindings ---
+      categoryTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-cat]');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderCategories();
+        renderProducts();
+      });
+
+      cityTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-city]');
+        if (!btn) return;
+        state.city = btn.dataset.city;
+        renderCafes();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+
+      productGrid.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-open]');
+        if (openBtn) {
+          openProductModal(openBtn.dataset.open);
+          return;
+        }
+        const addBtn = e.target.closest('[data-quick-add]');
+        if (addBtn) {
+          const p = PRODUCTS.find((item) => item.id === addBtn.dataset.quickAdd);
+          if (p) addToCart(p, 1, 'Whole Bean', false);
+        }
+      });
+
+      document.getElementById('pmClose').addEventListener('click', closeProductModal);
+      document.getElementById('pmBackdrop').addEventListener('click', closeProductModal);
+      document.getElementById('pmOneTime').addEventListener('click', () => { state.modalSub = false; updateModalPrice(); });
+      document.getElementById('pmSubscribe').addEventListener('click', () => { state.modalSub = true; updateModalPrice(); });
+      document.getElementById('pmQtyMinus').addEventListener('click', () => { state.modalQty = Math.max(1, state.modalQty - 1); updateModalPrice(); });
+      document.getElementById('pmQtyPlus').addEventListener('click', () => { state.modalQty = Math.min(20, state.modalQty + 1); updateModalPrice(); });
+      document.getElementById('pmAddBtn').addEventListener('click', () => {
+        if (!state.activeProduct) return;
+        addToCart(state.activeProduct, state.modalQty, document.getElementById('pmGrind').value, state.modalSub);
+        closeProductModal();
+        openCart();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCart);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+      document.getElementById('cartItems').addEventListener('click', (e) => {
+        const inc = e.target.closest('[data-inc]');
+        const dec = e.target.closest('[data-dec]');
+        const rem = e.target.closest('[data-rem]');
+        if (inc) {
+          const item = state.cart.find((i) => i.key === inc.dataset.inc);
+          if (item) item.qty += 1;
+        } else if (dec) {
+          const item = state.cart.find((i) => i.key === dec.dataset.dec);
+          if (item) {
+            item.qty -= 1;
+            if (item.qty <= 0) state.cart = state.cart.filter((i) => i.key !== item.key);
+          }
+        } else if (rem) {
+          state.cart = state.cart.filter((i) => i.key !== rem.dataset.rem);
+        } else {
+          return;
+        }
+        saveCart();
+        renderCart();
+      });
+
+      document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const code = document.getElementById('promoInput').value.trim().toUpperCase();
+        const fb = document.getElementById('promoFeedback');
+        if (code === 'WELCOME10') {
+          state.promoApplied = true;
+          fb.textContent = 'Applied WELCOME10 (10% off subtotal).';
+          fb.className = 'text-xs font-mono text-emerald-700 dark:text-emerald-400';
+        } else {
+          state.promoApplied = false;
+          fb.textContent = 'Invalid code. Try WELCOME10.';
+          fb.className = 'text-xs font-mono text-amber-700 dark:text-amber-400';
+        }
+        renderCart();
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => {
+        const total = document.getElementById('cartTotal').textContent;
+        state.cart = [];
+        state.promoApplied = false;
+        saveCart();
+        renderCart();
+        closeCart();
+        showToast(`Demo order confirmed (${total}) — no payment charged`);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (!productModal.classList.contains('hidden')) closeProductModal();
+          if (!cartDrawer.classList.contains('hidden')) closeCart();
+        }
+      });
+
+      // Init
+      renderCategories();
+      renderProducts();
+      renderCafes();
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

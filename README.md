@@ -17,6 +17,18 @@ A clean, zero-build-step showcase of responsive, accessible web interfaces craft
 
 All projects are indexed from [`projects.json`](./projects.json) and rendered dynamically in [`index.html`](./index.html).
 
+### Creative & GSAP Motion
+
+| # | Project | Date | Tech Stack | Live Demo | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 03 | **teenage engineering — Vector-Animated Showcase** | 2026-12-25 | HTML5, CSS3, Vanilla JS, GSAP, ScrollTrigger, Inline SVG, Web Audio API | [Open Demo](./projects/2026-12-25_teenage-engineering-studio/index.html) | [README](./projects/2026-12-25_teenage-engineering-studio/README.md) |
+
+### E-Commerce
+
+| # | Project | Date | Tech Stack | Live Demo | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 02 | **Blue Bottle Coffee — Specialty Storefront** | 2026-12-25 | HTML5, Tailwind CSS, Vanilla JS, LocalStorage, Real Photography | [Open Demo](./projects/2026-12-25_blue-bottle-ecommerce/index.html) | [README](./projects/2026-12-25_blue-bottle-ecommerce/README.md) |
+
 ### SaaS & Product UI
 
 | # | Project | Date | Tech Stack | Live Demo | Notes |

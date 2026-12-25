@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>teenage engineering — Vector-Animated Design Showcase (GSAP Concept)</title>
+  <meta
+    name="description"
+    content="Awwwards-style vector-animated showcase inspired by Stockholm's Teenage Engineering, built with semantic HTML5, CSS, Vanilla JavaScript, GSAP, ScrollTrigger, custom inline SVGs, and Web Audio synthesis."
+  />
+
+  <!-- Apply saved or system color theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            alu: '#F3F2EE',
+            chassis: '#0C0C0E',
+            signal: '#FF5500',
+            cobalt: '#0044FF',
+            volt: '#FFB800',
+            mint: '#10B981'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Industrial drafting grid */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(12, 12, 14, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 12, 14, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .dark .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+
+    /* Masked line reveal helper */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    /* Marquee keyframes (GPU transform only) */
+    @keyframes marquee-scroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 26s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Custom subtle crosshair cursor (desktop fine pointer only) */
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      border: 1px solid #FF5500;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cursor-ring.is-active {
+      width: 48px;
+      height: 48px;
+      margin: -24px 0 0 -24px;
+      background-color: rgba(255, 85, 0, 0.12);
+    }
+
+    .synth-key {
+      cursor: pointer;
+      transition: fill 0.08s ease, transform 0.08s ease;
+    }
+
+    .synth-key:active,
+    .synth-key.is-playing {
+      fill: #FF5500 !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid #FF5500;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .cursor-ring { display: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-alu text-chassis dark:bg-chassis dark:text-neutral-100 font-sans antialiased selection:bg-signal selection:text-white min-h-screen overflow-x-hidden">
+  <!-- Scroll progress ruler -->
+  <div id="scrollBar" class="fixed top-0 left-0 right-0 h-[3px] bg-signal origin-left z-50" style="transform: scaleX(0);" aria-hidden="true"></div>
+
+  <!-- Custom precision cursor (fine pointer only) -->
+  <div id="cursorRing" class="cursor-ring hidden md:block" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-chassis/15 dark:border-white/15 bg-alu/90 dark:bg-chassis/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <!-- Precision vector logo mark -->
+          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="4" fill="#FF5500" />
+            <circle cx="9.5" cy="9.5" r="2.6" fill="#FFFFFF" />
+            <circle cx="18.5" cy="9.5" r="2.6" fill="#FFFFFF" />
+            <circle cx="9.5" cy="18.5" r="2.6" fill="#FFFFFF" />
+            <rect x="15.9" y="15.9" width="5.2" height="5.2" rx="1" fill="#0C0C0E" />
+          </svg>
+          <span class="font-mono text-xs sm:text-sm font-semibold lowercase tracking-tight">teenage engineering</span>
+        </a>
+
+        <span class="hidden sm:inline-block h-4 w-px bg-chassis/20 dark:bg-white/20" aria-hidden="true"></span>
+        <a href="../../index.html" class="hidden sm:inline-block font-mono text-xs text-neutral-500 hover:text-signal transition-colors">
+          &larr; portfolio
+        </a>
+      </div>
+
+      <nav aria-label="Section navigation" class="flex items-center gap-3 sm:gap-6">
+        <a href="#instruments" class="hidden md:inline-block font-mono text-xs lowercase hover:text-signal transition-colors">instruments</a>
+        <a href="#timeline" class="hidden md:inline-block font-mono text-xs lowercase hover:text-signal transition-colors">timeline</a>
+        <button
+          id="soundToggle"
+          type="button"
+          aria-pressed="true"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 border border-chassis/20 dark:border-white/20 rounded font-mono text-[11px] hover:border-signal transition-colors"
+        >
+          <span id="soundDot" class="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true"></span>
+          <span id="soundLabel">audio: on</span>
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-9 h-9 inline-flex items-center justify-center rounded border border-chassis/20 dark:border-white/20 hover:border-signal transition-colors"
+        >
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="relative border-b border-chassis/15 dark:border-white/15 blueprint-grid overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <!-- Blueprint coordinates strip -->
+        <div class="hero-fade flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 dark:text-neutral-400 mb-8">
+          <span>59.3293&deg; N, 18.0686&deg; E &mdash; Stockholm, SE</span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-signal animate-pulse" aria-hidden="true"></span>
+            field system / interactive vector edition
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Headline -->
+          <div class="lg:col-span-6">
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-[-0.04em] leading-[0.95] lowercase">
+              <span class="reveal-mask"><span class="hero-line block">engineered</span></span>
+              <span class="reveal-mask"><span class="hero-line block">for <span class="text-signal">play</span></span></span>
+              <span class="reveal-mask"><span class="hero-line block">&amp; precision.</span></span>
+            </h1>
+
+            <p class="hero-fade mt-6 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-lg leading-relaxed">
+              Founded in 2005 in Stockholm by Jesper Kouthoofd, David Eriksson, Jens Rudberg,
+              and David M&ouml;llerstedt — crafting tactile synthesizers, field recorders, and audio tools
+              defined by unmistakable industrial geometry.
+            </p>
+
+            <div class="hero-fade mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#instruments"
+                class="magnetic inline-flex items-center gap-2 px-6 py-3 bg-signal hover:bg-[#e04a00] text-white font-mono text-xs uppercase tracking-wider rounded transition-colors"
+              >
+                Explore Hardware
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a
+                href="#timeline"
+                class="magnetic inline-flex items-center gap-2 px-6 py-3 border border-chassis/30 dark:border-white/30 hover:border-signal font-mono text-xs uppercase tracking-wider rounded transition-colors"
+              >
+                Stockholm Timeline
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Interactive Vector OP-1 field Blueprint -->
+          <div class="lg:col-span-6">
+            <div class="hero-device relative rounded-xl border border-chassis/20 dark:border-white/20 bg-white dark:bg-[#141417] p-5 sm:p-6 shadow-xl">
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-3">
+                <span>SVG // OP-1 FIELD SCHEMATIC</span>
+                <span id="noteReadout" class="text-signal font-semibold">CLICK KEYS TO PLAY</span>
+              </div>
+
+              <!-- Hand-crafted interactive vector OP-1 field -->
+              <svg id="heroSynthSvg" viewBox="0 0 560 230" class="w-full h-auto select-none" role="img" aria-label="Interactive vector synthesizer inspired by OP-1 field. Click keys to play tones.">
+                <!-- Anodized aluminum chassis -->
+                <rect x="6" y="8" width="548" height="214" rx="16" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+                <rect x="14" y="16" width="532" height="198" rx="12" fill="none" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" />
+
+                <!-- Left speaker grille matrix -->
+                <g fill="currentColor" class="text-chassis/35 dark:text-white/30">
+                  <circle cx="44" cy="48" r="2.2" /><circle cx="56" cy="48" r="2.2" /><circle cx="68" cy="48" r="2.2" /><circle cx="80" cy="48" r="2.2" />
+                  <circle cx="44" cy="60" r="2.2" /><circle cx="56" cy="60" r="2.2" /><circle cx="68" cy="60" r="2.2" /><circle cx="80" cy="60" r="2.2" />
+                  <circle cx="44" cy="72" r="2.2" /><circle cx="56" cy="72" r="2.2" /><circle cx="68" cy="72" r="2.2" /><circle cx="80" cy="72" r="2.2" />
+                  <circle cx="44" cy="84" r="2.2" /><circle cx="56" cy="84" r="2.2" /><circle cx="68" cy="84" r="2.2" /><circle cx="80" cy="84" r="2.2" />
+                </g>
+
+                <!-- OLED Display with live vector waveform -->
+                <rect x="104" y="34" width="176" height="68" rx="6" fill="#0B0B0D" stroke="#333338" stroke-width="1.5" />
+                <line x1="114" y1="68" x2="270" y2="68" stroke="#222228" stroke-width="1" stroke-dasharray="3 3" />
+                <path id="oledWave" d="M114 68 Q134 44, 154 68 T194 68 T234 68 T270 68" fill="none" stroke="#FF5500" stroke-width="2.2" stroke-linecap="round" />
+                <circle id="oledDot" cx="114" cy="68" r="3" fill="#10B981" />
+                <text x="114" y="48" font-family="ui-monospace, monospace" font-size="8" fill="#A1A1AA">SYNTH / DIMENSION</text>
+                <text id="oledFreq" x="268" y="94" text-anchor="end" font-family="ui-monospace, monospace" font-size="8" fill="#FFB800">261.6 Hz</text>
+
+                <!-- 4 Color-Coded Rotary Encoders -->
+                <g id="encBlue" class="cursor-pointer" data-freq="261.63" transform="translate(322, 68)">
+                  <circle r="22" fill="#0044FF" />
+                  <circle r="16" fill="#0035CC" />
+                  <line x1="0" y1="-16" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <g id="encGreen" class="cursor-pointer" data-freq="329.63" transform="translate(382, 68)">
+                  <circle r="22" fill="#10B981" />
+                  <circle r="16" fill="#059669" />
+                  <line x1="0" y1="-16" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <g id="encWhite" class="cursor-pointer" data-freq="392.00" transform="translate(442, 68)">
+                  <circle r="22" fill="#F4F4F5" stroke="#A1A1AA" stroke-width="1" />
+                  <circle r="16" fill="#E4E4E7" />
+                  <line x1="0" y1="-16" x2="0" y2="-5" stroke="#0C0C0E" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <g id="encOrange" class="cursor-pointer" data-freq="523.25" transform="translate(502, 68)">
+                  <circle r="22" fill="#FF5500" />
+                  <circle r="16" fill="#D94800" />
+                  <line x1="0" y1="-16" x2="0" y2="-5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+                </g>
+
+                <!-- Encoder label strip -->
+                <g font-family="ui-monospace, monospace" font-size="7" text-anchor="middle" fill="currentColor" class="text-neutral-500">
+                  <text x="322" y="102">ENV</text>
+                  <text x="382" y="102">FLT</text>
+                  <text x="442" y="102">LFO</text>
+                  <text x="502" y="102">FX</text>
+                </g>
+
+                <!-- Interactive White Keys (C4–C5) -->
+                <g id="synthKeys" fill="#FFFFFF" stroke="#B4B4B8" stroke-width="1">
+                  <rect class="synth-key" data-note="C4" data-freq="261.63" x="34" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="D4" data-freq="293.66" x="96" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="E4" data-freq="329.63" x="158" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="F4" data-freq="349.23" x="220" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="G4" data-freq="392.00" x="282" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="A4" data-freq="440.00" x="344" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="B4" data-freq="493.88" x="406" y="128" width="58" height="72" rx="4" />
+                  <rect class="synth-key" data-note="C5" data-freq="523.25" x="468" y="128" width="58" height="72" rx="4" />
+                </g>
+
+                <!-- Black Keys -->
+                <g fill="#18181B" stroke="#09090B" stroke-width="1">
+                  <rect class="synth-key" data-note="C#4" data-freq="277.18" x="76" y="122" width="34" height="44" rx="3" />
+                  <rect class="synth-key" data-note="D#4" data-freq="311.13" x="138" y="122" width="34" height="44" rx="3" />
+                  <rect class="synth-key" data-note="F#4" data-freq="369.99" x="262" y="122" width="34" height="44" rx="3" />
+                  <rect class="synth-key" data-note="G#4" data-freq="415.30" x="324" y="122" width="34" height="44" rx="3" />
+                  <rect class="synth-key" data-note="A#4" data-freq="466.16" x="386" y="122" width="34" height="44" rx="3" />
+                </g>
+              </svg>
+
+              <p class="mt-3 font-mono text-[11px] text-neutral-500 flex items-center justify-between">
+                <span>Web Audio synthesis &middot; zero external audio</span>
+                <span class="text-cobalt dark:text-sky-400">spin encoders or tap keys</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Kinetic Marquee -->
+    <div class="marquee-wrap border-b border-chassis/15 dark:border-white/15 bg-chassis text-alu dark:bg-signal dark:text-white py-3.5 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track font-mono text-xs sm:text-sm uppercase tracking-[0.25em] gap-10 pr-10">
+        <span>Stockholm &middot; Est. 2005</span>
+        <span>OP-1 field</span>
+        <span>EP-133 K.O. II</span>
+        <span>OB-4 Magic Radio</span>
+        <span>TX-6 Field Mixer</span>
+        <span>TP-7 Field Recorder</span>
+        <span>Stockholm &middot; Est. 2005</span>
+        <span>OP-1 field</span>
+        <span>EP-133 K.O. II</span>
+        <span>OB-4 Magic Radio</span>
+        <span>TX-6 Field Mixer</span>
+        <span>TP-7 Field Recorder</span>
+      </div>
+    </div>
+
+    <!-- Interactive Hardware Stage -->
+    <section id="instruments" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal mb-2">01 / Instrument Index</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] lowercase">field system hardware.</h2>
+        </div>
+        <p class="font-mono text-xs text-neutral-500 max-w-sm leading-relaxed">
+          Select an instrument to animate its custom vector blueprint and inspect real published specs &amp; retail pricing.
+        </p>
+      </div>
+
+      <!-- Device Tabs -->
+      <div id="deviceTabs" class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Teenage Engineering hardware models"></div>
+
+      <!-- Animated Blueprint Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border border-chassis/20 dark:border-white/20 rounded-xl overflow-hidden bg-white dark:bg-[#141417]">
+        <!-- Vector Stage -->
+        <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-chassis/15 dark:border-white/15 blueprint-grid min-h-[320px]">
+          <div id="blueprintCanvas" class="w-full max-w-lg"></div>
+        </div>
+
+        <!-- Specs Panel -->
+        <div id="specPanel" class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between"></div>
+      </div>
+    </section>
+
+    <!-- Scroll-Triggered Vector Timeline -->
+    <section id="timeline" class="border-t border-chassis/15 dark:border-white/15 bg-white dark:bg-[#101013]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal mb-2">02 / Engineering Chronology</p>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] lowercase">from stockholm to everywhere.</h2>
+        </div>
+
+        <div class="relative pl-10 sm:pl-14">
+          <!-- Animated vertical vector spine -->
+          <svg class="absolute left-2 sm:left-4 top-0 h-full w-4 overflow-visible" viewBox="0 0 16 400" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="8" y1="0" x2="8" y2="400" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" />
+            <line id="timelineSpine" x1="8" y1="0" x2="8" y2="400" stroke="#FF5500" stroke-width="2.5" stroke-dasharray="400" stroke-dashoffset="400" />
+          </svg>
+
+          <div class="space-y-10">
+            <article class="tl-item relative border border-chassis/15 dark:border-white/15 rounded-lg p-6 bg-alu/60 dark:bg-[#16161B]">
+              <span class="absolute -left-[37px] sm:-left-[47px] top-7 w-3 h-3 rounded-full bg-signal ring-4 ring-white dark:ring-[#101013]" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-signal font-semibold">2005</p>
+              <h3 class="mt-1 text-xl font-bold tracking-tight">Founded in Stockholm, Sweden</h3>
+              <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Jesper Kouthoofd, David Eriksson, Jens Rudberg, and David M&ouml;llerstedt establish Teenage Engineering with a mission to blend precision engineering with playful minimalism.
+              </p>
+            </article>
+
+            <article class="tl-item relative border border-chassis/15 dark:border-white/15 rounded-lg p-6 bg-alu/60 dark:bg-[#16161B]">
+              <span class="absolute -left-[37px] sm:-left-[47px] top-7 w-3 h-3 rounded-full bg-cobalt ring-4 ring-white dark:ring-[#101013]" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-cobalt dark:text-sky-400 font-semibold">2020</p>
+              <h3 class="mt-1 text-xl font-bold tracking-tight">OB-4 Magic Radio</h3>
+              <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                A high-fidelity Bluetooth &amp; FM radio speaker featuring custom neodymium drivers, Disk Mode experimental loops, and up to 72 hours of radio playback.
+              </p>
+            </article>
+
+            <article class="tl-item relative border border-chassis/15 dark:border-white/15 rounded-lg p-6 bg-alu/60 dark:bg-[#16161B]">
+              <span class="absolute -left-[37px] sm:-left-[47px] top-7 w-3 h-3 rounded-full bg-mint ring-4 ring-white dark:ring-[#101013]" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-mint font-semibold">2022</p>
+              <h3 class="mt-1 text-xl font-bold tracking-tight">OP-1 field &amp; TX-6</h3>
+              <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                The flagship portable workstation jumps to a 32-bit float stereo signal path and 24-hour battery, joined by the ultra-compact machined aluminum 6-channel stereo TX-6 mixer.
+              </p>
+            </article>
+
+            <article class="tl-item relative border border-chassis/15 dark:border-white/15 rounded-lg p-6 bg-alu/60 dark:bg-[#16161B]">
+              <span class="absolute -left-[37px] sm:-left-[47px] top-7 w-3 h-3 rounded-full bg-volt ring-4 ring-white dark:ring-[#101013]" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-amber-600 dark:text-volt font-semibold">2023</p>
+              <h3 class="mt-1 text-xl font-bold tracking-tight">TP-7 &amp; EP-133 K.O. II</h3>
+              <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                The motorized aluminum tape-reel TP-7 field recorder launches alongside the accessible $329 EP-133 K.O. II sampler with mechanical velocity-sensitive keys and Punch-in FX 2.0.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Principles Strip -->
+    <section class="border-t border-chassis/15 dark:border-white/15 blueprint-grid">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="metric-card border border-chassis/15 dark:border-white/15 bg-white dark:bg-[#141417] p-6 rounded-lg">
+          <p class="font-mono text-xs text-signal">32-BIT</p>
+          <p class="mt-2 text-2xl font-bold tracking-tight">Float Stereo Path</p>
+          <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">OP-1 field internal audio architecture with Bluetooth MIDI and USB-C audio.</p>
+        </div>
+        <div class="metric-card border border-chassis/15 dark:border-white/15 bg-white dark:bg-[#141417] p-6 rounded-lg">
+          <p class="font-mono text-xs text-cobalt dark:text-sky-400">72 HRS</p>
+          <p class="mt-2 text-2xl font-bold tracking-tight">Radio Endurance</p>
+          <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">OB-4 single-charge FM listening (40 hours continuous Bluetooth playback).</p>
+        </div>
+        <div class="metric-card border border-chassis/15 dark:border-white/15 bg-white dark:bg-[#141417] p-6 rounded-lg">
+          <p class="font-mono text-xs text-mint">128 GB</p>
+          <p class="mt-2 text-2xl font-bold tracking-tight">Field Recording</p>
+          <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">TP-7 internal storage with 24-bit / 96 kHz USB interface and motorized reel.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-chassis/15 dark:border-white/15 bg-alu dark:bg-chassis">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-signal">Unofficial Creative Brand Concept</p>
+        <p class="mt-2 text-xs text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
+          Portfolio tribute showcasing vector SVG choreography with HTML5, CSS, Vanilla JS, GSAP, ScrollTrigger, and Web Audio synthesis.
+          Hardware names &amp; public specs belong to Teenage Engineering AB; not affiliated or endorsed.
+        </p>
+      </div>
+      <div class="flex items-center gap-5 font-mono text-xs shrink-0">
+        <a href="./README.md" class="hover:text-signal transition-colors">README</a>
+        <a href="../../index.html" class="hover:text-signal transition-colors">&larr; Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Theme ---
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeAria() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+      }
+      syncThemeAria();
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeAria();
+      });
+
+      // --- Web Audio API Micro-Synth ---
+      let audioCtx = null;
+      let audioEnabled = true;
+      const soundToggle = document.getElementById('soundToggle');
+      const soundDot = document.getElementById('soundDot');
+      const soundLabel = document.getElementById('soundLabel');
+
+      soundToggle.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        soundToggle.setAttribute('aria-pressed', String(audioEnabled));
+        soundLabel.textContent = audioEnabled ? 'audio: on' : 'audio: off';
+        soundDot.classList.toggle('bg-mint', audioEnabled);
+        soundDot.classList.toggle('bg-neutral-400', !audioEnabled);
+      });
+
+      function playTone(freq, noteLabel) {
+        const readout = document.getElementById('noteReadout');
+        const freqText = document.getElementById('oledFreq');
+        if (readout && noteLabel) readout.textContent = `PLAYING: ${noteLabel}`;
+        if (freqText) freqText.textContent = `${Number(freq).toFixed(1)} Hz`;
+
+        // React OLED SVG wave with GSAP
+        if (window.gsap) {
+          const amp = Math.min(30, 14 + ((freq - 240) / 300) * 18);
+          const wave = document.getElementById('oledWave');
+          if (wave) {
+            gsap.to(wave, {
+              attr: { d: `M114 68 Q134 ${68 - amp}, 154 68 T194 68 T234 68 T270 68` },
+              duration: 0.08,
+              yoyo: true,
+              repeat: 1,
+              ease: 'power2.out'
+            });
+          }
+        }
+
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } catch (e) {}
+      }
+
+      // Bind hero keys & spinning encoders
+      document.querySelectorAll('.synth-key').forEach((key) => {
+        key.addEventListener('pointerdown', () => {
+          key.classList.add('is-playing');
+          playTone(Number(key.dataset.freq), key.dataset.note);
+          setTimeout(() => key.classList.remove('is-playing'), 160);
+        });
+      });
+
+      ['encBlue', 'encGreen', 'encWhite', 'encOrange'].forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let angle = 0;
+        el.addEventListener('click', () => {
+          angle += 60;
+          if (window.gsap) {
+            gsap.to(el, { rotation: angle, svgOrigin: `${322 + idx * 60} 68`, duration: 0.35, ease: 'back.out(1.7)' });
+          }
+          playTone(Number(el.dataset.freq), `ENC ${idx + 1}`);
+        });
+      });
+
+      // --- Hardware Data (Verified Public Specs) ---
+      const DEVICES = [
+        {
+          id: 'op1',
+          name: 'OP-1 field',
+          year: '2022',
+          price: '$1,999',
+          role: 'Portable Synthesizer & Workstation',
+          color: '#0044FF',
+          summary: 'Redesigned low-profile aluminum chassis with a flush glass display, 32-bit float stereo signal chain, 4-track tape recording, and Bluetooth MIDI.',
+          specs: [
+            ['Signal Path', '32-bit float stereo'],
+            ['Battery Life', 'Up to 24 hours (USB-C)'],
+            ['Engines', 'Dimension synth, FM radio, vocoder'],
+            ['Connectivity', 'USB 10-ch audio/MIDI, BLE MIDI']
+          ],
+          svg: `
+            <svg viewBox="0 0 420 190" class="w-full h-auto" aria-label="OP-1 field vector blueprint">
+              <rect x="10" y="14" width="400" height="162" rx="14" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+              <rect x="74" y="34" width="126" height="52" rx="5" fill="#0B0B0D"/>
+              <path class="draw-line" d="M84 60 L102 44 L120 74 L138 42 L156 72 L174 52 L190 60" fill="none" stroke="#FF5500" stroke-width="2.5" stroke-linecap="round"/>
+              <g class="spin-slow" transform="translate(238, 60)"><circle r="16" fill="#0044FF"/><line x1="0" y1="-13" x2="0" y2="-4" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></g>
+              <g class="spin-slow" transform="translate(282, 60)"><circle r="16" fill="#10B981"/><line x1="0" y1="-13" x2="0" y2="-4" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></g>
+              <g class="spin-slow" transform="translate(326, 60)"><circle r="16" fill="#F4F4F5" stroke="#A1A1AA"/><line x1="0" y1="-13" x2="0" y2="-4" stroke="#0C0C0E" stroke-width="2.5" stroke-linecap="round"/></g>
+              <g class="spin-slow" transform="translate(370, 60)"><circle r="16" fill="#FF5500"/><line x1="0" y1="-13" x2="0" y2="-4" stroke="#FFF" stroke-width="2.5" stroke-linecap="round"/></g>
+              <g fill="#FFFFFF" stroke="#B4B4B8">
+                <rect x="30" y="106" width="40" height="52" rx="3"/><rect x="76" y="106" width="40" height="52" rx="3"/>
+                <rect x="122" y="106" width="40" height="52" rx="3"/><rect x="168" y="106" width="40" height="52" rx="3"/>
+                <rect x="214" y="106" width="40" height="52" rx="3"/><rect x="260" y="106" width="40" height="52" rx="3"/>
+                <rect x="306" y="106" width="40" height="52" rx="3"/><rect x="352" y="106" width="40" height="52" rx="3"/>
+              </g>
+              <g fill="#18181B">
+                <rect x="60" y="102" width="24" height="30" rx="2"/><rect x="106" y="102" width="24" height="30" rx="2"/>
+                <rect x="198" y="102" width="24" height="30" rx="2"/><rect x="244" y="102" width="24" height="30" rx="2"/>
+                <rect x="290" y="102" width="24" height="30" rx="2"/>
+              </g>
+            </svg>`
+        },
+        {
+          id: 'ko2',
+          name: 'EP-133 K.O. II',
+          year: '2023',
+          price: '$329',
+          role: 'Portable Sampler & Sequencer',
+          color: '#FF5500',
+          summary: 'Tactile sampler featuring 999 sample slots, pressure-sensitive mechanical keys, Punch-in FX 2.0, master compressor, and a multifunctional fader.',
+          specs: [
+            ['Sample Slots', '999 slots · 4 groups · 99 patterns'],
+            ['Controls', 'Velocity keys + automation fader'],
+            ['Power', 'USB-C or 4 × AAA batteries'],
+            ['I/O', 'Stereo in/out, MIDI A, sync I/O']
+          ],
+          svg: `
+            <svg viewBox="0 0 320 260" class="w-full max-w-[300px] mx-auto h-auto" aria-label="EP-133 K.O. II vector blueprint">
+              <rect x="20" y="10" width="280" height="240" rx="12" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+              <rect x="42" y="28" width="150" height="66" rx="4" fill="#0B0B0D"/>
+              <text x="54" y="54" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#FF5500">128 BPM</text>
+              <text x="54" y="76" font-family="ui-monospace, monospace" font-size="9" fill="#10B981">GRP A · PAT 04 · FX ON</text>
+              <circle cx="222" cy="60" r="14" fill="#FF5500"/>
+              <circle cx="262" cy="60" r="14" fill="#0C0C0E"/>
+              <!-- Moving fader -->
+              <rect x="46" y="114" width="26" height="114" rx="4" fill="#D4D4D8" class="dark:fill-[#27272A]"/>
+              <rect id="koFader" x="42" y="156" width="34" height="18" rx="3" fill="#FF5500"/>
+              <!-- Mechanical pads -->
+              <g id="koPads" stroke="#0C0C0E" stroke-opacity="0.2">
+                <rect x="96" y="114" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="142" y="114" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="188" y="114" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="234" y="114" width="38" height="32" rx="3" fill="#FF5500"/>
+                <rect x="96" y="154" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="142" y="154" width="38" height="32" rx="3" fill="#FFB800"/><rect x="188" y="154" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="234" y="154" width="38" height="32" rx="3" fill="#18181B"/>
+                <rect x="96" y="194" width="38" height="32" rx="3" fill="#18181B"/><rect x="142" y="194" width="38" height="32" rx="3" fill="#FFFFFF"/><rect x="188" y="194" width="38" height="32" rx="3" fill="#FF5500"/><rect x="234" y="194" width="38" height="32" rx="3" fill="#18181B"/>
+              </g>
+            </svg>`
+        },
+        {
+          id: 'ob4',
+          name: 'OB-4',
+          year: '2020',
+          price: '$599–$679',
+          role: 'Magic Radio & Bluetooth Speaker',
+          color: '#10B981',
+          summary: 'High-fidelity speaker with FM radio, Bluetooth wireless, line-in, custom neodymium drivers, and experimental Disk Mode looping.',
+          specs: [
+            ['Battery (Radio)', 'Up to 72 hours'],
+            ['Battery (Bluetooth)', 'Up to 40 hours'],
+            ['Modes', 'FM, Bluetooth, Line-In, Disk Mode'],
+            ['Acoustics', 'Custom neodymium + bass reflex']
+          ],
+          svg: `
+            <svg viewBox="0 0 360 230" class="w-full max-w-[360px] mx-auto h-auto" aria-label="OB-4 vector blueprint">
+              <!-- Handle -->
+              <path d="M90 58 C90 16, 270 16, 270 58" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" class="text-chassis dark:text-neutral-200"/>
+              <!-- Body -->
+              <rect x="46" y="54" width="268" height="156" rx="14" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+              <!-- Dual drivers with animated bass pulse -->
+              <g transform="translate(124, 132)">
+                <circle r="48" fill="#18181B"/>
+                <circle class="pulse-ring" r="34" fill="none" stroke="#FF5500" stroke-width="1.5" opacity="0.6"/>
+                <circle r="20" fill="#27272A"/>
+              </g>
+              <g transform="translate(236, 132)">
+                <circle r="48" fill="#18181B"/>
+                <circle class="pulse-ring" r="34" fill="none" stroke="#10B981" stroke-width="1.5" opacity="0.6"/>
+                <circle r="20" fill="#27272A"/>
+              </g>
+              <!-- Volume knob -->
+              <circle cx="294" cy="76" r="10" fill="#FF5500"/>
+            </svg>`
+        },
+        {
+          id: 'tx6',
+          name: 'TX-6',
+          year: '2022',
+          price: '$1,199',
+          role: 'Ultra-Portable Pro Mixer',
+          color: '#FFB800',
+          summary: 'Machined aluminum 6-channel stereo mixer functioning as a 24-bit/48 kHz 12-channel multitrack USB audio interface with built-in FX & EQ.',
+          specs: [
+            ['Channels', '6 stereo in / 12-ch USB multitrack'],
+            ['Audio Quality', '24-bit / 48 kHz interface'],
+            ['Built-in FX', 'Reverb, delay, EQ, DJ mode, tuner'],
+            ['Battery Life', '~8 hours rechargeable']
+          ],
+          svg: `
+            <svg viewBox="0 0 380 220" class="w-full max-w-[380px] mx-auto h-auto" aria-label="TX-6 vector blueprint">
+              <rect x="20" y="18" width="340" height="184" rx="12" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+              <rect x="292" y="34" width="52" height="28" rx="3" fill="#0B0B0D"/>
+              <text x="318" y="52" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" fill="#10B981">TX-6</text>
+              ${[0, 1, 2, 3, 4, 5].map((i) => {
+                const x = 56 + i * 44;
+                const fy = 122 + (i % 3) * 16;
+                return `
+                  <g>
+                    <circle cx="${x}" cy="52" r="9" fill="#18181B"/>
+                    <circle cx="${x}" cy="78" r="9" fill="${i === 5 ? '#FF5500' : '#0044FF'}"/>
+                    <rect x="${x - 3}" y="102" width="6" height="80" rx="3" fill="#27272A"/>
+                    <rect class="tx-fader" x="${x - 9}" y="${fy}" width="18" height="12" rx="2" fill="#FFFFFF" stroke="#0C0C0E"/>
+                  </g>`;
+              }).join('')}
+            </svg>`
+        },
+        {
+          id: 'tp7',
+          name: 'TP-7',
+          year: '2023',
+          price: '$1,499',
+          role: 'Digital Field Recorder',
+          color: '#0C0C0E',
+          summary: 'Pocket recorder featuring a motorized brushed aluminum tape reel for tactile scrubbing, 128 GB internal storage, and 24-bit/96 kHz audio.',
+          specs: [
+            ['Storage', '128 GB internal memory'],
+            ['Interface', '24-bit / 96 kHz USB audio'],
+            ['Mechanism', 'Motorized aluminum tape reel'],
+            ['I/O', '3 × TRRS two-way + headphone out']
+          ],
+          svg: `
+            <svg viewBox="0 0 260 280" class="w-full max-w-[250px] mx-auto h-auto" aria-label="TP-7 motorized reel vector blueprint">
+              <rect x="30" y="12" width="200" height="256" rx="14" fill="currentColor" class="text-[#EAEAE6] dark:text-[#1F1F24]" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5"/>
+              <!-- Side rocker -->
+              <rect x="22" y="96" width="8" height="72" rx="3" fill="#FF5500"/>
+              <!-- Top display -->
+              <rect x="52" y="30" width="108" height="30" rx="4" fill="#0B0B0D"/>
+              <text x="62" y="49" font-family="ui-monospace, monospace" font-size="10" fill="#FF5500">REC 00:42:18</text>
+              <!-- Motorized tape reel -->
+              <g id="tpReel" transform="translate(130, 148)">
+                <circle r="58" fill="#D4D4D8" stroke="#71717A" stroke-width="1.5"/>
+                <circle r="48" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1"/>
+                <circle cx="0" cy="-32" r="9" fill="#18181B"/>
+                <circle cx="28" cy="16" r="9" fill="#18181B"/>
+                <circle cx="-28" cy="16" r="9" fill="#18181B"/>
+                <circle r="13" fill="#18181B"/>
+                <circle r="5" fill="#FF5500"/>
+              </g>
+              <!-- Transport keys -->
+              <g fill="#18181B">
+                <rect x="64" y="226" width="38" height="22" rx="3" fill="#FF5500"/>
+                <rect x="111" y="226" width="38" height="22" rx="3"/>
+                <rect x="158" y="226" width="38" height="22" rx="3"/>
+              </g>
+            </svg>`
+        }
+      ];
+
+      let activeDevice = DEVICES[0].id;
+      const tabsEl = document.getElementById('deviceTabs');
+      const canvasEl = document.getElementById('blueprintCanvas');
+      const specEl = document.getElementById('specPanel');
+      let deviceAnimTweens = [];
+
+      function killDeviceTweens() {
+        deviceAnimTweens.forEach((t) => t.kill && t.kill());
+        deviceAnimTweens = [];
+      }
+
+      function renderDeviceTabs() {
+        tabsEl.innerHTML = DEVICES.map((d) => {
+          const active = d.id === activeDevice;
+          const cls = active
+            ? 'bg-chassis text-alu border-chassis dark:bg-signal dark:text-white dark:border-signal'
+            : 'bg-white text-chassis border-chassis/20 hover:border-signal dark:bg-[#141417] dark:text-neutral-200 dark:border-white/20';
+          return `<button type="button" role="tab" aria-selected="${active}" data-dev="${d.id}" class="px-4 py-2 font-mono text-xs border rounded transition-colors ${cls}">${d.name}</button>`;
+        }).join('');
+      }
+
+      function renderDeviceStage() {
+        const d = DEVICES.find((x) => x.id === activeDevice) || DEVICES[0];
+        killDeviceTweens();
+        canvasEl.innerHTML = d.svg;
+        specEl.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-3 font-mono text-xs">
+              <span class="px-2 py-0.5 bg-signal text-white rounded">${d.year}</span>
+              <span class="font-semibold tabular-nums">${d.price}</span>
+            </div>
+            <h3 class="mt-4 text-3xl font-bold tracking-tight">${d.name}</h3>
+            <p class="font-mono text-xs text-neutral-500 mt-1">${d.role}</p>
+            <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">${d.summary}</p>
+          </div>
+          <dl class="mt-6 pt-5 border-t border-chassis/15 dark:border-white/15 divide-y divide-chassis/10 dark:divide-white/10 text-xs">
+            ${d.specs.map(([k, v]) => `
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="font-mono text-neutral-500">${k}</dt>
+                <dd class="font-medium text-right">${v}</dd>
+              </div>
+            `).join('')}
+          </dl>
+        `;
+
+        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          gsap.fromTo(canvasEl, { opacity: 0, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'power3.out' });
+          gsap.fromTo(specEl.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' });
+
+          // Device-specific vector choreography
+          const reel = document.getElementById('tpReel');
+          if (reel) {
+            deviceAnimTweens.push(gsap.to(reel, { rotation: 360, transformOrigin: 'center center', duration: 6, repeat: -1, ease: 'none' }));
+          }
+          const fader = document.getElementById('koFader');
+          if (fader) {
+            deviceAnimTweens.push(gsap.to(fader, { y: 40, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+          }
+          const rings = canvasEl.querySelectorAll('.pulse-ring');
+          if (rings.length) {
+            deviceAnimTweens.push(gsap.to(rings, { scale: 1.15, opacity: 1, transformOrigin: 'center center', duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: 0.15 }));
+          }
+          const txFaders = canvasEl.querySelectorAll('.tx-fader');
+          if (txFaders.length) {
+            txFaders.forEach((f, idx) => {
+              deviceAnimTweens.push(gsap.to(f, { y: (idx % 2 === 0 ? -18 : 16), duration: 1.1 + idx * 0.15, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+            });
+          }
+          const spinners = canvasEl.querySelectorAll('.spin-slow');
+          if (spinners.length) {
+            deviceAnimTweens.push(gsap.to(spinners, { rotation: 360, transformOrigin: 'center center', duration: 8, repeat: -1, ease: 'none', stagger: 0.3 }));
+          }
+          const drawLines = canvasEl.querySelectorAll('.draw-line');
+          drawLines.forEach((line) => {
+            const len = line.getTotalLength ? line.getTotalLength() : 200;
+            gsap.set(line, { strokeDasharray: len, strokeDashoffset: len });
+            deviceAnimTweens.push(gsap.to(line, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out' }));
+          });
+        }
+      }
+
+      tabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-dev]');
+        if (!btn) return;
+        activeDevice = btn.dataset.dev;
+        renderDeviceTabs();
+        renderDeviceStage();
+      });
+
+      renderDeviceTabs();
+      renderDeviceStage();
+
+      // --- GSAP Page Choreography & ScrollTrigger ---
+      if (window.gsap) {
+        gsap.registerPlugin(ScrollTrigger);
+        const mm = gsap.matchMedia();
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          // Scroll progress bar
+          gsap.to('#scrollBar', {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: { start: 0, end: 'max', scrub: 0.1 }
+          });
+
+          // Hero entrance timeline
+          const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+          tl.from('.hero-line', { yPercent: 115, duration: 0.85, stagger: 0.09 })
+            .from('.hero-fade', { opacity: 0, y: 16, duration: 0.6, stagger: 0.08 }, '-=0.5')
+            .from('.hero-device', { opacity: 0, y: 24, scale: 0.96, duration: 0.75 }, '-=0.55');
+
+          // Continuous OLED dot travel
+          gsap.to('#oledDot', {
+            attr: { cx: 270 },
+            duration: 2.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+
+          // Timeline spine draw
+          gsap.to('#timelineSpine', {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#timeline',
+              start: 'top 70%',
+              end: 'bottom 80%',
+              scrub: 0.3
+            }
+          });
+
+          // Timeline cards reveal
+          gsap.from('.tl-item', {
+            opacity: 0,
+            x: 24,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#timeline',
+              start: 'top 72%',
+              once: true
+            }
+          });
+
+          // Metric cards reveal
+          gsap.from('.metric-card', {
+            opacity: 0,
+            y: 22,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.metric-card',
+              start: 'top 85%',
+              once: true
+            }
+          });
+
+          // Magnetic buttons (fine pointer only)
+          if (window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.magnetic').forEach((btn) => {
+              const xTo = gsap.quickTo(btn, 'x', { duration: 0.35, ease: 'power3.out' });
+              const yTo = gsap.quickTo(btn, 'y', { duration: 0.35, ease: 'power3.out' });
+              btn.addEventListener('pointermove', (e) => {
+                const r = btn.getBoundingClientRect();
+                xTo((e.clientX - (r.left + r.width / 2)) * 0.22);
+                yTo((e.clientY - (r.top + r.height / 2)) * 0.22);
+              });
+              btn.addEventListener('pointerleave', () => {
+                xTo(0);
+                yTo(0);
+              });
+            });
+
+            // Custom precision cursor ring
+            const ring = document.getElementById('cursorRing');
+            if (ring) {
+              const cx = gsap.quickTo(ring, 'x', { duration: 0.18, ease: 'power3.out' });
+              const cy = gsap.quickTo(ring, 'y', { duration: 0.18, ease: 'power3.out' });
+              window.addEventListener('pointermove', (e) => {
+                ring.style.opacity = '1';
+                cx(e.clientX);
+                cy(e.clientY);
+              });
+              document.querySelectorAll('a, button, .synth-key').forEach((el) => {
+                el.addEventListener('pointerenter', () => ring.classList.add('is-active'));
+                el.addEventListener('pointerleave', () => ring.classList.remove('is-active'));
+              });
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

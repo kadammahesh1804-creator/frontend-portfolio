@@ -1,5 +1,43 @@
 [
   {
+    "title": "teenage engineering — Vector-Animated Showcase",
+    "slug": "teenage-engineering-studio",
+    "date": "2026-12-25",
+    "category": "Creative & GSAP Motion",
+    "summary": "Awwwards-style vector-animated industrial design showcase with GSAP ScrollTrigger choreography, 5 animated SVG hardware blueprints, magnetic buttons, and a playable Web Audio synth.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JS",
+      "GSAP",
+      "ScrollTrigger",
+      "Inline SVG",
+      "Web Audio API"
+    ],
+    "folder": "projects/2026-12-25_teenage-engineering-studio",
+    "liveUrl": "./projects/2026-12-25_teenage-engineering-studio/index.html",
+    "accent": "#FF5500",
+    "featured": true
+  },
+  {
+    "title": "Blue Bottle Coffee — Specialty Storefront",
+    "slug": "blue-bottle-ecommerce",
+    "date": "2026-12-25",
+    "category": "E-Commerce",
+    "summary": "Editorial specialty coffee storefront featuring real publicly listed blends, tasting notes, cafe locations, real Unsplash photography, quick-view options, subscription toggle, and persistent shopping bag.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "LocalStorage",
+      "Real Photography"
+    ],
+    "folder": "projects/2026-12-25_blue-bottle-ecommerce",
+    "liveUrl": "./projects/2026-12-25_blue-bottle-ecommerce/index.html",
+    "accent": "#01A1DD",
+    "featured": true
+  },
+  {
     "title": "Strata — SaaS Pricing & Plan Comparator",
     "slug": "saas-pricing-comparator",
     "date": "2026-12-25",
