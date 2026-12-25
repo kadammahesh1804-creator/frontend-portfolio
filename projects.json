@@ -17,7 +17,8 @@
     "folder": "projects/2026-12-25_teenage-engineering-studio",
     "liveUrl": "./projects/2026-12-25_teenage-engineering-studio/index.html",
     "accent": "#FF5500",
-    "featured": true
+    "featured": true,
+    "source": "local"
   },
   {
     "title": "Blue Bottle Coffee — Specialty Storefront",
@@ -35,7 +36,8 @@
     "folder": "projects/2026-12-25_blue-bottle-ecommerce",
     "liveUrl": "./projects/2026-12-25_blue-bottle-ecommerce/index.html",
     "accent": "#01A1DD",
-    "featured": true
+    "featured": true,
+    "source": "local"
   },
   {
     "title": "Strata — SaaS Pricing & Plan Comparator",
@@ -53,6 +55,187 @@
     "folder": "projects/2026-12-25_saas-pricing-comparator",
     "liveUrl": "./projects/2026-12-25_saas-pricing-comparator/index.html",
     "accent": "#2563EB",
-    "featured": true
+    "featured": true,
+    "source": "local"
+  },
+  {
+    "title": "Case #2026 — Detective Noir Portfolio",
+    "slug": "case-2026-portfolio",
+    "date": "2026-08-06",
+    "category": "Creative & GSAP Motion",
+    "summary": "Interactive detective-themed personal portfolio (Case File #2026) featuring a flashlight cursor effect, command center navigation, interrogation terminal, biometric skill scanner, and evidence corkboard.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JS",
+      "GSAP",
+      "TextPlugin",
+      "Lucide Icons"
+    ],
+    "liveUrl": "https://aesthetic-moonbeam-d1ade8.netlify.app/",
+    "repoUrl": "https://github.com/kadammahesh1804-creator/MY-PORTFOLIO",
+    "accent": "#DC2626",
+    "featured": true,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "Khan Rukhsar Portfolio",
+    "slug": "khan-rukhsar-portfolio",
+    "date": "2026-08-01",
+    "category": "Client Work",
+    "summary": "Personalized digital portfolio built with custom UI layouts, smooth animations, and modern responsive presentation tailored to individual identity.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive UI"
+    ],
+    "liveUrl": "https://khanrukhsar.netlify.app/",
+    "thumbnail": "https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/khan-rukhsar.png",
+    "accent": "#18181B",
+    "featured": true,
+    "external": true,
+    "source": "client"
+  },
+  {
+    "title": "Artist Marketplace (Artiqoo)",
+    "slug": "artist-marketplace",
+    "date": "2026-07-28",
+    "category": "Client Work",
+    "summary": "Dynamic e-commerce marketplace concept designed for creators with structured catalog browsing and user-centric transactional layouts.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "E-Commerce UI"
+    ],
+    "liveUrl": "https://deluxe-fenglisu-c0b0c3.netlify.app/",
+    "thumbnail": "https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/artiqoo.png",
+    "accent": "#7C3AED",
+    "featured": true,
+    "external": true,
+    "source": "client"
+  },
+  {
+    "title": "AuraEdge Solutions",
+    "slug": "auraedge-solutions",
+    "date": "2026-07-24",
+    "category": "Client Work",
+    "summary": "Corporate B2B web presence built for AuraEdge Solutions using structured visual assets and custom styling to highlight brand credibility.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Corporate UI"
+    ],
+    "liveUrl": "https://auraedgesolutions.in/",
+    "thumbnail": "https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/aura-edge.png",
+    "accent": "#0EA5E9",
+    "featured": true,
+    "external": true,
+    "source": "client"
+  },
+  {
+    "title": "Atharva Global Logistics",
+    "slug": "atharva-global-logistics",
+    "date": "2026-07-20",
+    "category": "Client Work",
+    "summary": "Digital logistics interface showcasing supply chain services, structured tracking UI concepts, and crisp enterprise presentation.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Logistics UI"
+    ],
+    "liveUrl": "https://atharvagloballogistic.netlify.app/",
+    "thumbnail": "https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/atharva-global.png",
+    "accent": "#0F766E",
+    "featured": true,
+    "external": true,
+    "source": "client"
+  },
+  {
+    "title": "Auth Using Next.js & Supabase",
+    "slug": "auth-using-next",
+    "date": "2026-02-14",
+    "category": "Full-Stack & Auth",
+    "summary": "Authentication login flow built with Next.js, TypeScript, Tailwind CSS, and Supabase backend integration.",
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Tailwind CSS"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/auth-suing-next",
+    "accent": "#10B981",
+    "featured": false,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "Temperature Converter",
+    "slug": "temperature-converter",
+    "date": "2026-08-06",
+    "category": "HTML & CSS Projects",
+    "summary": "Lightweight browser utility for converting temperatures across units using clean HTML, CSS, and client-side scripting.",
+    "tech": [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/Temperature-Converter",
+    "accent": "#F59E0B",
+    "featured": false,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "HTML & CSS Game 2",
+    "slug": "html-css-game-2",
+    "date": "2026-08-06",
+    "category": "HTML & CSS Projects",
+    "summary": "Interactive browser mini-game built purely with semantic HTML and creative CSS state styling—zero JavaScript frameworks.",
+    "tech": [
+      "HTML5",
+      "CSS3"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/HTML_CSS_GAME_2",
+    "accent": "#EC4899",
+    "featured": false,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "HTML & CSS Game 1",
+    "slug": "html-css-game-1",
+    "date": "2026-08-06",
+    "category": "HTML & CSS Projects",
+    "summary": "Playable mini-game experiment created using only HTML and CSS layout, hover, and transition techniques.",
+    "tech": [
+      "HTML5",
+      "CSS3"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/HTML_CSS_GAME_1",
+    "accent": "#6366F1",
+    "featured": false,
+    "external": true,
+    "source": "github"
+  },
+  {
+    "title": "Resume — Pure HTML Edition",
+    "slug": "resume-only-html",
+    "date": "2026-08-06",
+    "category": "HTML & CSS Projects",
+    "summary": "Clean, accessible semantic resume layout built with pure HTML5 structure showcasing Mahesh Kadam's profile and education.",
+    "tech": [
+      "HTML5",
+      "Semantic Markup"
+    ],
+    "repoUrl": "https://github.com/kadammahesh1804-creator/resume-only-html",
+    "accent": "#334155",
+    "featured": false,
+    "external": true,
+    "source": "github"
   }
 ]

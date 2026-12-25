@@ -41,7 +41,7 @@ if ($envFiles.Count -eq 0) {
   }
 }
 
-# 3. Validate projects.json and match folders under projects/
+# 3. Validate projects.json (supports local folders and external GitHub/client entries)
 $projectsJsonPath = Join-Path $root 'projects.json'
 $catalogFolders = New-Object System.Collections.Generic.HashSet[string]([StringComparer]::OrdinalIgnoreCase)
 
@@ -49,14 +49,13 @@ if (Test-Path -LiteralPath $projectsJsonPath -PathType Leaf) {
   try {
     $rawJson = Get-Content -LiteralPath $projectsJsonPath -Raw -Encoding UTF8
     $parsed = $rawJson | ConvertFrom-Json
-    # Ensure array handling even when 1 item exists
     $projects = @($parsed)
     Add-Pass "projects.json is valid JSON ($($projects.Count) project(s))"
 
-    $requiredKeys = @('title', 'slug', 'date', 'category', 'summary', 'tech', 'folder', 'liveUrl')
+    $commonKeys = @('title', 'slug', 'date', 'category', 'summary', 'tech')
     foreach ($p in $projects) {
       $label = if ($p.slug) { $p.slug } else { '<unknown>' }
-      foreach ($k in $requiredKeys) {
+      foreach ($k in $commonKeys) {
         if (-not $p.PSObject.Properties[$k] -or [string]::IsNullOrWhiteSpace([string]$p.$k)) {
           Add-Fail "projects.json entry '$label' missing or empty field '$k'"
         }
@@ -66,24 +65,40 @@ if (Test-Path -LiteralPath $projectsJsonPath -PathType Leaf) {
         Add-Fail "projects.json entry '$label' has invalid date format '$($p.date)' (expected YYYY-MM-DD)"
       }
 
-      $normFolder = ($p.folder -replace '\\', '/').Trim('/')
-      [void]$catalogFolders.Add($normFolder)
-
-      $projectDir = Join-Path $root $normFolder
-      if (-not (Test-Path -LiteralPath $projectDir -PathType Container)) {
-        Add-Fail "projects.json entry '$label' points to missing folder: $normFolder"
-      } else {
-        $pHtml = Join-Path $projectDir 'index.html'
-        $pReadme = Join-Path $projectDir 'README.md'
-        if (Test-Path -LiteralPath $pHtml -PathType Leaf) {
-          Add-Pass "Project folder & index.html verified: $normFolder"
+      $isExternal = ($p.PSObject.Properties['external'] -and $p.external -eq $true)
+      if ($isExternal) {
+        $hasLive = ($p.PSObject.Properties['liveUrl'] -and [string]$p.liveUrl -match '^https?://')
+        $hasRepo = ($p.PSObject.Properties['repoUrl'] -and [string]$p.repoUrl -match '^https?://')
+        if ($hasLive -or $hasRepo) {
+          Add-Pass "External project link verified: $label"
         } else {
-          Add-Fail "Missing index.html in project folder: $normFolder"
+          Add-Fail "External project '$label' must have a valid http(s) liveUrl or repoUrl"
         }
-        if (Test-Path -LiteralPath $pReadme -PathType Leaf) {
-          Add-Pass "Project README.md verified: $normFolder"
+      } else {
+        foreach ($lk in @('folder', 'liveUrl')) {
+          if (-not $p.PSObject.Properties[$lk] -or [string]::IsNullOrWhiteSpace([string]$p.$lk)) {
+            Add-Fail "Local project '$label' missing required field '$lk'"
+          }
+        }
+        $normFolder = ($p.folder -replace '\\', '/').Trim('/')
+        [void]$catalogFolders.Add($normFolder)
+
+        $projectDir = Join-Path $root $normFolder
+        if (-not (Test-Path -LiteralPath $projectDir -PathType Container)) {
+          Add-Fail "projects.json entry '$label' points to missing folder: $normFolder"
         } else {
-          Add-Fail "Missing README.md in project folder: $normFolder"
+          $pHtml = Join-Path $projectDir 'index.html'
+          $pReadme = Join-Path $projectDir 'README.md'
+          if (Test-Path -LiteralPath $pHtml -PathType Leaf) {
+            Add-Pass "Local project folder & index.html verified: $normFolder"
+          } else {
+            Add-Fail "Missing index.html in project folder: $normFolder"
+          }
+          if (Test-Path -LiteralPath $pReadme -PathType Leaf) {
+            Add-Pass "Local project README.md verified: $normFolder"
+          } else {
+            Add-Fail "Missing README.md in project folder: $normFolder"
+          }
         }
       }
     }
@@ -134,7 +149,6 @@ foreach ($hf in $htmlFiles) {
     Add-Fail "Missing responsive viewport meta in $relPath"
   }
 
-  # Check local relative href/src attributes (skip template literals with ${)
   $attrMatches = [regex]::Matches($content, '(?is)\b(?:href|src)\s*=\s*["'']([^"'']+)["'']')
   foreach ($m in $attrMatches) {
     $target = $m.Groups[1].Value.Trim()
@@ -160,7 +174,6 @@ foreach ($hf in $htmlFiles) {
   }
 }
 
-# Verify root index.html references and fetches projects.json
 $rootIndexPath = Join-Path $root 'index.html'
 if (Test-Path -LiteralPath $rootIndexPath -PathType Leaf) {
   $rootHtml = Get-Content -LiteralPath $rootIndexPath -Raw -Encoding UTF8
@@ -171,7 +184,7 @@ if (Test-Path -LiteralPath $rootIndexPath -PathType Leaf) {
   }
 }
 
-# 5. Lightweight secret scan across all text files (excluding .git and verify.ps1 itself)
+# 5. Secret scan
 $secretPatterns = @(
   'sk-[A-Za-z0-9]{20,}',
   'ghp_[A-Za-z0-9]{30,}',
@@ -203,7 +216,6 @@ if (-not $secretFound) {
   Add-Pass "No hardcoded API keys or secret patterns detected"
 }
 
-# Summary
 Write-Host ""
 foreach ($p in $passes) { Write-Host "  $p" -ForegroundColor Green }
 foreach ($f in $failures) { Write-Host "  $f" -ForegroundColor Red }
