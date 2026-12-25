@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend Developer Portfolio — Selected UI Projects</title>
+  <meta
+    name="description"
+    content="Recruiter-ready portfolio of zero-build, responsive, accessible frontend web projects built with semantic HTML5, Tailwind CSS, and Vanilla JavaScript."
+  />
+
+  <!-- Apply saved or system color theme before paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Swiss architectural dot/grid background */
+    .swiss-grid {
+      background-image:
+        linear-gradient(to right, rgba(115, 115, 115, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(115, 115, 115, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .dark .swiss-grid {
+      background-image:
+        linear-gradient(to right, rgba(212, 212, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 212, 212, 0.05) 1px, transparent 1px);
+    }
+
+    /* Clean focus visibility */
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Clamp summaries cleanly without extra plugins */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+  <a
+    href="#projects"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:text-sm focus:font-medium focus:rounded-md"
+  >
+    Skip to projects
+  </a>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 flex items-center justify-center font-mono text-xs font-bold tracking-tight">
+          FE
+        </span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base">
+          Frontend Portfolio
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-2 sm:gap-5">
+        <a
+          href="#projects"
+          class="hidden sm:inline-block text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
+        >
+          Projects
+        </a>
+        <a
+          href="./README.md"
+          class="hidden sm:inline-block text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
+        >
+          README
+        </a>
+        <a
+          href="https://github.com/kadammahesh1804-creator"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 hover:text-blue-600 dark:text-neutral-300 dark:hover:text-blue-400 transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-9 h-9 inline-flex items-center justify-center rounded border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero / Developer Bio Header -->
+    <section class="border-b border-neutral-200 dark:border-neutral-800 swiss-grid">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 mb-6 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-mono uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
+              <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              Open to Frontend &amp; Web Developer Roles
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.06]">
+              Interfaces built with clarity, speed, and zero bloat.
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
+              Curated frontend engineering showcase by
+              <span class="text-neutral-900 dark:text-neutral-100 font-medium">kadammahesh1804-creator</span>.
+              Every project is self-contained, mobile-first, accessible, and written in semantic HTML5,
+              Tailwind CSS, and Vanilla JavaScript — no build step required.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition-colors"
+              >
+                Browse Projects
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/kadammahesh1804-creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-neutral-900 dark:hover:border-neutral-400 text-neutral-900 dark:text-neutral-100 text-sm font-medium rounded transition-colors"
+              >
+                GitHub Profile
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Concise Technical Stack / Index Card -->
+          <div class="lg:col-span-4 border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400 mb-3">
+              System Profile
+            </p>
+            <dl class="divide-y divide-neutral-200 dark:divide-neutral-800 text-sm">
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-neutral-500 dark:text-neutral-400">Core Stack</dt>
+                <dd class="font-mono text-xs text-right">HTML5 / Tailwind / JS</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-neutral-500 dark:text-neutral-400">Architecture</dt>
+                <dd class="font-mono text-xs text-right">Zero-Build Static</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-neutral-500 dark:text-neutral-400">Deployment</dt>
+                <dd class="font-mono text-xs text-right">GitHub Pages CI</dd>
+              </div>
+              <div class="py-2.5 flex justify-between gap-4">
+                <dt class="text-neutral-500 dark:text-neutral-400">Indexed Builds</dt>
+                <dd id="statCount" class="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 text-right">—</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls & Projects Grid -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+            Archive
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Selected Projects</h2>
+          <p id="resultCount" class="mt-1 text-sm text-neutral-500 dark:text-neutral-400" aria-live="polite">
+            Loading project catalog...
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-72">
+            <label for="searchInput" class="sr-only">Search projects</label>
+            <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search title, tech, category... ( / )"
+              autocomplete="off"
+              class="w-full h-10 pl-9 pr-3 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="sortSelect" class="sr-only">Sort projects</label>
+            <select
+              id="sortSelect"
+              class="w-full sm:w-40 h-10 px-3 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+            >
+              <option value="newest">Sort: Newest</option>
+              <option value="oldest">Sort: Oldest</option>
+              <option value="title">Sort: Title A–Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div
+        id="categoryFilters"
+        role="group"
+        aria-label="Filter projects by category"
+        class="flex flex-wrap items-center gap-2 py-6"
+      ></div>
+
+      <!-- Project Cards Grid -->
+      <div
+        id="projectGrid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      ></div>
+
+      <!-- Empty Search State -->
+      <div
+        id="emptyState"
+        class="hidden border border-dashed border-neutral-300 dark:border-neutral-700 py-14 px-6 text-center rounded"
+      >
+        <p class="font-mono text-xs uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+          No Matches
+        </p>
+        <p class="mt-2 text-base font-medium">No projects match your current search or category.</p>
+        <button
+          id="resetFilters"
+          type="button"
+          class="mt-4 px-4 py-2 text-sm font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 rounded hover:opacity-90 transition-opacity"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      <!-- Error / Local file:// Notice -->
+      <div
+        id="errorState"
+        class="hidden border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-6 rounded"
+        role="alert"
+      >
+        <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-200">
+          Unable to load <code>projects.json</code>
+        </h3>
+        <p class="mt-1 text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
+          If you opened this page directly from your folder (<code>file://</code>), browsers block
+          <code>fetch()</code> requests. View it via GitHub Pages, VS Code Live Server, or run
+          <code>python -m http.server 8000</code> in this directory.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Swiss Footer -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+      <p class="font-mono">
+        Zero-build portfolio system &middot; HTML5 + Tailwind CSS + Vanilla JS
+      </p>
+      <div class="flex items-center gap-5">
+        <a href="./projects.json" class="hover:text-neutral-900 dark:hover:text-white transition-colors font-mono">
+          projects.json
+        </a>
+        <a href="./AUTOMATION_RULES.md" class="hover:text-neutral-900 dark:hover:text-white transition-colors font-mono">
+          rules
+        </a>
+        <a
+          href="https://github.com/kadammahesh1804-creator"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-neutral-900 dark:hover:text-white transition-colors font-mono"
+        >
+          github
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Theme Management ---
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeAria() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeAria();
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeAria();
+      });
+
+      // --- State ---
+      let allProjects = [];
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let sortOrder = 'newest';
+
+      const gridEl = document.getElementById('projectGrid');
+      const filtersEl = document.getElementById('categoryFilters');
+      const countEl = document.getElementById('resultCount');
+      const statCountEl = document.getElementById('statCount');
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const emptyState = document.getElementById('emptyState');
+      const resetFiltersBtn = document.getElementById('resetFilters');
+      const errorState = document.getElementById('errorState');
+
+      // --- Safe helpers ---
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeColor(hex) {
+        return /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#2563EB';
+      }
+
+      function formatDisplayDate(iso) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          timeZone: 'UTC'
+        });
+      }
+
+      // Generate a crisp, zero-dependency geometric Swiss SVG thumbnail per project
+      function buildPreviewSvg(project, index) {
+        const accent = sanitizeColor(project.accent);
+        const num = String(index + 1).padStart(2, '0');
+        const variant = index % 3;
+
+        if (variant === 0) {
+          // Pricing / matrix geometric motif
+          return `
+            <svg viewBox="0 0 360 176" class="w-full h-full" role="img" aria-label="${escapeHtml(project.title)} preview graphic">
+              <rect width="360" height="176" fill="currentColor" class="text-neutral-100 dark:text-neutral-900" />
+              <g stroke="currentColor" stroke-width="1" class="text-neutral-200 dark:text-neutral-800">
+                <line x1="0" y1="44" x2="360" y2="44" />
+                <line x1="0" y1="88" x2="360" y2="88" />
+                <line x1="0" y1="132" x2="360" y2="132" />
+                <line x1="90" y1="0" x2="90" y2="176" />
+                <line x1="180" y1="0" x2="180" y2="176" />
+                <line x1="270" y1="0" x2="270" y2="176" />
+              </g>
+              <rect x="44" y="54" width="76" height="90" rx="3" fill="currentColor" class="text-white dark:text-neutral-950" stroke="currentColor" stroke-opacity="0.15" />
+              <rect x="142" y="34" width="76" height="110" rx="3" fill="${accent}" />
+              <rect x="240" y="54" width="76" height="90" rx="3" fill="currentColor" class="text-white dark:text-neutral-950" stroke="currentColor" stroke-opacity="0.15" />
+              <rect x="56" y="72" width="32" height="5" rx="1" fill="currentColor" class="text-neutral-300 dark:text-neutral-700" />
+              <rect x="56" y="88" width="52" height="4" rx="1" fill="currentColor" class="text-neutral-200 dark:text-neutral-800" />
+              <rect x="56" y="100" width="44" height="4" rx="1" fill="currentColor" class="text-neutral-200 dark:text-neutral-800" />
+              <rect x="154" y="52" width="36" height="6" rx="1" fill="#ffffff" fill-opacity="0.95" />
+              <rect x="154" y="70" width="52" height="4" rx="1" fill="#ffffff" fill-opacity="0.65" />
+              <rect x="154" y="82" width="46" height="4" rx="1" fill="#ffffff" fill-opacity="0.65" />
+              <rect x="154" y="116" width="52" height="14" rx="2" fill="#ffffff" />
+              <rect x="252" y="72" width="34" height="5" rx="1" fill="currentColor" class="text-neutral-300 dark:text-neutral-700" />
+              <rect x="252" y="88" width="52" height="4" rx="1" fill="currentColor" class="text-neutral-200 dark:text-neutral-800" />
+              <rect x="252" y="100" width="40" height="4" rx="1" fill="currentColor" class="text-neutral-200 dark:text-neutral-800" />
+              <text x="16" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="currentColor" class="text-neutral-500 dark:text-neutral-400">/${num}</text>
+            </svg>`;
+        }
+
+        if (variant === 1) {
+          return `
+            <svg viewBox="0 0 360 176" class="w-full h-full" role="img" aria-label="${escapeHtml(project.title)} preview graphic">
+              <rect width="360" height="176" fill="currentColor" class="text-neutral-100 dark:text-neutral-900" />
+              <circle cx="180" cy="88" r="56" fill="none" stroke="${accent}" stroke-width="2" />
+              <circle cx="180" cy="88" r="32" fill="${accent}" fill-opacity="0.16" />
+              <rect x="148" y="82" width="64" height="12" rx="2" fill="${accent}" />
+              <text x="16" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="currentColor" class="text-neutral-500 dark:text-neutral-400">/${num}</text>
+            </svg>`;
+        }
+
+        return `
+          <svg viewBox="0 0 360 176" class="w-full h-full" role="img" aria-label="${escapeHtml(project.title)} preview graphic">
+            <rect width="360" height="176" fill="currentColor" class="text-neutral-100 dark:text-neutral-900" />
+            <rect x="36" y="46" width="120" height="84" rx="2" fill="${accent}" />
+            <rect x="172" y="46" width="152" height="36" rx="2" fill="currentColor" class="text-white dark:text-neutral-950" stroke="currentColor" stroke-opacity="0.15" />
+            <rect x="172" y="94" width="152" height="36" rx="2" fill="currentColor" class="text-white dark:text-neutral-950" stroke="currentColor" stroke-opacity="0.15" />
+            <text x="16" y="26" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="currentColor" class="text-neutral-500 dark:text-neutral-400">/${num}</text>
+          </svg>`;
+      }
+
+      // --- Rendering ---
+      function renderCategoryFilters() {
+        const categories = ['All', ...new Set(allProjects.map((p) => p.category).filter(Boolean))];
+        filtersEl.innerHTML = categories
+          .map((cat) => {
+            const isActive = cat === activeCategory;
+            const classes = isActive
+              ? 'bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-950 dark:border-white'
+              : 'bg-white text-neutral-700 border-neutral-300 hover:border-neutral-900 dark:bg-neutral-900 dark:text-neutral-300 dark:border-neutral-700 dark:hover:border-neutral-400';
+            return `
+              <button
+                type="button"
+                data-category="${escapeHtml(cat)}"
+                aria-pressed="${isActive}"
+                class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border rounded transition-colors ${classes}"
+              >
+                ${escapeHtml(cat)}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      function getFilteredProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = allProjects.filter((p) => {
+          const catMatch = activeCategory === 'All' || p.category === activeCategory;
+          if (!catMatch) return false;
+          if (!q) return true;
+          const haystack = [
+            p.title,
+            p.summary,
+            p.category,
+            p.slug,
+            ...(Array.isArray(p.tech) ? p.tech : [])
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        filtered.sort((a, b) => {
+          if (sortOrder === 'oldest') return String(a.date).localeCompare(String(b.date));
+          if (sortOrder === 'title') return String(a.title).localeCompare(String(b.title));
+          return String(b.date).localeCompare(String(a.date));
+        });
+
+        return filtered;
+      }
+
+      function renderProjects() {
+        const visible = getFilteredProjects();
+        const total = allProjects.length;
+
+        statCountEl.textContent = String(total).padStart(2, '0');
+        countEl.textContent = `Showing ${visible.length} of ${total} project${total === 1 ? '' : 's'}`;
+
+        if (visible.length === 0) {
+          gridEl.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        gridEl.innerHTML = visible
+          .map((project, idx) => {
+            const techTags = Array.isArray(project.tech)
+              ? project.tech
+                  .map(
+                    (tag) =>
+                      `<span class="px-2 py-0.5 text-[11px] font-mono bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded">${escapeHtml(tag)}</span>`
+                  )
+                  .join('')
+              : '';
+            const readmeHref = `./${String(project.folder).replace(/^\/+|\/+$/g, '')}/README.md`;
+            const liveHref = escapeHtml(project.liveUrl || `./${project.folder}/index.html`);
+            const displayIndex = allProjects.indexOf(project);
+
+            return `
+              <article class="group flex flex-col border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 rounded overflow-hidden hover:border-neutral-900 dark:hover:border-neutral-500 transition-colors">
+                <a href="${liveHref}" class="block aspect-[16/8] border-b border-neutral-200 dark:border-neutral-800 overflow-hidden bg-neutral-100 dark:bg-neutral-900" aria-label="Open live demo for ${escapeHtml(project.title)}">
+                  <div class="w-full h-full transition-transform duration-300 group-hover:scale-[1.02]">
+                    ${buildPreviewSvg(project, displayIndex >= 0 ? displayIndex : idx)}
+                  </div>
+                </a>
+
+                <div class="flex flex-col flex-1 p-5">
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2.5">
+                    <span>${escapeHtml(project.category)}</span>
+                    <time datetime="${escapeHtml(project.date)}">${escapeHtml(formatDisplayDate(project.date))}</time>
+                  </div>
+
+                  <h3 class="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white leading-snug">
+                    <a href="${liveHref}" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                      ${escapeHtml(project.title)}
+                    </a>
+                  </h3>
+
+                  <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                    ${escapeHtml(project.summary)}
+                  </p>
+
+                  <div class="mt-4 mb-5 flex flex-wrap gap-1.5">
+                    ${techTags}
+                  </div>
+
+                  <div class="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-neutral-100 dark:border-neutral-800/80">
+                    <a
+                      href="${liveHref}"
+                      class="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline underline-offset-4"
+                    >
+                      Live Demo
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                    <a
+                      href="${escapeHtml(readmeHref)}"
+                      class="text-xs font-mono text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors"
+                    >
+                      README &rarr;
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // --- Events ---
+      filtersEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('button[data-category]');
+        if (!btn) return;
+        activeCategory = btn.dataset.category;
+        renderCategoryFilters();
+        renderProjects();
+      });
+
+      searchInput.addEventListener('input', (event) => {
+        searchQuery = event.target.value;
+        renderProjects();
+      });
+
+      sortSelect.addEventListener('change', (event) => {
+        sortOrder = event.target.value;
+        renderProjects();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        activeCategory = 'All';
+        searchQuery = '';
+        searchInput.value = '';
+        renderCategoryFilters();
+        renderProjects();
+        searchInput.focus();
+      });
+
+      // Keyboard shortcut: press "/" to focus search
+      document.addEventListener('keydown', (event) => {
+        if (
+          event.key === '/' &&
+          document.activeElement.tagName !== 'INPUT' &&
+          document.activeElement.tagName !== 'TEXTAREA' &&
+          document.activeElement.tagName !== 'SELECT'
+        ) {
+          event.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      // --- Bootstrap from single source of truth ---
+      async function loadCatalog() {
+        try {
+          const response = await fetch('./projects.json', { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (!Array.isArray(data)) {
+            throw new Error('projects.json must be an array');
+          }
+          allProjects = data;
+          renderCategoryFilters();
+          renderProjects();
+        } catch (err) {
+          countEl.textContent = 'Catalog unavailable';
+          errorState.classList.remove('hidden');
+        }
+      }
+
+      loadCatalog();
+    })();
+  </script>
+</body>
+</html>

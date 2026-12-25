@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Strata — SaaS Pricing & Plan Comparator",
+    "slug": "saas-pricing-comparator",
+    "date": "2026-12-25",
+    "category": "SaaS & Product UI",
+    "summary": "Interactive pricing page with monthly/annual billing, seat-based cost math, currency switching, diff-only comparison matrix, itemized quote modal, and FAQ accordion.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "ARIA",
+      "Inline SVG"
+    ],
+    "folder": "projects/2026-12-25_saas-pricing-comparator",
+    "liveUrl": "./projects/2026-12-25_saas-pricing-comparator/index.html",
+    "accent": "#2563EB",
+    "featured": true
+  }
+]

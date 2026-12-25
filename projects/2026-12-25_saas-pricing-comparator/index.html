@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strata — Interactive SaaS Pricing &amp; Plan Comparator</title>
+  <meta
+    name="description"
+    content="Interactive SaaS pricing calculator and feature comparison matrix built with semantic HTML5, Tailwind CSS, and Vanilla JavaScript."
+  />
+
+  <!-- Apply saved or system color theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .swiss-dots {
+      background-image: radial-gradient(rgba(115, 115, 115, 0.2) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .dark .swiss-dots {
+      background-image: radial-gradient(rgba(212, 212, 212, 0.1) 1px, transparent 1px);
+    }
+
+    /* Custom accessible range slider */
+    input[type='range'].seat-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type='range'].seat-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type='range'].seat-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+  <a
+    href="#plans"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:text-sm focus:font-medium focus:rounded"
+  >
+    Skip to pricing plans
+  </a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-neutral-200 dark:border-neutral-800 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <!-- Custom geometric Strata SVG logo mark -->
+          <svg class="w-7 h-7" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#2563EB" />
+            <rect x="6" y="7" width="16" height="3.2" rx="1" fill="#FFFFFF" />
+            <rect x="6" y="12.4" width="12" height="3.2" rx="1" fill="#FFFFFF" fill-opacity="0.82" />
+            <rect x="6" y="17.8" width="8" height="3.2" rx="1" fill="#FFFFFF" fill-opacity="0.62" />
+          </svg>
+          <span class="font-semibold tracking-tight text-base">Strata</span>
+        </a>
+
+        <span class="hidden sm:inline-block h-4 w-px bg-neutral-200 dark:bg-neutral-800" aria-hidden="true"></span>
+
+        <a
+          href="../../index.html"
+          class="hidden sm:inline-flex items-center gap-1 text-xs font-mono text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors truncate"
+        >
+          &larr; Portfolio
+        </a>
+      </div>
+
+      <nav aria-label="Page sections" class="flex items-center gap-3 sm:gap-5">
+        <a href="#plans" class="hidden md:inline-block text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">Plans</a>
+        <a href="#compare" class="hidden md:inline-block text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">Compare</a>
+        <a href="#faq" class="hidden md:inline-block text-sm text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white transition-colors">FAQ</a>
+
+        <a
+          href="../../index.html"
+          class="sm:hidden text-xs font-mono text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 px-2 py-1 rounded"
+        >
+          &larr; Back
+        </a>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-9 h-9 inline-flex items-center justify-center rounded border border-neutral-200 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
+        >
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+    <!-- Hero Section -->
+    <section class="border-b border-neutral-200 dark:border-neutral-800 swiss-dots">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
+        <p class="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-mono uppercase tracking-widest border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300">
+          Interactive Pricing Demo
+        </p>
+
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.08]">
+          Predictable pricing that scales with your team.
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+          Configure billing cadence, team size, and currency to compare Strata workspace plans in real time.
+          All rates and conversion figures below are illustrative demo data.
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Configurator Bar + Pricing Cards -->
+    <section id="plans" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <!-- Control Panel -->
+      <div class="border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/70 rounded-lg p-5 sm:p-6 mb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Billing Cycle Toggle -->
+          <div class="lg:col-span-4">
+            <span class="block text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
+              Billing Cycle
+            </span>
+            <div class="inline-flex items-center p-1 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-md w-full sm:w-auto" role="group" aria-label="Billing cycle">
+              <button
+                id="billMonthly"
+                type="button"
+                aria-pressed="false"
+                class="flex-1 sm:flex-none px-4 py-1.5 text-sm font-medium rounded transition-colors"
+              >
+                Monthly
+              </button>
+              <button
+                id="billAnnual"
+                type="button"
+                aria-pressed="true"
+                class="flex-1 sm:flex-none px-4 py-1.5 text-sm font-medium rounded transition-colors inline-flex items-center justify-center gap-2"
+              >
+                Annual
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wide bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 rounded">
+                  -20%
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Team Seats Slider -->
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="seatSlider" class="text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+                Team Size
+              </label>
+              <span class="text-sm font-semibold font-mono tabular-nums">
+                <span id="seatValue">5</span> <span id="seatUnit">seats</span>
+              </span>
+            </div>
+            <input
+              id="seatSlider"
+              type="range"
+              min="1"
+              max="100"
+              value="5"
+              step="1"
+              aria-label="Number of team seats"
+              class="seat-slider w-full bg-neutral-200 dark:bg-neutral-700"
+            />
+            <div class="mt-2.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick seat presets">
+              <button type="button" data-seats="1" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">1</button>
+              <button type="button" data-seats="5" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">5</button>
+              <button type="button" data-seats="15" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">15</button>
+              <button type="button" data-seats="30" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">30</button>
+              <button type="button" data-seats="50" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">50</button>
+              <button type="button" data-seats="100" class="preset-btn px-2 py-0.5 text-[11px] font-mono border border-neutral-300 dark:border-neutral-700 rounded hover:border-blue-600 transition-colors">100</button>
+            </div>
+          </div>
+
+          <!-- Currency Selector -->
+          <div class="lg:col-span-3">
+            <label for="currencySelect" class="block text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
+              Currency
+            </label>
+            <select
+              id="currencySelect"
+              class="w-full h-10 px-3 text-sm font-medium bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-md focus:border-blue-600 transition-colors"
+            >
+              <option value="USD">USD ($) — US Dollar</option>
+              <option value="EUR">EUR (€) — Euro</option>
+              <option value="GBP">GBP (£) — British Pound</option>
+              <option value="INR">INR (₹) — Indian Rupee</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing Cards Container -->
+      <div id="planCards" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch" aria-live="polite"></div>
+
+      <p class="mt-4 text-xs text-neutral-500 dark:text-neutral-400 font-mono text-center sm:text-left">
+        * Illustrative static pricing &amp; FX rates (1 USD = 0.92 EUR = 0.79 GBP = 84 INR). Prices shown exclude applicable taxes.
+      </p>
+    </section>
+
+    <!-- Feature Comparison Matrix -->
+    <section id="compare" class="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+              Specifications
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Compare plan capabilities</h2>
+            <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+              Filter features or isolate only the differences between tiers.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative sm:w-64">
+              <label for="featureSearch" class="sr-only">Search features</label>
+              <svg class="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input
+                id="featureSearch"
+                type="search"
+                placeholder="Search features..."
+                class="w-full h-9 pl-9 pr-3 text-sm bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded focus:border-blue-600 transition-colors"
+              />
+            </div>
+
+            <label class="inline-flex items-center gap-2.5 h-9 px-3 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 rounded cursor-pointer select-none text-sm">
+              <input id="diffOnlyToggle" type="checkbox" class="w-4 h-4 accent-blue-600 rounded" />
+              <span>Differences only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Scrollable Table Wrapper for Mobile -->
+        <div class="overflow-x-auto border border-neutral-200 dark:border-neutral-800 rounded-lg bg-white dark:bg-neutral-900">
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead class="bg-neutral-50 dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
+              <tr>
+                <th scope="col" class="py-4 px-5 text-xs font-mono uppercase tracking-wider text-neutral-500 dark:text-neutral-400 w-2/5">
+                  Capability
+                </th>
+                <th scope="col" class="py-4 px-4 text-sm font-semibold text-center w-1/5">Starter</th>
+                <th scope="col" class="py-4 px-4 text-sm font-semibold text-center w-1/5 text-blue-600 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/30">
+                  Growth
+                </th>
+                <th scope="col" class="py-4 px-4 text-sm font-semibold text-center w-1/5">Enterprise</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody" class="divide-y divide-neutral-200 dark:divide-neutral-800 text-sm"></tbody>
+          </table>
+        </div>
+        <p id="matrixStatus" class="mt-3 text-xs font-mono text-neutral-500 dark:text-neutral-400" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Accessible FAQ Accordion -->
+    <section id="faq" class="border-t border-neutral-200 dark:border-neutral-800">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="mb-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+            FAQ
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Billing &amp; plan questions</h2>
+        </div>
+
+        <div id="faqList" class="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-neutral-500 dark:text-neutral-400">
+      <p>Strata Demo &middot; Self-contained HTML5 + Tailwind CSS + Vanilla JS</p>
+      <div class="flex items-center gap-5">
+        <a href="./README.md" class="hover:text-neutral-900 dark:hover:text-white transition-colors">Project README</a>
+        <a href="../../index.html" class="hover:text-neutral-900 dark:hover:text-white transition-colors">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Quote Summary Modal -->
+  <div
+    id="quoteModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quoteModalTitle"
+  >
+    <div id="modalBackdrop" class="fixed inset-0 bg-neutral-950/60 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 w-full max-w-md bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg shadow-xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-widest text-blue-600 dark:text-blue-400">
+            Estimate Summary
+          </p>
+          <h3 id="quoteModalTitle" class="text-lg font-semibold tracking-tight">Plan Estimate</h3>
+        </div>
+        <button
+          id="closeModal"
+          type="button"
+          aria-label="Close estimate modal"
+          class="w-8 h-8 inline-flex items-center justify-center rounded border border-neutral-200 dark:border-neutral-700 text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="quoteModalBody" class="px-6 py-5 text-sm"></div>
+
+      <div class="px-6 py-4 bg-neutral-50 dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3">
+        <span id="copyFeedback" class="text-xs font-mono text-emerald-600 dark:text-emerald-400" aria-live="polite"></span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            id="copyQuoteBtn"
+            type="button"
+            class="px-4 py-2 text-sm font-medium border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 hover:border-neutral-900 dark:hover:border-neutral-400 rounded transition-colors"
+          >
+            Copy summary
+          </button>
+          <button
+            id="doneModalBtn"
+            type="button"
+            class="px-4 py-2 text-sm font-medium bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Theme Toggle ---
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeAria() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeAria();
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeAria();
+        renderControls();
+      });
+
+      // --- Illustrative Pricing Data ---
+      const CURRENCIES = {
+        USD: { symbol: '$', rate: 1, locale: 'en-US' },
+        EUR: { symbol: '€', rate: 0.92, locale: 'de-DE' },
+        GBP: { symbol: '£', rate: 0.79, locale: 'en-GB' },
+        INR: { symbol: '₹', rate: 84, locale: 'en-IN' }
+      };
+
+      const ANNUAL_DISCOUNT = 0.2;
+
+      const PLANS = [
+        {
+          id: 'starter',
+          name: 'Starter',
+          tagline: 'For solo builders and small experiments getting started.',
+          baseMonthlyUsd: 0,
+          includedSeats: 3,
+          extraSeatMonthlyUsd: 0,
+          maxSeatsRecommended: 3,
+          popular: false,
+          ctaLabel: 'Review Starter Estimate',
+          highlights: [
+            'Up to 3 active workspace seats',
+            '2 active projects & sandbox preview',
+            'Community documentation & guides',
+            'Standard email notifications'
+          ]
+        },
+        {
+          id: 'growth',
+          name: 'Growth',
+          tagline: 'For product teams shipping collaborative workflows weekly.',
+          baseMonthlyUsd: 49,
+          includedSeats: 5,
+          extraSeatMonthlyUsd: 12,
+          maxSeatsRecommended: 49,
+          popular: true,
+          ctaLabel: 'Select Growth Estimate',
+          highlights: [
+            '5 seats included, scale smoothly per seat',
+            'Unlimited projects & version history',
+            'Role-based permissions & audit trail',
+            'Priority email support & webhooks'
+          ]
+        },
+        {
+          id: 'enterprise',
+          name: 'Enterprise',
+          tagline: 'For organizations requiring governance, SSO, and dedicated SLAs.',
+          baseMonthlyUsd: 199,
+          includedSeats: 15,
+          extraSeatMonthlyUsd: 18,
+          maxSeatsRecommended: 1000,
+          popular: false,
+          ctaLabel: 'Build Enterprise Estimate',
+          highlights: [
+            '15 seats included with volume tiers',
+            'SAML SSO, SCIM provisioning & IP rules',
+            '90-day immutable audit retention',
+            'Dedicated onboarding & SLA options'
+          ]
+        }
+      ];
+
+      const FEATURE_GROUPS = [
+        {
+          group: 'Core Platform',
+          rows: [
+            { name: 'Included team seats', starter: '3', growth: '5', enterprise: '15' },
+            { name: 'Active workspaces', starter: '2', growth: 'Unlimited', enterprise: 'Unlimited' },
+            { name: 'Version history retention', starter: '7 days', growth: '90 days', enterprise: '1 year' },
+            { name: 'API access & webhooks', starter: false, growth: true, enterprise: true }
+          ]
+        },
+        {
+          group: 'Collaboration',
+          rows: [
+            { name: 'Real-time comments & mentions', starter: true, growth: true, enterprise: true },
+            { name: 'Guest read-only reviewers', starter: '2', growth: '25', enterprise: 'Unlimited' },
+            { name: 'Custom approval workflows', starter: false, growth: true, enterprise: true },
+            { name: 'Shared component libraries', starter: false, growth: true, enterprise: true }
+          ]
+        },
+        {
+          group: 'Security & Governance',
+          rows: [
+            { name: 'TLS encryption in transit', starter: true, growth: true, enterprise: true },
+            { name: 'Two-factor authentication (2FA)', starter: true, growth: true, enterprise: true },
+            { name: 'Role-based access control (RBAC)', starter: false, growth: true, enterprise: true },
+            { name: 'SAML SSO & SCIM provisioning', starter: false, growth: false, enterprise: true },
+            { name: 'IP allowlist & session controls', starter: false, growth: false, enterprise: true }
+          ]
+        },
+        {
+          group: 'Support',
+          rows: [
+            { name: 'Documentation & community forum', starter: true, growth: true, enterprise: true },
+            { name: 'Priority email support', starter: false, growth: true, enterprise: true },
+            { name: 'Onboarding workshop & SLA', starter: false, growth: false, enterprise: true }
+          ]
+        }
+      ];
+
+      const FAQS = [
+        {
+          q: 'How is the annual discount calculated?',
+          a: 'Switching to Annual applies a 20% discount to both the base plan fee and any additional per-seat charges beyond included seats. The quote modal displays the exact annual savings compared to paying month-to-month.'
+        },
+        {
+          q: 'What happens if our team exceeds Starter’s 3 included seats?',
+          a: 'Starter is designed for small teams of up to 3 seats. When you move the seat slider above 3, the Starter card flags that your team size exceeds the plan limit and points you toward Growth or Enterprise for seamless scaling.'
+        },
+        {
+          q: 'Are the exchange rates and pricing figures live?',
+          a: 'No. Because this is a zero-build static frontend portfolio project with no paid APIs, prices and FX conversion multipliers (USD, EUR, GBP, INR) are illustrative static values clearly labeled for demonstration.'
+        },
+        {
+          q: 'Can I copy and share a configured plan estimate?',
+          a: 'Yes. Clicking any plan’s estimate button opens an itemized breakdown modal with a one-click Copy Summary action that formats the configuration as clean plain text for sharing in email or chat.'
+        }
+      ];
+
+      // --- App State ---
+      const state = {
+        annual: true,
+        seats: 5,
+        currency: 'USD',
+        diffOnly: false,
+        featureQuery: '',
+        activeQuoteText: ''
+      };
+
+      // --- DOM Refs ---
+      const billMonthlyBtn = document.getElementById('billMonthly');
+      const billAnnualBtn = document.getElementById('billAnnual');
+      const seatSlider = document.getElementById('seatSlider');
+      const seatValue = document.getElementById('seatValue');
+      const seatUnit = document.getElementById('seatUnit');
+      const currencySelect = document.getElementById('currencySelect');
+      const planCardsEl = document.getElementById('planCards');
+      const featureSearch = document.getElementById('featureSearch');
+      const diffOnlyToggle = document.getElementById('diffOnlyToggle');
+      const matrixBody = document.getElementById('matrixBody');
+      const matrixStatus = document.getElementById('matrixStatus');
+      const faqList = document.getElementById('faqList');
+
+      const quoteModal = document.getElementById('quoteModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const closeModalBtn = document.getElementById('closeModal');
+      const doneModalBtn = document.getElementById('doneModalBtn');
+      const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+      const quoteModalTitle = document.getElementById('quoteModalTitle');
+      const quoteModalBody = document.getElementById('quoteModalBody');
+      const copyFeedback = document.getElementById('copyFeedback');
+      let lastTriggerBtn = null;
+
+      // --- Math & Formatting ---
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatMoney(usdAmount) {
+        const cfg = CURRENCIES[state.currency] || CURRENCIES.USD;
+        const converted = Math.round(usdAmount * cfg.rate);
+        return `${cfg.symbol}${converted.toLocaleString(cfg.locale)}`;
+      }
+
+      function calculatePlan(plan) {
+        const extraSeats = Math.max(0, state.seats - plan.includedSeats);
+        const monthlyUndiscounted = plan.baseMonthlyUsd + extraSeats * plan.extraSeatMonthlyUsd;
+        const multiplier = state.annual ? 1 - ANNUAL_DISCOUNT : 1;
+        const effectiveMonthly = monthlyUndiscounted * multiplier;
+        const billedYearly = effectiveMonthly * 12;
+        const annualSavings = (monthlyUndiscounted - effectiveMonthly) * 12;
+        const exceedsCap = plan.id === 'starter' && state.seats > plan.maxSeatsRecommended;
+        return {
+          extraSeats,
+          monthlyUndiscounted,
+          effectiveMonthly,
+          billedYearly,
+          annualSavings,
+          exceedsCap
+        };
+      }
+
+      // --- Render Billing Toggle & Slider Progress ---
+      function renderControls() {
+        const activeClasses = ['bg-neutral-900', 'text-white', 'dark:bg-white', 'dark:text-neutral-950'];
+        const inactiveClasses = ['text-neutral-600', 'dark:text-neutral-400', 'hover:text-neutral-900', 'dark:hover:text-white'];
+
+        billMonthlyBtn.setAttribute('aria-pressed', String(!state.annual));
+        billAnnualBtn.setAttribute('aria-pressed', String(state.annual));
+
+        activeClasses.forEach((c) => {
+          billAnnualBtn.classList.toggle(c, state.annual);
+          billMonthlyBtn.classList.toggle(c, !state.annual);
+        });
+        inactiveClasses.forEach((c) => {
+          billAnnualBtn.classList.toggle(c, !state.annual);
+          billMonthlyBtn.classList.toggle(c, state.annual);
+        });
+
+        seatValue.textContent = String(state.seats);
+        seatUnit.textContent = state.seats === 1 ? 'seat' : 'seats';
+        const pct = ((state.seats - 1) / 99) * 100;
+        const trackColor = document.documentElement.classList.contains('dark') ? '#404040' : '#d4d4d4';
+        seatSlider.style.background = `linear-gradient(to right, #2563eb 0%, #2563eb ${pct}%, ${trackColor} ${pct}%, ${trackColor} 100%)`;
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          const isMatch = Number(btn.dataset.seats) === state.seats;
+          btn.classList.toggle('bg-blue-600', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+          btn.classList.toggle('border-blue-600', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      }
+
+      // --- Render Pricing Cards ---
+      function renderPlans() {
+        planCardsEl.innerHTML = PLANS.map((plan) => {
+          const calc = calculatePlan(plan);
+          const isFree = plan.baseMonthlyUsd === 0;
+          const borderClass = plan.popular
+            ? 'border-blue-600 dark:border-blue-500 ring-1 ring-blue-600/20'
+            : 'border-neutral-200 dark:border-neutral-800';
+          const btnClass = plan.popular
+            ? 'bg-blue-600 hover:bg-blue-700 text-white'
+            : 'bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950';
+
+          let subPriceNote = 'Free forever for solo & tiny teams';
+          if (calc.exceedsCap) {
+            subPriceNote = `Exceeds ${plan.maxSeatsRecommended}-seat limit — consider Growth`;
+          } else if (!isFree) {
+            const seatInfo =
+              calc.extraSeats > 0
+                ? `${plan.includedSeats} incl. + ${calc.extraSeats} extra`
+                : `Includes up to ${plan.includedSeats} seats`;
+            subPriceNote = state.annual
+              ? `${formatMoney(calc.billedYearly)} billed annually (${seatInfo})`
+              : `Billed monthly (${seatInfo})`;
+          }
+
+          return `
+            <article class="relative flex flex-col border ${borderClass} bg-white dark:bg-neutral-900 rounded-lg p-6 transition-colors ${calc.exceedsCap ? 'opacity-75' : ''}">
+              ${
+                plan.popular
+                  ? `<span class="absolute -top-3 left-6 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-widest bg-blue-600 text-white rounded">Recommended</span>`
+                  : ''
+              }
+
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold tracking-tight text-neutral-950 dark:text-white">${escapeHtml(plan.name)}</h3>
+                  <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed min-h-[2.75rem]">
+                    ${escapeHtml(plan.tagline)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-6 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="text-4xl font-bold tracking-tight tabular-nums text-neutral-950 dark:text-white">
+                    ${isFree ? formatMoney(0) : formatMoney(calc.effectiveMonthly)}
+                  </span>
+                  <span class="text-sm text-neutral-500 dark:text-neutral-400">/ month</span>
+                </div>
+
+                ${
+                  !isFree && state.annual
+                    ? `<p class="mt-1.5 text-xs font-mono text-emerald-700 dark:text-emerald-400 tabular-nums">Save ${formatMoney(calc.annualSavings)}/yr vs. monthly</p>`
+                    : `<p class="mt-1.5 text-xs font-mono text-transparent select-none" aria-hidden="true">—</p>`
+                }
+
+                <p class="mt-1.5 text-xs ${calc.exceedsCap ? 'text-amber-700 dark:text-amber-400 font-medium' : 'text-neutral-500 dark:text-neutral-400'}">
+                  ${escapeHtml(subPriceNote)}
+                </p>
+              </div>
+
+              <ul class="mt-6 space-y-3 text-sm text-neutral-700 dark:text-neutral-300 flex-1">
+                ${plan.highlights
+                  .map(
+                    (item) => `
+                      <li class="flex items-start gap-2.5">
+                        <svg class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5"></path>
+                        </svg>
+                        <span>${escapeHtml(item)}</span>
+                      </li>`
+                  )
+                  .join('')}
+              </ul>
+
+              <button
+                type="button"
+                data-plan-id="${escapeHtml(plan.id)}"
+                class="mt-8 w-full py-2.5 px-4 text-sm font-medium rounded transition-colors ${btnClass}"
+              >
+                ${escapeHtml(plan.ctaLabel)}
+              </button>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // --- Render Comparison Matrix ---
+      function renderCell(val) {
+        if (val === true) {
+          return `<span class="sr-only">Included</span><svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>`;
+        }
+        if (val === false) {
+          return `<span class="sr-only">Not included</span><span class="text-neutral-300 dark:text-neutral-600 font-mono" aria-hidden="true">—</span>`;
+        }
+        return `<span class="font-mono text-xs text-neutral-800 dark:text-neutral-200">${escapeHtml(val)}</span>`;
+      }
+
+      function renderMatrix() {
+        const q = state.featureQuery.trim().toLowerCase();
+        let shownRows = 0;
+        let totalRows = 0;
+        let html = '';
+
+        FEATURE_GROUPS.forEach((section) => {
+          const matching = section.rows.filter((row) => {
+            totalRows += 1;
+            const isIdentical = row.starter === row.growth && row.growth === row.enterprise;
+            if (state.diffOnly && isIdentical) return false;
+            if (q && !row.name.toLowerCase().includes(q) && !section.group.toLowerCase().includes(q)) {
+              return false;
+            }
+            return true;
+          });
+
+          if (matching.length === 0) return;
+
+          html += `
+            <tr class="bg-neutral-100/70 dark:bg-neutral-800/50">
+              <th colspan="4" scope="colgroup" class="py-2.5 px-5 text-[11px] font-mono uppercase tracking-widest text-neutral-600 dark:text-neutral-300">
+                ${escapeHtml(section.group)}
+              </th>
+            </tr>
+          `;
+
+          matching.forEach((row) => {
+            shownRows += 1;
+            html += `
+              <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors">
+                <th scope="row" class="py-3.5 px-5 font-normal text-neutral-800 dark:text-neutral-200">${escapeHtml(row.name)}</th>
+                <td class="py-3.5 px-4 text-center">${renderCell(row.starter)}</td>
+                <td class="py-3.5 px-4 text-center bg-blue-50/40 dark:bg-blue-950/20">${renderCell(row.growth)}</td>
+                <td class="py-3.5 px-4 text-center">${renderCell(row.enterprise)}</td>
+              </tr>
+            `;
+          });
+        });
+
+        if (shownRows === 0) {
+          html = `
+            <tr>
+              <td colspan="4" class="py-10 px-5 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                No capabilities match your current filter.
+              </td>
+            </tr>
+          `;
+        }
+
+        matrixBody.innerHTML = html;
+        matrixStatus.textContent = `Showing ${shownRows} of ${totalRows} capabilities${state.diffOnly ? ' (differences only)' : ''}.`;
+      }
+
+      // --- Render FAQ Accordion ---
+      function renderFaqs() {
+        faqList.innerHTML = FAQS.map(
+          (item, i) => `
+            <div>
+              <button
+                type="button"
+                class="faq-trigger w-full py-5 flex items-center justify-between gap-4 text-left font-medium text-neutral-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                aria-expanded="false"
+                aria-controls="faq-panel-${i}"
+              >
+                <span>${escapeHtml(item.q)}</span>
+                <svg class="faq-chevron w-4 h-4 shrink-0 text-neutral-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div id="faq-panel-${i}" class="hidden pb-5 pr-8 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                ${escapeHtml(item.a)}
+              </div>
+            </div>
+          `
+        ).join('');
+      }
+
+      // --- Quote Modal ---
+      function openQuoteModal(planId, triggerEl) {
+        const plan = PLANS.find((p) => p.id === planId);
+        if (!plan) return;
+        lastTriggerBtn = triggerEl || null;
+        copyFeedback.textContent = '';
+
+        const calc = calculatePlan(plan);
+        const cycleLabel = state.annual ? 'Annual (-20%)' : 'Monthly';
+        const seatLine =
+          calc.extraSeats > 0
+            ? `${state.seats} (${plan.includedSeats} included + ${calc.extraSeats} extra)`
+            : `${state.seats} (within ${plan.includedSeats} included)`;
+        const totalLabel = state.annual
+          ? `${formatMoney(calc.billedYearly)} / year`
+          : `${formatMoney(calc.effectiveMonthly)} / month`;
+
+        quoteModalTitle.textContent = `${plan.name} Plan Estimate`;
+        quoteModalBody.innerHTML = `
+          <dl class="divide-y divide-neutral-200 dark:divide-neutral-800">
+            <div class="py-2.5 flex justify-between gap-4">
+              <dt class="text-neutral-500 dark:text-neutral-400">Selected plan</dt>
+              <dd class="font-medium">${escapeHtml(plan.name)}</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <dt class="text-neutral-500 dark:text-neutral-400">Billing cycle</dt>
+              <dd class="font-mono text-xs">${escapeHtml(cycleLabel)}</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <dt class="text-neutral-500 dark:text-neutral-400">Team seats</dt>
+              <dd class="font-mono text-xs text-right tabular-nums">${escapeHtml(seatLine)}</dd>
+            </div>
+            <div class="py-2.5 flex justify-between gap-4">
+              <dt class="text-neutral-500 dark:text-neutral-400">Base plan rate</dt>
+              <dd class="font-mono text-xs tabular-nums">${formatMoney(plan.baseMonthlyUsd)}/mo</dd>
+            </div>
+            ${
+              calc.extraSeats > 0 && plan.extraSeatMonthlyUsd > 0
+                ? `
+                  <div class="py-2.5 flex justify-between gap-4">
+                    <dt class="text-neutral-500 dark:text-neutral-400">Additional seats (${calc.extraSeats} &times; ${formatMoney(plan.extraSeatMonthlyUsd)})</dt>
+                    <dd class="font-mono text-xs tabular-nums">${formatMoney(calc.extraSeats * plan.extraSeatMonthlyUsd)}/mo</dd>
+                  </div>`
+                : ''
+            }
+            ${
+              state.annual && calc.annualSavings > 0
+                ? `
+                  <div class="py-2.5 flex justify-between gap-4 text-emerald-700 dark:text-emerald-400">
+                    <dt>Annual discount (20%)</dt>
+                    <dd class="font-mono text-xs tabular-nums">&minus;${formatMoney(calc.annualSavings)}/yr</dd>
+                  </div>`
+                : ''
+            }
+            <div class="pt-4 pb-1 flex justify-between items-baseline gap-4">
+              <dt class="font-semibold text-neutral-950 dark:text-white">Estimated total</dt>
+              <dd class="text-xl font-bold font-mono tabular-nums text-blue-600 dark:text-blue-400">${escapeHtml(totalLabel)}</dd>
+            </div>
+          </dl>
+          ${
+            calc.exceedsCap
+              ? `<p class="mt-4 p-3 text-xs bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 rounded">Note: Starter supports up to ${plan.maxSeatsRecommended} seats. Select Growth or Enterprise for ${state.seats} seats.</p>`
+              : ''
+          }
+          <p class="mt-4 text-[11px] font-mono text-neutral-500 dark:text-neutral-400">
+            Illustrative demo estimate in ${escapeHtml(state.currency)}. Excludes taxes.
+          </p>
+        `;
+
+        state.activeQuoteText = [
+          `Strata Pricing Estimate (${plan.name})`,
+          `Billing Cycle: ${cycleLabel}`,
+          `Currency: ${state.currency}`,
+          `Team Seats: ${seatLine}`,
+          `Effective Monthly Rate: ${formatMoney(calc.effectiveMonthly)}/mo`,
+          `Estimated Total: ${totalLabel}`,
+          state.annual && calc.annualSavings > 0 ? `Annual Savings: ${formatMoney(calc.annualSavings)}/yr` : null,
+          `(Illustrative demo calculation)`
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        quoteModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+        closeModalBtn.focus();
+      }
+
+      function closeQuoteModal() {
+        quoteModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+        if (lastTriggerBtn) lastTriggerBtn.focus();
+      }
+
+      async function copyQuoteSummary() {
+        if (!state.activeQuoteText) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(state.activeQuoteText);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = state.activeQuoteText;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          copyFeedback.textContent = 'Copied to clipboard';
+        } catch (err) {
+          copyFeedback.textContent = 'Copy failed';
+        }
+      }
+
+      // --- Event Bindings ---
+      billMonthlyBtn.addEventListener('click', () => {
+        state.annual = false;
+        renderControls();
+        renderPlans();
+      });
+
+      billAnnualBtn.addEventListener('click', () => {
+        state.annual = true;
+        renderControls();
+        renderPlans();
+      });
+
+      seatSlider.addEventListener('input', (e) => {
+        state.seats = Number(e.target.value);
+        renderControls();
+        renderPlans();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.seats = Number(btn.dataset.seats);
+          seatSlider.value = String(state.seats);
+          renderControls();
+          renderPlans();
+        });
+      });
+
+      currencySelect.addEventListener('change', (e) => {
+        state.currency = e.target.value;
+        renderPlans();
+      });
+
+      planCardsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-plan-id]');
+        if (!btn) return;
+        openQuoteModal(btn.dataset.planId, btn);
+      });
+
+      featureSearch.addEventListener('input', (e) => {
+        state.featureQuery = e.target.value;
+        renderMatrix();
+      });
+
+      diffOnlyToggle.addEventListener('change', (e) => {
+        state.diffOnly = e.target.checked;
+        renderMatrix();
+      });
+
+      faqList.addEventListener('click', (e) => {
+        const btn = e.target.closest('.faq-trigger');
+        if (!btn) return;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        const chevron = btn.querySelector('.faq-chevron');
+        btn.setAttribute('aria-expanded', String(!expanded));
+        if (panel) panel.classList.toggle('hidden', expanded);
+        if (chevron) chevron.classList.toggle('rotate-180', !expanded);
+      });
+
+      closeModalBtn.addEventListener('click', closeQuoteModal);
+      doneModalBtn.addEventListener('click', closeQuoteModal);
+      modalBackdrop.addEventListener('click', closeQuoteModal);
+      copyQuoteBtn.addEventListener('click', copyQuoteSummary);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !quoteModal.classList.contains('hidden')) {
+          closeQuoteModal();
+        }
+      });
+
+      // --- Initial Render ---
+      renderControls();
+      renderPlans();
+      renderMatrix();
+      renderFaqs();
+    })();
+  </script>
+</body>
+</html>
