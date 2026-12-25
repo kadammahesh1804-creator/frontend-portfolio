@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bauhaus 1919 — Kinetic Geometry Exhibition (GSAP Concept)</title>
+  <meta
+    name="description"
+    content="Awwwards-style kinetic geometry exhibition inspired by the Bauhaus (1919–1933), featuring GSAP 3.12.5 ScrollTrigger choreography, animated inline SVG architectural blueprints, and an interactive Kandinsky form-color lab."
+  />
+
+  <!-- Apply saved or system color theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F4EF',
+            ink: '#0E0F12',
+            vermilion: '#E11D2E',
+            cobalt: '#0047AB',
+            cadmium: '#F5B700',
+            slateline: '#D4CFC4'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Architectural Swiss drafting grid */
+    .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(14, 15, 18, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 15, 18, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .dark .drafting-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    }
+
+    /* Masked line reveal container */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    /* GPU-only marquee */
+    @keyframes marquee-slide {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-slide 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Precision crosshair cursor (fine pointers only) */
+    .geo-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      margin: -13px 0 0 -13px;
+      border: 1.5px solid #E11D2E;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 70;
+      opacity: 0;
+      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-radius 0.2s ease, background-color 0.2s ease;
+    }
+
+    .geo-cursor.is-hover {
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 4px;
+      background-color: rgba(225, 29, 46, 0.1);
+    }
+
+    :focus-visible {
+      outline: 2px solid #E11D2E;
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track {
+        animation: none;
+      }
+      .geo-cursor {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink dark:bg-ink dark:text-paper antialiased overflow-x-hidden selection:bg-vermilion selection:text-white transition-colors duration-300">
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-vermilion focus:text-white focus:text-xs focus:font-mono focus:uppercase focus:tracking-widest"
+  >
+    Skip to exhibition content
+  </a>
+
+  <!-- Scroll Progress Ruler -->
+  <div
+    id="scrollProgress"
+    aria-hidden="true"
+    class="fixed top-0 left-0 right-0 h-1 bg-vermilion origin-left scale-x-0 z-50 pointer-events-none"
+  ></div>
+
+  <!-- Custom Cursor Ring -->
+  <div id="geoCursor" class="geo-cursor hidden md:block" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-ink/15 dark:border-white/15 bg-paper/90 dark:bg-ink/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a
+          href="../../index.html"
+          class="inline-flex items-center gap-2 px-3 py-1.5 border border-ink/20 dark:border-white/20 text-xs font-mono uppercase tracking-wider hover:border-vermilion hover:text-vermilion transition-colors shrink-0"
+          aria-label="Back to Portfolio Gallery"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke-linecap="square" />
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
+
+        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-ink/15 dark:border-white/15">
+          <!-- Bauhaus tri-shape emblem -->
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="6.5" cy="12" r="4.5" fill="#0047AB" />
+            <rect x="11" y="7.5" width="9" height="9" fill="#E11D2E" />
+            <polygon points="15.5,2 20,10 11,10" fill="#F5B700" opacity="0.92" />
+          </svg>
+          <span class="font-mono text-xs uppercase tracking-widest font-semibold truncate">
+            bauhaus 1919
+          </span>
+        </div>
+      </div>
+
+      <nav aria-label="Exhibition Sections" class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-wider">
+        <a href="#artifacts" class="hover:text-vermilion transition-colors">Artifacts</a>
+        <a href="#kandinsky-lab" class="hover:text-vermilion transition-colors">Form Lab</a>
+        <a href="#chronology" class="hover:text-vermilion transition-colors">1919–1933</a>
+        <a href="#manifesto" class="hover:text-vermilion transition-colors">Principles</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="soundToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle geometric chime audio"
+          class="px-2.5 py-1.5 border border-ink/20 dark:border-white/20 text-xs font-mono uppercase tracking-wider hover:border-cobalt hover:text-cobalt dark:hover:text-cadmium transition-colors"
+        >
+          Sound: Off
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle color theme"
+          class="p-2 border border-ink/20 dark:border-white/20 hover:border-vermilion transition-colors"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="relative drafting-grid border-b border-ink/15 dark:border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="hero-fade inline-flex items-center gap-2.5 px-3 py-1 border border-ink/20 dark:border-white/20 bg-paper/80 dark:bg-ink/80 text-xs font-mono uppercase tracking-widest">
+              <span class="w-2 h-2 bg-vermilion inline-block" aria-hidden="true"></span>
+              <span>Unofficial Portfolio Exhibition Concept · 1919–1933</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[0.95] lowercase">
+              <span class="reveal-mask"><span class="hero-line block">art and</span></span>
+              <span class="reveal-mask"><span class="hero-line block text-vermilion">technology,</span></span>
+              <span class="reveal-mask"><span class="hero-line block">a new unity.</span></span>
+            </h1>
+
+            <p class="hero-fade max-w-xl text-base sm:text-lg text-ink/75 dark:text-paper/75 leading-relaxed">
+              An interactive GSAP ScrollTrigger tribute to the <strong>Staatliches Bauhaus</strong>—exploring
+              Walter Gropius’s 1919 manifesto, Wassily Kandinsky’s primary geometry, and iconic industrial
+              prototypes from Weimar, Dessau, and Berlin.
+            </p>
+
+            <div class="hero-fade flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#artifacts"
+                class="magnetic inline-flex items-center gap-3 px-6 py-3.5 bg-ink text-paper dark:bg-paper dark:text-ink font-mono text-xs uppercase tracking-widest font-semibold hover:bg-vermilion dark:hover:bg-vermilion dark:hover:text-white transition-colors"
+              >
+                <span>Inspect Artifacts</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
+                </svg>
+              </a>
+              <a
+                href="#kandinsky-lab"
+                class="magnetic inline-flex items-center gap-2 px-6 py-3.5 border border-ink/25 dark:border-white/25 font-mono text-xs uppercase tracking-widest hover:border-cobalt hover:text-cobalt dark:hover:border-cadmium dark:hover:text-cadmium transition-colors"
+              >
+                Open Form Lab
+              </a>
+            </div>
+
+            <!-- Real Historical Coordinate Bar -->
+            <dl class="hero-fade grid grid-cols-3 gap-4 pt-6 border-t border-ink/15 dark:border-white/15 font-mono">
+              <div>
+                <dt class="text-[11px] uppercase tracking-widest text-ink/55 dark:text-paper/55">Weimar</dt>
+                <dd class="text-sm sm:text-base font-bold tabular-nums">1919–1925</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] uppercase tracking-widest text-ink/55 dark:text-paper/55">Dessau</dt>
+                <dd class="text-sm sm:text-base font-bold tabular-nums">1925–1932</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] uppercase tracking-widest text-ink/55 dark:text-paper/55">Berlin</dt>
+                <dd class="text-sm sm:text-base font-bold tabular-nums">1932–1933</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Interactive Constructivist SVG Stage -->
+          <div class="lg:col-span-5">
+            <div class="hero-stage relative border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-4 sm:p-6 shadow-sm">
+              <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-ink/60 dark:text-paper/60 pb-3 border-b border-ink/10 dark:border-white/10">
+                <span>FIG. 00 — PRIMARY TRIAD</span>
+                <span id="heroShapeLabel" class="text-vermilion font-semibold">CLICK SHAPES TO PULSE</span>
+              </div>
+
+              <svg
+                id="heroConstruct"
+                viewBox="0 0 400 360"
+                class="w-full h-auto mt-3 select-none"
+                role="img"
+                aria-label="Interactive Bauhaus primary geometry diagram: yellow triangle, red square, blue circle"
+              >
+                <!-- Architectural Grid & Axis -->
+                <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+                  <line x1="200" y1="16" x2="200" y2="344" stroke-dasharray="4 4" />
+                  <line x1="20" y1="180" x2="380" y2="180" stroke-dasharray="4 4" />
+                  <circle cx="200" cy="180" r="132" fill="none" />
+                  <circle cx="200" cy="180" r="88" fill="none" stroke-dasharray="3 5" />
+                </g>
+
+                <!-- Rotating Orbit Arc -->
+                <g id="heroOrbit" style="transform-origin: 200px 180px;">
+                  <circle
+                    cx="200"
+                    cy="180"
+                    r="146"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-opacity="0.28"
+                    stroke-width="1.2"
+                    stroke-dasharray="28 18 6 18"
+                  />
+                  <circle cx="200" cy="34" r="4" fill="#E11D2E" />
+                  <circle cx="346" cy="180" r="4" fill="#0047AB" />
+                </g>
+
+                <!-- Blue Circle (Kandinsky: Spirit / Circle) -->
+                <g
+                  class="hero-shape cursor-pointer"
+                  data-shape="Circle · Blue (Calm &amp; Infinite)"
+                  data-freq="261.63"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Blue circle: activate kinetic pulse"
+                >
+                  <circle id="heroCircle" cx="246" cy="206" r="68" fill="#0047AB" fill-opacity="0.9" />
+                  <circle cx="246" cy="206" r="68" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+                </g>
+
+                <!-- Red Square (Kandinsky: Earth / Stability) -->
+                <g
+                  class="hero-shape cursor-pointer"
+                  data-shape="Square · Red (Gravity &amp; Structure)"
+                  data-freq="329.63"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Red square: activate kinetic pulse"
+                >
+                  <rect id="heroSquare" x="92" y="138" width="112" height="112" fill="#E11D2E" fill-opacity="0.92" />
+                  <rect x="92" y="138" width="112" height="112" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+                </g>
+
+                <!-- Yellow Triangle (Kandinsky: Sharp &amp; Kinetic) -->
+                <g
+                  class="hero-shape cursor-pointer"
+                  data-shape="Triangle · Yellow (Tension &amp; Light)"
+                  data-freq="392.00"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Yellow triangle: activate kinetic pulse"
+                >
+                  <polygon id="heroTriangle" points="196,52 264,174 128,174" fill="#F5B700" fill-opacity="0.94" />
+                  <polygon points="196,52 264,174 128,174" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5" />
+                </g>
+
+                <!-- Dimension Callouts -->
+                <g font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.65">
+                  <text x="24" y="34">90° / EQUILIBRIUM</text>
+                  <text x="284" y="340">1923 MATRIX</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE -->
+    <div class="marquee-wrap border-b border-ink/15 dark:border-white/15 bg-ink text-paper dark:bg-paper dark:text-ink py-3 overflow-hidden" aria-hidden="true">
+      <div class="marquee-track font-mono text-xs uppercase tracking-[0.22em] font-semibold">
+        <span class="px-6">FORM FOLLOWS FUNCTION</span>
+        <span class="text-cadmium">◆</span>
+        <span class="px-6">ART AND TECHNOLOGY — A NEW UNITY</span>
+        <span class="text-vermilion">■</span>
+        <span class="px-6">CIRCLE · TRIANGLE · SQUARE</span>
+        <span class="text-cobalt">●</span>
+        <span class="px-6">WEIMAR 1919 · DESSAU 1925 · BERLIN 1932</span>
+        <span class="text-cadmium">◆</span>
+        <span class="px-6">FORM FOLLOWS FUNCTION</span>
+        <span class="text-cadmium">◆</span>
+        <span class="px-6">ART AND TECHNOLOGY — A NEW UNITY</span>
+        <span class="text-vermilion">■</span>
+        <span class="px-6">CIRCLE · TRIANGLE · SQUARE</span>
+        <span class="text-cobalt">●</span>
+        <span class="px-6">WEIMAR 1919 · DESSAU 1925 · BERLIN 1932</span>
+        <span class="text-cadmium">◆</span>
+      </div>
+    </div>
+
+    <!-- ARTIFACT BLUEPRINTS SECTION -->
+    <section id="artifacts" class="py-16 sm:py-20 border-b border-ink/15 dark:border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/15 dark:border-white/15">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-vermilion mb-2">
+              01 / Animated Vector Blueprints
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight lowercase">
+              four canonical prototypes.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-ink/70 dark:text-paper/70">
+            Select a workshop artifact below to inspect its geometric vector schematic, historical
+            specifications, and GSAP stroke-draw choreography.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div
+          id="artifactTabs"
+          role="tablist"
+          aria-label="Bauhaus Prototype Blueprints"
+          class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-8"
+        ></div>
+
+        <!-- Stage -->
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C]">
+          <div class="lg:col-span-7 p-6 sm:p-10 drafting-grid border-b lg:border-b-0 lg:border-r border-ink/15 dark:border-white/15 flex items-center justify-center min-h-[320px] sm:min-h-[380px]">
+            <div id="artifactCanvas" class="w-full max-w-md"></div>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div id="artifactInfo" aria-live="polite" class="space-y-4"></div>
+
+            <div class="pt-4 border-t border-ink/10 dark:border-white/10 flex items-center justify-between text-xs font-mono">
+              <span class="text-ink/55 dark:text-paper/55">SCHEMATIC VECTOR RENDER</span>
+              <button
+                id="replayBlueprintBtn"
+                type="button"
+                class="px-3 py-1.5 border border-ink/25 dark:border-white/25 uppercase tracking-wider hover:border-vermilion hover:text-vermilion transition-colors"
+              >
+                Replay Draw
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KANDINSKY INTERACTIVE FORM & COLOR LAB -->
+    <section id="kandinsky-lab" class="py-16 sm:py-20 border-b border-ink/15 dark:border-white/15 bg-paper dark:bg-ink">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/15 dark:border-white/15">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-cobalt dark:text-cadmium mb-2">
+              02 / Interactive Composition Studio
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-black tracking-tight lowercase">
+              kandinsky 1923 form-color lab.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-ink/70 dark:text-paper/70">
+            In 1923, Wassily Kandinsky surveyed Bauhaus students on pairing triangle, square, and circle with
+            yellow, red, and blue. Compose your own geometric study below.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-6 border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6">
+            <div>
+              <span class="block font-mono text-xs uppercase tracking-widest text-ink/60 dark:text-paper/60 mb-3">
+                Composition Presets
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-preset="kandinsky" class="preset-btn px-3 py-1.5 text-xs font-mono uppercase tracking-wider border border-ink/25 dark:border-white/25 hover:border-vermilion">
+                  1923 Triad
+                </button>
+                <button type="button" data-preset="moholy" class="preset-btn px-3 py-1.5 text-xs font-mono uppercase tracking-widest border border-ink/25 dark:border-white/25 hover:border-cobalt">
+                  Light Modulator
+                </button>
+                <button type="button" data-preset="albers" class="preset-btn px-3 py-1.5 text-xs font-mono uppercase tracking-widest border border-ink/25 dark:border-white/25 hover:border-cadmium">
+                  Homage Stack
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <label for="ctrlRotation">Triangle Angle</label>
+                  <span id="valRotation" class="tabular-nums font-semibold">0°</span>
+                </div>
+                <input id="ctrlRotation" type="range" min="-180" max="180" value="0" class="w-full accent-cadmium" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <label for="ctrlScale">Square Proportion</label>
+                  <span id="valScale" class="tabular-nums font-semibold">100%</span>
+                </div>
+                <input id="ctrlScale" type="range" min="55" max="145" value="100" class="w-full accent-vermilion" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <label for="ctrlOrbit">Circle Offset</label>
+                  <span id="valOrbit" class="tabular-nums font-semibold">45px</span>
+                </div>
+                <input id="ctrlOrbit" type="range" min="-75" max="75" value="45" class="w-full accent-cobalt" />
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <label for="ctrlOpacity">Layer Overlap Opacity</label>
+                  <span id="valOpacity" class="tabular-nums font-semibold">88%</span>
+                </div>
+                <input id="ctrlOpacity" type="range" min="35" max="100" value="88" class="w-full accent-ink dark:accent-paper" />
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-ink/10 dark:border-white/10 flex flex-wrap gap-3">
+              <button
+                id="copySvgBtn"
+                type="button"
+                class="px-4 py-2 bg-ink text-paper dark:bg-paper dark:text-ink font-mono text-xs uppercase tracking-wider hover:bg-cobalt dark:hover:bg-cobalt dark:hover:text-white transition-colors"
+              >
+                Copy SVG Markup
+              </button>
+              <button
+                id="resetLabBtn"
+                type="button"
+                class="px-4 py-2 border border-ink/25 dark:border-white/25 font-mono text-xs uppercase tracking-wider hover:border-vermilion transition-colors"
+              >
+                Reset
+              </button>
+            </div>
+            <p id="copyFeedback" aria-live="polite" class="text-xs font-mono text-cobalt dark:text-cadmium min-h-[1rem]"></p>
+          </div>
+
+          <!-- Live Drafting Canvas -->
+          <div class="lg:col-span-7 border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 drafting-grid">
+            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-ink/60 dark:text-paper/60 pb-3 border-b border-ink/10 dark:border-white/10">
+              <span>COMPOSITION CANVAS · 400×320</span>
+              <span id="labPresetName">1923 TRIAD</span>
+            </div>
+            <svg
+              id="labSvg"
+              viewBox="0 0 400 320"
+              class="w-full h-auto mt-4"
+              role="img"
+              aria-label="Interactive Kandinsky geometric composition canvas"
+            >
+              <rect x="16" y="16" width="368" height="288" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" />
+              <line x1="200" y1="16" x2="200" y2="304" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />
+              <line x1="16" y1="160" x2="384" y2="160" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3 4" />
+
+              <rect id="labSquare" x="140" y="100" width="120" height="120" fill="#E11D2E" fill-opacity="0.88" style="transform-origin: 200px 160px;" />
+              <circle id="labCircle" cx="245" cy="160" r="60" fill="#0047AB" fill-opacity="0.88" />
+              <polygon id="labTriangle" points="200,72 266,188 134,188" fill="#F5B700" fill-opacity="0.88" style="transform-origin: 200px 149px;" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHRONOLOGY SECTION (SCROLLTRIGGER SPINE) -->
+    <section id="chronology" class="py-16 sm:py-20 border-b border-ink/15 dark:border-white/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="pb-10 border-b border-ink/15 dark:border-white/15">
+          <p class="font-mono text-xs uppercase tracking-widest text-vermilion mb-2">
+            03 / Scroll-Choreographed History
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight lowercase">
+            three cities, fourteen years.
+          </h2>
+        </div>
+
+        <div class="relative mt-12 pl-10 sm:pl-14">
+          <!-- Animated Vertical SVG Spine -->
+          <svg
+            class="absolute left-2 sm:left-4 top-0 bottom-0 w-4 h-full pointer-events-none"
+            viewBox="0 0 16 600"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line x1="8" y1="0" x2="8" y2="600" stroke="currentColor" stroke-opacity="0.15" stroke-width="2" />
+            <line
+              id="chronologySpine"
+              x1="8"
+              y1="0"
+              x2="8"
+              y2="600"
+              stroke="#E11D2E"
+              stroke-width="2.5"
+              stroke-dasharray="600"
+              stroke-dashoffset="600"
+            />
+          </svg>
+
+          <div class="space-y-10">
+            <article class="tl-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest px-2.5 py-1 bg-cadmium text-ink font-bold">
+                  1919–1925 · Weimar
+                </span>
+                <span class="font-mono text-xs text-ink/60 dark:text-paper/60">Director: Walter Gropius</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-2">Founding Manifesto &amp; Preliminary Course</h3>
+              <p class="text-sm sm:text-base text-ink/75 dark:text-paper/75 leading-relaxed">
+                Walter Gropius merged the Weimar Academy of Fine Arts and the School of Arts and Crafts in 1919,
+                uniting fine art and workshop craft under Johannes Itten’s Vorkurs (preliminary course) and later
+                László Moholy-Nagy’s industrial focus.
+              </p>
+            </article>
+
+            <article class="tl-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest px-2.5 py-1 bg-vermilion text-white font-bold">
+                  1925–1932 · Dessau
+                </span>
+                <span class="font-mono text-xs text-ink/60 dark:text-paper/60">Directors: Gropius · Meyer · Mies</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-2">Glass Curtain Walls &amp; Industrial Prototypes</h3>
+              <p class="text-sm sm:text-base text-ink/75 dark:text-paper/75 leading-relaxed">
+                Relocating to Gropius’s landmark glass-and-concrete Dessau campus, the school shifted toward
+                mass-producible prototypes: Marcel Breuer’s tubular steel furniture, Herbert Bayer’s Universal
+                typeface, and Marianne Brandt’s metal workshop lighting and tableware.
+              </p>
+            </article>
+
+            <article class="tl-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-xs uppercase tracking-widest px-2.5 py-1 bg-cobalt text-white font-bold">
+                  1932–1933 · Berlin
+                </span>
+                <span class="font-mono text-xs text-ink/60 dark:text-paper/60">Director: Ludwig Mies van der Rohe</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-2">Final Telephone Factory Studio</h3>
+              <p class="text-sm sm:text-base text-ink/75 dark:text-paper/75 leading-relaxed">
+                Forced out of Dessau in 1932, Mies van der Rohe operated the school privately inside an abandoned
+                Berlin telephone factory until political repression forced its permanent closure in July 1933,
+                dispersing Bauhaus pedagogy worldwide.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES / MANIFESTO -->
+    <section id="manifesto" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="pb-8 border-b border-ink/15 dark:border-white/15">
+          <p class="font-mono text-xs uppercase tracking-widest text-cobalt dark:text-cadmium mb-2">
+            04 / Core Axioms
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight lowercase">
+            design principles that persist.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+          <article class="axiom-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 space-y-3">
+            <div class="w-10 h-10 flex items-center justify-center bg-vermilion text-white font-mono font-bold">
+              01
+            </div>
+            <h3 class="text-lg font-bold">Truth to Materials</h3>
+            <p class="text-sm text-ink/75 dark:text-paper/75 leading-relaxed">
+              Nickel-plated steel tubing, blown opal glass, and spun silver should express their structural behavior
+              honestly without disguised ornament.
+            </p>
+          </article>
+
+          <article class="axiom-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 space-y-3">
+            <div class="w-10 h-10 flex items-center justify-center bg-cobalt text-white font-mono font-bold">
+              02
+            </div>
+            <h3 class="text-lg font-bold">Geometric Economy</h3>
+            <p class="text-sm text-ink/75 dark:text-paper/75 leading-relaxed">
+              Reducing visual grammar to circles, squares, triangles, and primary hues creates clear hierarchy for
+              architecture, print, and digital interfaces alike.
+            </p>
+          </article>
+
+          <article class="axiom-card border border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] p-6 space-y-3">
+            <div class="w-10 h-10 flex items-center justify-center bg-cadmium text-ink font-mono font-bold">
+              03
+            </div>
+            <h3 class="text-lg font-bold">Typography as Structure</h3>
+            <p class="text-sm text-ink/75 dark:text-paper/75 leading-relaxed">
+              Asymmetrical grid clarity, sans-serif letterforms, and functional contrast guide the reader’s eye
+              through information at speed.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-ink/15 dark:border-white/15 bg-white dark:bg-[#15171C]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <p class="font-mono text-xs uppercase tracking-widest font-semibold">
+          bauhaus 1919 — Kinetic Geometry Exhibition
+        </p>
+        <p class="text-xs text-ink/65 dark:text-paper/65 leading-relaxed">
+          Unofficial educational &amp; portfolio design-engineering concept built with semantic HTML5, Tailwind CSS,
+          Vanilla JavaScript, GSAP 3.12.5 + ScrollTrigger, and custom inline vector SVGs.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="../../index.html"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper dark:bg-paper dark:text-ink font-mono text-xs uppercase tracking-wider hover:bg-vermilion dark:hover:bg-vermilion dark:hover:text-white transition-colors"
+        >
+          ← Back to Portfolio
+        </a>
+        <a
+          href="#main-content"
+          class="inline-flex items-center gap-2 px-4 py-2 border border-ink/25 dark:border-white/25 font-mono text-xs uppercase tracking-wider hover:border-vermilion transition-colors"
+        >
+          Top ↑
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Theme Management ---
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeButton() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+      }
+      syncThemeButton();
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+        syncThemeButton();
+      });
+
+      // --- Optional Web Audio Harmonic Chimes ---
+      const soundToggle = document.getElementById('soundToggle');
+      let soundEnabled = false;
+      let audioCtx = null;
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        soundToggle.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        if (soundEnabled && !audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+      });
+
+      function playChime(freq) {
+        if (!soundEnabled || !audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.46);
+      }
+
+      // --- Hero Interactive Triad ---
+      const heroLabel = document.getElementById('heroShapeLabel');
+      document.querySelectorAll('.hero-shape').forEach((node) => {
+        function activateShape() {
+          heroLabel.textContent = node.dataset.shape;
+          playChime(Number(node.dataset.freq || 330));
+          if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            gsap.fromTo(
+              node,
+              { scale: 0.92, transformOrigin: 'center center' },
+              { scale: 1, duration: 0.55, ease: 'elastic.out(1, 0.45)' }
+            );
+          }
+        }
+        node.addEventListener('click', activateShape);
+        node.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateShape();
+          }
+        });
+      });
+
+      // --- Prototype Blueprints Data ---
+      const ARTIFACTS = [
+        {
+          id: 'wassily',
+          code: 'B3 / 1925',
+          title: 'Model B3 "Wassily" Chair',
+          designer: 'Marcel Breuer · Dessau',
+          material: 'Seamless tubular steel & taut canvas/leather slings',
+          summary: 'Inspired by the lightweight strength of bicycle handlebars, Breuer bent continuous steel tubing into the first domestic tubular-steel club chair.',
+          svg: `
+            <svg viewBox="0 0 360 280" class="w-full h-auto" role="img" aria-label="Vector blueprint of Marcel Breuer Model B3 tubular steel chair">
+              <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+                <line x1="30" y1="240" x2="330" y2="240" />
+                <line x1="70" y1="30" x2="70" y2="255" stroke-dasharray="3 4" />
+              </g>
+              <!-- Steel Frame -->
+              <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path class="bp-draw" d="M92 232 L92 110 L224 110 L224 232" />
+                <path class="bp-draw" d="M92 232 L138 232 L138 148 L268 148 L268 232 L224 232" />
+                <path class="bp-draw" d="M126 62 L244 62 L244 176" />
+                <path class="bp-draw" d="M126 62 L126 176" />
+              </g>
+              <!-- Tension Slings -->
+              <polygon class="bp-accent" points="128,74 242,74 242,126 128,126" fill="#E11D2E" fill-opacity="0.82" />
+              <polygon class="bp-accent" points="104,162 234,162 256,196 126,196" fill="#0047AB" fill-opacity="0.82" />
+              <rect class="bp-accent" x="92" y="106" width="46" height="10" fill="#F5B700" />
+              <text x="278" y="54" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.65">Ø 20mm STEEL</text>
+            </svg>
+          `
+        },
+        {
+          id: 'mt49',
+          code: 'MT 49 / 1924',
+          title: 'MT 49 Tea Infuser & Strainer',
+          designer: 'Marianne Brandt · Weimar',
+          material: 'Hand-raised silver, ebony wood, brass',
+          summary: 'Constructed strictly from a sphere, cylinder, and cross-shaped base, Brandt’s compact teapot became an emblem of industrial functionalism.',
+          svg: `
+            <svg viewBox="0 0 360 280" class="w-full h-auto" role="img" aria-label="Vector blueprint of Marianne Brandt MT 49 geometric tea infuser">
+              <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+                <line x1="180" y1="24" x2="180" y2="256" stroke-dasharray="4 4" />
+                <line x1="40" y1="150" x2="320" y2="150" stroke-dasharray="4 4" />
+              </g>
+              <!-- Cross Foot -->
+              <rect class="bp-draw" x="138" y="218" width="84" height="12" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <!-- Hemisphere Body -->
+              <path class="bp-draw" d="M106 150 A74 74 0 0 0 254 150 Z" fill="none" stroke="currentColor" stroke-width="3" />
+              <path class="bp-draw" d="M106 150 A74 74 0 0 1 254 150" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <!-- Ebony Handle Arc & Knob -->
+              <path class="bp-accent" d="M180 62 A62 62 0 0 1 244 124" fill="none" stroke="#E11D2E" stroke-width="10" stroke-linecap="butt" />
+              <rect class="bp-accent" x="160" y="72" width="16" height="12" fill="#F5B700" />
+              <!-- Spout -->
+              <polygon class="bp-draw" points="114,126 78,108 88,136" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle class="bp-spin" cx="180" cy="150" r="94" fill="none" stroke="#0047AB" stroke-width="1.2" stroke-dasharray="10 8" style="transform-origin: 180px 150px;" />
+            </svg>
+          `
+        },
+        {
+          id: 'mt8',
+          code: 'MT 8 / 1924',
+          title: 'MT 8 "Bauhaus" Table Lamp',
+          designer: 'Wilhelm Wagenfeld &amp; C. J. Jucker · Weimar',
+          material: 'Opal glass dome, clear glass &amp; nickel-plated metal',
+          summary: 'Combining an opal glass hemisphere with a cylindrical shaft and circular base, the MT 8 lamp materialized "Art and Technology—a New Unity."',
+          svg: `
+            <svg viewBox="0 0 360 280" class="w-full h-auto" role="img" aria-label="Vector blueprint of Wagenfeld MT 8 Bauhaus table lamp">
+              <!-- Warm Light Glow -->
+              <circle class="bp-pulse" cx="180" cy="108" r="88" fill="#F5B700" fill-opacity="0.2" style="transform-origin: 180px 108px;" />
+              <!-- Glass Dome -->
+              <path class="bp-draw" d="M100 122 A80 76 0 0 1 260 122 Z" fill="none" stroke="currentColor" stroke-width="3" />
+              <path class="bp-accent" d="M106 120 A74 70 0 0 1 254 120 Z" fill="#F5B700" fill-opacity="0.45" />
+              <!-- Stem & Cord -->
+              <rect class="bp-draw" x="172" y="122" width="16" height="100" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <line class="bp-draw" x1="180" y1="122" x2="180" y2="222" stroke="#E11D2E" stroke-width="2.5" />
+              <!-- Circular Base -->
+              <rect class="bp-draw" x="120" y="222" width="120" height="12" fill="none" stroke="currentColor" stroke-width="3" />
+              <circle cx="196" cy="144" r="4" fill="#0047AB" />
+              <line x1="196" y1="144" x2="196" y2="178" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="196" cy="182" r="4" fill="#E11D2E" />
+            </svg>
+          `
+        },
+        {
+          id: 'universal',
+          code: 'TYPE / 1925',
+          title: 'Universal Alphabet',
+          designer: 'Herbert Bayer · Dessau',
+          material: 'Single-case geometric sans-serif specimen',
+          summary: 'Bayer eliminated uppercase letters altogether, constructing a modular single-case alphabet strictly out of compass arcs and straight rules.',
+          svg: `
+            <svg viewBox="0 0 360 280" class="w-full h-auto" role="img" aria-label="Vector construction of Herbert Bayer Universal geometric lowercase typography">
+              <g stroke="currentColor" stroke-opacity="0.16" stroke-width="1">
+                <line x1="30" y1="88" x2="330" y2="88" />
+                <line x1="30" y1="196" x2="330" y2="196" />
+              </g>
+              <!-- Geometric 'b' -->
+              <line class="bp-draw" x1="68" y1="54" x2="68" y2="196" stroke="currentColor" stroke-width="14" stroke-linecap="butt" />
+              <circle class="bp-draw" cx="106" cy="154" r="36" fill="none" stroke="#E11D2E" stroke-width="14" />
+              <!-- Geometric 'a' -->
+              <circle class="bp-draw" cx="198" cy="154" r="36" fill="none" stroke="#0047AB" stroke-width="14" />
+              <line class="bp-draw" x1="234" y1="118" x2="234" y2="196" stroke="currentColor" stroke-width="14" />
+              <!-- Geometric 'u' -->
+              <path class="bp-draw" d="M272 118 L272 162 A28 28 0 0 0 328 162 L328 118" fill="none" stroke="#F5B700" stroke-width="14" />
+              <!-- Compass guides -->
+              <circle class="bp-spin" cx="198" cy="154" r="52" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4" style="transform-origin: 198px 154px;" />
+            </svg>
+          `
+        }
+      ];
+
+      let activeId = ARTIFACTS[0].id;
+      let bpTweens = [];
+      const tabsEl = document.getElementById('artifactTabs');
+      const canvasEl = document.getElementById('artifactCanvas');
+      const infoEl = document.getElementById('artifactInfo');
+      const replayBtn = document.getElementById('replayBlueprintBtn');
+
+      function clearBpTweens() {
+        bpTweens.forEach((t) => t.kill());
+        bpTweens = [];
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = ARTIFACTS.map((item) => {
+          const active = item.id === activeId;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-id="${item.id}"
+              class="text-left p-4 border transition-colors ${
+                active
+                  ? 'border-vermilion bg-vermilion text-white'
+                  : 'border-ink/20 dark:border-white/20 bg-white dark:bg-[#15171C] hover:border-vermilion'
+              }"
+            >
+              <span class="block font-mono text-[11px] uppercase tracking-widest opacity-80">${item.code}</span>
+              <span class="block font-bold text-sm mt-1 truncate">${item.title}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderStage() {
+        clearBpTweens();
+        const item = ARTIFACTS.find((a) => a.id === activeId) || ARTIFACTS[0];
+        canvasEl.innerHTML = item.svg;
+        infoEl.innerHTML = `
+          <span class="inline-block font-mono text-xs uppercase tracking-widest px-2.5 py-1 border border-ink/20 dark:border-white/20">${item.code}</span>
+          <h3 class="text-2xl sm:text-3xl font-black tracking-tight">${item.title}</h3>
+          <p class="font-mono text-xs uppercase tracking-wider text-vermilion font-semibold">${item.designer}</p>
+          <p class="text-sm sm:text-base text-ink/80 dark:text-paper/80 leading-relaxed">${item.summary}</p>
+          <div class="pt-3 border-t border-ink/10 dark:border-white/10">
+            <span class="block font-mono text-[11px] uppercase tracking-widest text-ink/55 dark:text-paper/55">Materials</span>
+            <span class="text-sm font-medium">${item.material}</span>
+          </div>
+        `;
+
+        if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          bpTweens.push(gsap.fromTo(canvasEl, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }));
+
+          canvasEl.querySelectorAll('.bp-draw').forEach((el, idx) => {
+            const len = el.getTotalLength ? el.getTotalLength() : 220;
+            gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+            bpTweens.push(
+              gsap.to(el, {
+                strokeDashoffset: 0,
+                duration: 0.9,
+                delay: idx * 0.08,
+                ease: 'power2.out'
+              })
+            );
+          });
+
+          const accents = canvasEl.querySelectorAll('.bp-accent');
+          if (accents.length) {
+            bpTweens.push(gsap.fromTo(accents, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.35, stagger: 0.08, ease: 'power2.out' }));
+          }
+
+          const spins = canvasEl.querySelectorAll('.bp-spin');
+          if (spins.length) {
+            bpTweens.push(gsap.to(spins, { rotation: 360, duration: 14, repeat: -1, ease: 'none' }));
+          }
+
+          const pulses = canvasEl.querySelectorAll('.bp-pulse');
+          if (pulses.length) {
+            bpTweens.push(gsap.to(pulses, { scale: 1.12, opacity: 0.38, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' }));
+          }
+        }
+      }
+
+      tabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+        activeId = btn.dataset.id;
+        renderTabs();
+        renderStage();
+      });
+
+      replayBtn.addEventListener('click', renderStage);
+      renderTabs();
+      renderStage();
+
+      // --- Kandinsky Form-Color Lab ---
+      const ctrlRotation = document.getElementById('ctrlRotation');
+      const ctrlScale = document.getElementById('ctrlScale');
+      const ctrlOrbit = document.getElementById('ctrlOrbit');
+      const ctrlOpacity = document.getElementById('ctrlOpacity');
+
+      const valRotation = document.getElementById('valRotation');
+      const valScale = document.getElementById('valScale');
+      const valOrbit = document.getElementById('valOrbit');
+      const valOpacity = document.getElementById('valOpacity');
+
+      const labTriangle = document.getElementById('labTriangle');
+      const labSquare = document.getElementById('labSquare');
+      const labCircle = document.getElementById('labCircle');
+      const labPresetName = document.getElementById('labPresetName');
+      const copySvgBtn = document.getElementById('copySvgBtn');
+      const resetLabBtn = document.getElementById('resetLabBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      const PRESETS = {
+        kandinsky: { name: '1923 TRIAD', rot: 0, scale: 100, orbit: 45, opacity: 88 },
+        moholy: { name: 'LIGHT MODULATOR', rot: 38, scale: 82, orbit: -55, opacity: 72 },
+        albers: { name: 'HOMAGE STACK', rot: 180, scale: 128, orbit: 0, opacity: 94 }
+      };
+
+      function applyLabState() {
+        const rot = Number(ctrlRotation.value);
+        const sc = Number(ctrlScale.value) / 100;
+        const orb = Number(ctrlOrbit.value);
+        const op = Number(ctrlOpacity.value) / 100;
+
+        valRotation.textContent = `${rot}°`;
+        valScale.textContent = `${Math.round(sc * 100)}%`;
+        valOrbit.textContent = `${orb}px`;
+        valOpacity.textContent = `${Math.round(op * 100)}%`;
+
+        labTriangle.setAttribute('fill-opacity', String(op));
+        labSquare.setAttribute('fill-opacity', String(op));
+        labCircle.setAttribute('fill-opacity', String(op));
+
+        if (window.gsap) {
+          gsap.to(labTriangle, { rotation: rot, duration: 0.35, ease: 'power2.out' });
+          gsap.to(labSquare, { scale: sc, duration: 0.35, ease: 'power2.out' });
+          gsap.to(labCircle, { attr: { cx: 200 + orb }, duration: 0.35, ease: 'power2.out' });
+        } else {
+          labTriangle.setAttribute('transform', `rotate(${rot} 200 149)`);
+          labCircle.setAttribute('cx', String(200 + orb));
+        }
+      }
+
+      [ctrlRotation, ctrlScale, ctrlOrbit, ctrlOpacity].forEach((input) => {
+        input.addEventListener('input', () => {
+          labPresetName.textContent = 'CUSTOM STUDY';
+          applyLabState();
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          ctrlRotation.value = p.rot;
+          ctrlScale.value = p.scale;
+          ctrlOrbit.value = p.orbit;
+          ctrlOpacity.value = p.opacity;
+          labPresetName.textContent = p.name;
+          applyLabState();
+        });
+      });
+
+      resetLabBtn.addEventListener('click', () => {
+        const p = PRESETS.kandinsky;
+        ctrlRotation.value = p.rot;
+        ctrlScale.value = p.scale;
+        ctrlOrbit.value = p.orbit;
+        ctrlOpacity.value = p.opacity;
+        labPresetName.textContent = p.name;
+        copyFeedback.textContent = '';
+        applyLabState();
+      });
+
+      copySvgBtn.addEventListener('click', async () => {
+        const svgMarkup = document.getElementById('labSvg').outerHTML;
+        try {
+          await navigator.clipboard.writeText(svgMarkup);
+          copyFeedback.textContent = 'SVG composition copied to clipboard.';
+        } catch (err) {
+          copyFeedback.textContent = 'Clipboard unavailable in this context.';
+        }
+      });
+
+      applyLabState();
+
+      // --- GSAP ScrollTrigger Choreography ---
+      if (window.gsap) {
+        gsap.registerPlugin(ScrollTrigger);
+        const mm = gsap.matchMedia();
+
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+          // Scroll progress bar
+          gsap.to('#scrollProgress', {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: { start: 0, end: 'max', scrub: 0.1 }
+          });
+
+          // Hero entrance
+          const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+          heroTl
+            .from('.hero-line', { yPercent: 115, duration: 0.85, stagger: 0.09 })
+            .from('.hero-fade', { opacity: 0, y: 14, duration: 0.55, stagger: 0.07 }, '-=0.5')
+            .from('.hero-stage', { opacity: 0, y: 20, scale: 0.97, duration: 0.7 }, '-=0.5');
+
+          // Continuous slow orbit on hero diagram
+          gsap.to('#heroOrbit', {
+            rotation: 360,
+            duration: 28,
+            repeat: -1,
+            ease: 'none'
+          });
+
+          // Chronology spine scrub
+          gsap.to('#chronologySpine', {
+            strokeDashoffset: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#chronology',
+              start: 'top 72%',
+              end: 'bottom 80%',
+              scrub: 0.3
+            }
+          });
+
+          // Chronology cards
+          gsap.from('.tl-card', {
+            opacity: 0,
+            x: 24,
+            duration: 0.65,
+            stagger: 0.14,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#chronology',
+              start: 'top 72%',
+              once: true
+            }
+          });
+
+          // Manifesto cards
+          gsap.from('.axiom-card', {
+            opacity: 0,
+            y: 22,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.axiom-card',
+              start: 'top 84%',
+              once: true
+            }
+          });
+
+          // Magnetic CTAs & custom cursor on fine pointers
+          if (window.matchMedia('(pointer: fine)').matches) {
+            document.querySelectorAll('.magnetic').forEach((el) => {
+              const xTo = gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
+              const yTo = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+              el.addEventListener('pointermove', (e) => {
+                const r = el.getBoundingClientRect();
+                xTo((e.clientX - (r.left + r.width / 2)) * 0.22);
+                yTo((e.clientY - (r.top + r.height / 2)) * 0.22);
+              });
+              el.addEventListener('pointerleave', () => {
+                xTo(0);
+                yTo(0);
+              });
+            });
+
+            const cursor = document.getElementById('geoCursor');
+            if (cursor) {
+              const cx = gsap.quickTo(cursor, 'x', { duration: 0.16, ease: 'power3.out' });
+              const cy = gsap.quickTo(cursor, 'y', { duration: 0.16, ease: 'power3.out' });
+              window.addEventListener('pointermove', (e) => {
+                cursor.style.opacity = '1';
+                cx(e.clientX);
+                cy(e.clientY);
+              });
+              document.querySelectorAll('a, button, .hero-shape, input[type="range"]').forEach((el) => {
+                el.addEventListener('pointerenter', () => cursor.classList.add('is-hover'));
+                el.addEventListener('pointerleave', () => cursor.classList.remove('is-hover'));
+              });
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

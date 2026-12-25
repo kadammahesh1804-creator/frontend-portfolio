@@ -30,6 +30,7 @@ A clean, zero-build-step showcase bringing together **self-contained HTML5/Tailw
 | 01 | **teenage engineering — Vector-Animated Showcase** | Creative & GSAP Motion | HTML5, CSS3, Vanilla JS, GSAP, ScrollTrigger, Inline SVG, Web Audio API | [Open Demo](./projects/2026-12-25_teenage-engineering-studio/index.html) | [README](./projects/2026-12-25_teenage-engineering-studio/README.md) |
 | 02 | **Blue Bottle Coffee — Specialty Storefront** | E-Commerce | HTML5, Tailwind CSS, Vanilla JS, LocalStorage, Real Photography | [Open Demo](./projects/2026-12-25_blue-bottle-ecommerce/index.html) | [README](./projects/2026-12-25_blue-bottle-ecommerce/README.md) |
 | 03 | **Strata — SaaS Pricing & Plan Comparator** | SaaS & Product UI | HTML5, Tailwind CSS, Vanilla JS, ARIA, Inline SVG | [Open Demo](./projects/2026-12-25_saas-pricing-comparator/index.html) | [README](./projects/2026-12-25_saas-pricing-comparator/README.md) |
+| 04 | **bauhaus 1919 — Kinetic Geometry Exhibition** | Creative & GSAP Motion | HTML5, Tailwind CSS, Vanilla JS, GSAP, ScrollTrigger, Inline SVG, Web Audio API | [Open Demo](./projects/2026-12-25_bauhaus-kinetic-exhibition/index.html) | [README](./projects/2026-12-25_bauhaus-kinetic-exhibition/README.md) |
 
 ---
 

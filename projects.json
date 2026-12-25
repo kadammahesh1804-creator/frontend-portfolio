@@ -1,5 +1,26 @@
 [
   {
+    "title": "bauhaus 1919 — Kinetic Geometry Exhibition",
+    "slug": "bauhaus-kinetic-exhibition",
+    "date": "2026-12-25",
+    "category": "Creative & GSAP Motion",
+    "summary": "Awwwards-style kinetic geometry exhibition honoring the Bauhaus (1919–1933) with GSAP ScrollTrigger choreography, 4 animated SVG prototype blueprints, and an interactive Kandinsky form-color lab.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "GSAP",
+      "ScrollTrigger",
+      "Inline SVG",
+      "Web Audio API"
+    ],
+    "folder": "projects/2026-12-25_bauhaus-kinetic-exhibition",
+    "liveUrl": "./projects/2026-12-25_bauhaus-kinetic-exhibition/index.html",
+    "accent": "#E11D2E",
+    "featured": true,
+    "source": "local"
+  },
+  {
     "title": "Tailwind Class Organizer (VS Code Extension)",
     "slug": "vscode-tailwind-class-organizer",
     "date": "2026-12-25",
