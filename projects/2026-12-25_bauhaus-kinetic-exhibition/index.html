@@ -22,6 +22,10 @@
     })();
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -37,8 +41,8 @@
             slateline: '#D4CFC4'
           },
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            sans: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
@@ -47,6 +51,15 @@
 
   <style>
     .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    article {
+      box-shadow: 0 12px 32px -18px rgba(14, 15, 18, 0.16);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    article:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px -18px rgba(225, 29, 46, 0.22);
+    }
 
     /* Architectural Swiss drafting grid */
     .drafting-grid {
