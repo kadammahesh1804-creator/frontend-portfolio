@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -32,7 +32,15 @@
       darkMode: 'class',
       theme: {
         extend: {
+          colors: {
+            limePop: '#B5F25A',
+            forest: '#1E6B2F',
+            obsidian: '#0E110F',
+            studioBg: '#F6F7F4'
+          },
           fontFamily: {
+            display: ['"Anton"', 'Impact', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
             sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
@@ -84,9 +92,9 @@
       width: 20px;
       height: 20px;
       border-radius: 9999px;
-      background: #2563eb;
-      border: 3px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      background: #1E6B2F;
+      border: 3px solid #B5F25A;
+      box-shadow: 0 2px 8px rgba(30, 107, 47, 0.3);
       cursor: pointer;
     }
 
@@ -94,10 +102,32 @@
       width: 20px;
       height: 20px;
       border-radius: 9999px;
-      background: #2563eb;
-      border: 3px solid #ffffff;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      background: #1E6B2F;
+      border: 3px solid #B5F25A;
+      box-shadow: 0 2px 8px rgba(30, 107, 47, 0.3);
       cursor: pointer;
+    }
+
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(14, 17, 15, 0.08);
+      box-shadow: 0 18px 40px -16px rgba(14, 17, 15, 0.25);
+    }
+
+    .dark .glass-chip {
+      background: rgba(20, 24, 21, 0.85);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .tilt-screen {
+      transform: perspective(1200px) rotateY(-8deg) rotateX(4deg);
+      box-shadow: 0 36px 80px -24px rgba(14, 17, 15, 0.34);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tilt-screen:hover {
+      transform: perspective(1200px) rotateY(-2deg) rotateX(1deg) translateY(-4px);
     }
 
     :focus-visible {
@@ -179,22 +209,140 @@
     </div>
   </header>
 
-  <main id="top" class="flex-1">
-    <!-- Hero Section -->
-    <section class="border-b border-neutral-200 dark:border-neutral-800 swiss-dots">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
-        <p class="inline-flex items-center gap-2 px-3 py-1 mb-5 text-xs font-mono uppercase tracking-widest border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300">
-          Interactive Pricing Demo
-        </p>
+  <main id="top" class="flex-1 bg-studioBg dark:bg-[#0B0E0C]">
+    <!-- NEXORA-STYLE HERO WITH GIANT BACKGROUND DISPLAY WORD & TILTED LIVE DASHBOARD -->
+    <section class="relative overflow-hidden border-b border-black/5 dark:border-white/10 pt-10 sm:pt-14 pb-12 sm:pb-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Top 3-column Nexora Headline Row -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-3 flex items-center gap-3 pt-2">
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">Built for<br />clarity</span>
+            <span class="w-10 h-px bg-neutral-400/60" aria-hidden="true"></span>
+          </div>
 
-        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-950 dark:text-white leading-[1.08]">
-          Predictable pricing that scales with your team.
-        </h1>
+          <div class="md:col-span-6 text-center md:text-left">
+            <h1 class="font-display uppercase text-4xl sm:text-6xl leading-[0.94] tracking-tight text-obsidian dark:text-white">
+              The all-in-one pricing deck for
+              <span class="text-forest dark:text-limePop">modern teams</span>
+            </h1>
+          </div>
 
-        <p class="mt-4 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-          Configure billing cadence, team size, and currency to compare Strata workspace plans in real time.
-          All rates and conversion figures below are illustrative demo data.
-        </p>
+          <div class="md:col-span-3 space-y-3 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
+            <p class="leading-relaxed">
+              Configure billing cadence, team seats, and multi-currency plans in real time with zero spreadsheets.
+            </p>
+            <a
+              href="#plans"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-limePop text-obsidian font-semibold text-xs hover:brightness-95 transition shadow-sm"
+            >
+              <span>Configure Plan</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stage: Giant Background 'SAAS' + Tilted Real Studio Laptop Mockup -->
+        <div class="relative mt-10 sm:mt-14 pt-6 flex flex-col items-center">
+          <!-- Pill Tags -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-6 md:mb-0 md:absolute md:top-0 md:left-0 z-20">
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/15 font-mono text-[10px] uppercase tracking-wider">Plan</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/15 font-mono text-[10px] uppercase tracking-wider">Compare</span>
+            <span class="px-3 py-1 rounded-full bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/15 font-mono text-[10px] uppercase tracking-wider">Scale</span>
+            <span class="px-3 py-1 rounded-full bg-limePop text-obsidian font-mono text-[10px] font-semibold uppercase tracking-wider">Export</span>
+          </div>
+
+          <!-- Handwritten Annotation Top Right -->
+          <div class="hidden md:flex items-center gap-1 absolute top-2 right-4 z-20 font-hand text-2xl font-bold text-forest dark:text-limePop rotate-2">
+            <span>&larr;</span>
+            <span>Real-time math!</span>
+          </div>
+
+          <!-- Colossal Background Word -->
+          <div
+            aria-hidden="true"
+            class="font-display select-none text-obsidian dark:text-white/90 tracking-tighter leading-[0.8] w-full text-center pointer-events-none"
+            style="font-size: clamp(6rem, 22vw, 17rem);"
+          >
+            SAAS
+          </div>
+
+          <!-- Tilted Real Device / Pricing Dashboard Preview Overlapping 'SAAS' -->
+          <div class="tilt-screen -mt-14 sm:-mt-28 md:-mt-40 relative z-10 w-full max-w-2xl rounded-2xl bg-white dark:bg-neutral-900 border-[3px] border-obsidian dark:border-white/25 overflow-hidden">
+            <div class="h-8 px-4 bg-obsidian text-white flex items-center justify-between text-[11px] font-mono">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+              </div>
+              <span class="opacity-70">strata.app/pricing</span>
+              <span class="px-2 py-0.5 rounded-full bg-limePop text-obsidian text-[9px] font-bold">LIVE</span>
+            </div>
+            <div class="p-5 sm:p-7 grid grid-cols-3 gap-4 items-end bg-gradient-to-br from-white to-neutral-100 dark:from-neutral-900 dark:to-neutral-950">
+              <div class="col-span-2 space-y-2">
+                <div class="text-xs font-mono uppercase tracking-wider text-forest dark:text-limePop">Workspace Estimate</div>
+                <div class="text-2xl sm:text-3xl font-bold tracking-tight">Flexible seat pricing</div>
+                <p class="text-xs text-neutral-500 dark:text-neutral-400">Switch USD / EUR / GBP / INR instantly with transparent -20% annual savings.</p>
+              </div>
+              <div class="rounded-xl bg-limePop/35 dark:bg-limePop/15 p-3 text-center">
+                <div class="font-display text-2xl sm:text-3xl text-forest dark:text-limePop">-20%</div>
+                <div class="font-mono text-[9px] uppercase tracking-wider">Annual</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK OBSIDIAN NEXORA SPOTLIGHT BAND -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div class="rounded-3xl bg-obsidian text-white p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden shadow-2xl">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-limePop">
+            <span class="w-1.5 h-1.5 rounded-full bg-limePop"></span>
+            <span>Why Strata</span>
+          </div>
+          <h2 class="font-display uppercase text-3xl sm:text-4xl leading-[0.98] tracking-tight">
+            Price smarter,<br /><span class="text-limePop">together.</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+            Built for transparent team planning—toggle monthly vs. annual billing, inspect tier differences, and copy an itemized quote in one click.
+          </p>
+          <a href="#compare" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-obsidian font-semibold text-xs hover:bg-limePop transition-colors">
+            <span>Compare Matrix</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+            alt="Modern SaaS workspace laptop on clean desk"
+            class="w-full aspect-[4/3] object-cover rounded-2xl border border-white/10"
+            loading="lazy"
+          />
+          <div class="glass-chip absolute -top-3 -left-3 rounded-xl px-3.5 py-2 text-obsidian">
+            <div class="text-[10px] font-mono uppercase opacity-60">Billing Savings</div>
+            <div class="font-bold text-sm text-forest">-20% Annual</div>
+          </div>
+          <div class="glass-chip absolute -bottom-3 -right-3 rounded-xl px-3.5 py-2 bg-limePop text-obsidian border-0">
+            <div class="font-semibold text-xs">4 Currencies Live</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-5 font-mono">
+          <div class="pb-4 border-b border-white/10">
+            <div class="text-2xl font-bold text-white tabular-nums">1–100</div>
+            <div class="text-[11px] text-neutral-400">Seat Range Slider</div>
+          </div>
+          <div class="pb-4 border-b border-white/10">
+            <div class="text-2xl font-bold text-limePop tabular-nums">4 FX</div>
+            <div class="text-[11px] text-neutral-400">USD · EUR · GBP · INR</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-white tabular-nums">0 deps</div>
+            <div class="text-[11px] text-neutral-400">Zero-Build Vanilla JS</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -657,13 +805,13 @@
         seatUnit.textContent = state.seats === 1 ? 'seat' : 'seats';
         const pct = ((state.seats - 1) / 99) * 100;
         const trackColor = document.documentElement.classList.contains('dark') ? '#404040' : '#d4d4d4';
-        seatSlider.style.background = `linear-gradient(to right, #2563eb 0%, #2563eb ${pct}%, ${trackColor} ${pct}%, ${trackColor} 100%)`;
+        seatSlider.style.background = `linear-gradient(to right, #1E6B2F 0%, #B5F25A ${pct}%, ${trackColor} ${pct}%, ${trackColor} 100%)`;
 
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           const isMatch = Number(btn.dataset.seats) === state.seats;
-          btn.classList.toggle('bg-blue-600', isMatch);
-          btn.classList.toggle('text-white', isMatch);
-          btn.classList.toggle('border-blue-600', isMatch);
+          btn.classList.toggle('bg-obsidian', isMatch);
+          btn.classList.toggle('text-limePop', isMatch);
+          btn.classList.toggle('border-obsidian', isMatch);
           btn.setAttribute('aria-pressed', String(isMatch));
         });
       }
@@ -674,11 +822,11 @@
           const calc = calculatePlan(plan);
           const isFree = plan.baseMonthlyUsd === 0;
           const borderClass = plan.popular
-            ? 'border-blue-600 dark:border-blue-500 ring-1 ring-blue-600/20'
+            ? 'border-obsidian dark:border-limePop ring-2 ring-limePop/60'
             : 'border-neutral-200 dark:border-neutral-800';
           const btnClass = plan.popular
-            ? 'bg-blue-600 hover:bg-blue-700 text-white'
-            : 'bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-950';
+            ? 'bg-limePop hover:brightness-95 text-obsidian font-semibold rounded-full'
+            : 'bg-obsidian hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-obsidian rounded-full';
 
           let subPriceNote = 'Free forever for solo & tiny teams';
           if (calc.exceedsCap) {
@@ -694,10 +842,10 @@
           }
 
           return `
-            <article class="relative flex flex-col border ${borderClass} bg-white dark:bg-neutral-900 rounded-lg p-6 transition-colors ${calc.exceedsCap ? 'opacity-75' : ''}">
+            <article class="relative flex flex-col border-2 ${borderClass} bg-white dark:bg-neutral-900 rounded-3xl p-7 transition-all ${calc.exceedsCap ? 'opacity-75' : ''}">
               ${
                 plan.popular
-                  ? `<span class="absolute -top-3 left-6 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-widest bg-blue-600 text-white rounded">Recommended</span>`
+                  ? `<span class="absolute -top-3.5 left-7 px-3 py-1 text-[10px] font-mono font-bold uppercase tracking-widest bg-limePop text-obsidian rounded-full shadow-sm">Recommended</span>`
                   : ''
               }
 

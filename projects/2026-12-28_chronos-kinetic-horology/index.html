@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -36,13 +36,15 @@
       theme: {
         extend: {
           colors: {
-            canvas: '#FAF9F6',
+            canvas: '#F6F7F4',
             ink: '#111110',
             muted: '#6E6B65',
-            noir: '#0D0D0F',
-            noirCard: '#16161A'
+            noir: '#0E110F',
+            noirCard: '#161A17',
+            limePop: '#B5F25A'
           },
           fontFamily: {
+            display: ['"Anton"', 'Impact', 'sans-serif'],
             serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
@@ -303,8 +305,11 @@
           </div>
         </div>
 
-        <!-- Centerpiece Real Macro Watch Photography + Orbiting Frosted Glass UI Cards -->
+        <!-- Centerpiece Real Macro Watch Photography + Giant Backdrop Word + Orbiting Frosted Glass UI Cards -->
         <div class="relative mt-10 sm:mt-14 max-w-5xl mx-auto min-h-[380px] sm:min-h-[480px] flex items-end justify-center">
+          <div aria-hidden="true" class="hidden sm:block font-display absolute inset-x-0 top-8 text-center text-noir/[0.06] dark:text-white/[0.06] tracking-tighter leading-none select-none pointer-events-none" style="font-size: clamp(7rem, 20vw, 15rem);">
+            TIME
+          </div>
           <!-- Left Peripheral Floating Card -->
           <div class="hidden lg:block float-a glass-card rounded-3xl p-5 w-52 absolute -left-8 xl:-left-16 top-4 z-20">
             <div class="w-8 h-8 rounded-full bg-neutral-100 dark:bg-white/10 flex items-center justify-center mb-4">
@@ -445,9 +450,9 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Card 1 -->
-          <article class="reveal-card group rounded-3xl overflow-hidden glass-card p-3 flex flex-col">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <!-- Card 1 (fanned subtle tilt) -->
+          <article class="reveal-card group rounded-3xl overflow-hidden glass-card p-3 flex flex-col md:-rotate-2 md:hover:rotate-0 transition-transform duration-500">
             <div class="relative overflow-hidden rounded-2xl aspect-[4/3]">
               <img
                 src="https://images.unsplash.com/photo-1646724810360-abfa1bb76d6d?auto=format&fit=crop&w=900&q=80"
@@ -490,8 +495,8 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="reveal-card group rounded-3xl overflow-hidden glass-card p-3 flex flex-col">
+          <!-- Card 3 (fanned subtle tilt) -->
+          <article class="reveal-card group rounded-3xl overflow-hidden glass-card p-3 flex flex-col md:rotate-2 md:hover:rotate-0 transition-transform duration-500">
             <div class="relative overflow-hidden rounded-2xl aspect-[4/3]">
               <img
                 src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=900&q=80"
@@ -741,6 +746,14 @@
       </div>
     </section>
   </main>
+
+  <!-- Floating Bottom Pill Bar (Reference 2 inspired) -->
+  <div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 hidden sm:flex items-center gap-3 px-4 py-2 rounded-full bg-noir/90 dark:bg-white/95 text-white dark:text-noir backdrop-blur-md shadow-2xl border border-white/10">
+    <span class="text-xs font-mono opacity-80">4.0 Hz &middot; 28,800 vph</span>
+    <a href="#escapement-lab" class="px-4 py-1.5 rounded-full bg-limePop text-noir text-xs font-semibold hover:brightness-95 transition">
+      Open Live Lab +
+    </a>
+  </div>
 
   <!-- Minimal Airy Footer -->
   <footer class="border-t border-black/5 dark:border-white/5 py-14 sm:py-16">

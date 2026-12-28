@@ -24,7 +24,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -36,9 +36,11 @@
             bottle: '#01A1DD',
             'bottle-dark': '#0082B3',
             cream: '#FAFAF7',
-            espresso: '#151412'
+            espresso: '#151412',
+            limePop: '#B5F25A'
           },
           fontFamily: {
+            display: ['"Anton"', 'Impact', 'sans-serif'],
             sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
@@ -153,66 +155,79 @@
   </header>
 
   <main id="top" class="flex-1">
-    <!-- Editorial Hero -->
-    <section class="border-b border-neutral-200 dark:border-neutral-800">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-6 px-4 sm:px-6 lg:px-12 py-14 sm:py-20 lg:py-24 flex flex-col justify-center">
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-bottle mb-4">
-            Oakland, CA &middot; Est. 2002
-          </p>
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-espresso dark:text-white">
-            Freshly roasted blends, brewed with quiet precision.
-          </h1>
-          <p class="mt-5 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
-            Explore signature whole bean coffees, house espresso, craft matcha, and pour-over essentials —
-            featuring publicly listed US retail pricing and tasting notes inspired by W. James Freeman&rsquo;s
-            Oakland roastery.
-          </p>
+    <!-- Editorial Hero with Nexora Obsidian/Lime Rhythm -->
+    <section class="border-b border-neutral-200 dark:border-neutral-800 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-12 sm:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex flex-col justify-center">
+            <p class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 font-mono text-[11px] uppercase tracking-[0.18em] text-bottle w-fit mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-bottle"></span>
+              Oakland, CA &middot; Est. 2002
+            </p>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.04] tracking-tight text-espresso dark:text-white">
+              Freshly roasted blends, brewed with <em class="italic text-bottle">quiet precision.</em>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed">
+              Explore signature whole bean coffees, house espresso, craft matcha, and pour-over essentials —
+              featuring publicly listed US retail pricing and tasting notes inspired by W. James Freeman&rsquo;s
+              Oakland roastery.
+            </p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href="#catalog"
-              class="inline-flex items-center gap-2 px-6 py-3 bg-bottle hover:bg-bottle-dark text-white text-sm font-medium rounded-full transition-colors"
-            >
-              Shop Signature Coffee
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14m-7-7 7 7-7 7"></path>
-              </svg>
-            </a>
-            <a
-              href="#cafes"
-              class="inline-flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white text-sm font-medium rounded-full transition-colors"
-            >
-              Explore Global Cafes
-            </a>
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#catalog"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-limePop hover:brightness-95 text-espresso text-sm font-semibold rounded-full transition shadow-sm"
+              >
+                Shop Signature Coffee
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a
+                href="#cafes"
+                class="inline-flex items-center gap-2 px-6 py-3 border border-neutral-300 dark:border-neutral-700 hover:border-espresso dark:hover:border-white text-sm font-medium rounded-full transition-colors"
+              >
+                Explore Global Cafes
+              </a>
+            </div>
           </div>
 
-          <dl class="mt-10 pt-8 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-3 gap-4 max-w-md">
-            <div>
-              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Founded</dt>
-              <dd class="mt-1 text-lg font-semibold tabular-nums">2002</dd>
+          <div class="lg:col-span-6 relative">
+            <div aria-hidden="true" class="hidden sm:block font-display text-[7.5rem] lg:text-[9rem] leading-none tracking-tighter text-espresso/[0.06] dark:text-white/[0.06] text-right -mb-10 select-none pointer-events-none">
+              ROAST
             </div>
-            <div>
-              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Origin</dt>
-              <dd class="mt-1 text-lg font-semibold">Oakland</dd>
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 dark:border-neutral-800 aspect-[4/3] bg-neutral-200 dark:bg-neutral-900">
+              <img
+                src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80"
+                alt="Minimalist sunlit specialty coffee cafe interior and espresso bar"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border border-white/60 dark:border-neutral-800 p-4 rounded-2xl shadow-lg">
+                <p class="font-mono text-[10px] uppercase tracking-widest text-bottle">Featured Espresso</p>
+                <p class="mt-1 text-sm font-semibold">Hayes Valley Espresso &mdash; $22.00</p>
+                <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Baking chocolate, orange zest, brown sugar.</p>
+              </div>
             </div>
-            <div>
-              <dt class="text-[11px] font-mono uppercase tracking-wider text-neutral-500">Cafes</dt>
-              <dd class="mt-1 text-lg font-semibold tabular-nums">150+</dd>
-            </div>
-          </dl>
+          </div>
         </div>
 
-        <div class="lg:col-span-6 relative min-h-[340px] lg:min-h-[580px] bg-neutral-200 dark:bg-neutral-900 overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=80"
-            alt="Minimalist sunlit specialty coffee cafe interior and espresso bar"
-            class="w-full h-full object-cover"
-          />
-          <div class="absolute bottom-5 left-5 right-5 sm:right-auto sm:max-w-xs bg-cream/95 dark:bg-neutral-950/90 backdrop-blur-sm border border-neutral-200 dark:border-neutral-800 p-4 rounded">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-bottle">Featured Espresso</p>
-            <p class="mt-1 text-sm font-semibold">Hayes Valley Espresso &mdash; $22.00</p>
-            <p class="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">Baking chocolate, orange zest, brown sugar.</p>
+        <!-- Dark Obsidian Roastery Spotlight Bar -->
+        <div class="mt-10 rounded-3xl bg-[#0E110F] text-white px-6 sm:px-10 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 items-center">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-limePop">Founded</div>
+            <div class="text-2xl font-display mt-0.5 tabular-nums">2002</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-limePop">Origin</div>
+            <div class="text-2xl font-display mt-0.5">Oakland</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-limePop">Global Cafes</div>
+            <div class="text-2xl font-display mt-0.5 tabular-nums">150+</div>
+          </div>
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-widest text-limePop">Concept</div>
+            <div class="text-xs font-mono text-neutral-300 mt-1">Unofficial Showcase</div>
           </div>
         </div>
       </div>
