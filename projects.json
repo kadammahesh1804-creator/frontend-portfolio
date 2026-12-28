@@ -1,5 +1,26 @@
 [
   {
+    "title": "Chronos 01 — Kinetic Horology & Escapement Lab",
+    "slug": "chronos-kinetic-horology",
+    "date": "2026-12-28",
+    "category": "Creative & GSAP Motion",
+    "summary": "Awwwards-style kinetic horology showcase with GSAP 3.12.5 ScrollTrigger choreography, animated inline SVG caliber blueprints, exploded layer architecture inspector, and a live Web Audio escapement lab.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "GSAP",
+      "ScrollTrigger",
+      "Inline SVG",
+      "Web Audio API"
+    ],
+    "folder": "projects/2026-12-28_chronos-kinetic-horology",
+    "liveUrl": "./projects/2026-12-28_chronos-kinetic-horology/index.html",
+    "accent": "#B45309",
+    "featured": true,
+    "source": "local"
+  },
+  {
     "title": "bauhaus 1919 — Kinetic Geometry Exhibition",
     "slug": "bauhaus-kinetic-exhibition",
     "date": "2026-12-25",
