@@ -9,20 +9,21 @@ An Awwwards-style, zero-build kinetic horology showcase and interactive mechanic
 
 ## Key Features & Motion Choreography
 
+- **Awwwards-Inspired Haute Horlogerie Art Direction:**
+  - Verified editorial typography pairing (`Cormorant Garamond` display serif, `Plus Jakarta Sans` body, `JetBrains Mono` tabular readouts).
+  - Warm archival atelier light mode (`#F5F1EA` + `#8F6020` bronze) and velvet nocturne dark mode (`#070709` + `#D9B26F` champagne gold), subtle inline SVG film grain texture, and ambient lighting blooms.
+  - Jewel-grade hero caliber SVG featuring **Côtes de Genève** striping, radial ruby bearings with specular highlights, heat-blued steel screws, sapphire crystal diagonal sheen, and interactive pointer-driven 3D tilt.
 - **GSAP 3.12.5 + ScrollTrigger Choreography:**
-  - Masked typographic hero reveal (`yPercent` slide-up) paired with a continuous inline SVG caliber cross-section (center wheel, escape wheel, balance wheel, and 60 precision bezel ticks).
-  - Scroll-linked top progress ruler (`scaleX` scrub) and ScrollTrigger-scrubbed vertical transmission spine (`stroke-dashoffset`).
-  - Staggered card reveals, magnetic buttons, and a precision loupe cursor on desktop fine pointers.
+  - Fast luxury curtain preloader wipe, masked serif hero entrance, scroll-scrubbed top champagne hairline, and desktop **pinned horizontal monograph exhibition** (`I. Torque` → `IV. Isochronism`) with responsive mobile fallback.
+  - Dual-layer magnetic reticle cursor (`gsap.quickTo`) and magnetic CTAs on desktop fine pointers.
   - Full `prefers-reduced-motion` support via `gsap.matchMedia()` and CSS fallbacks.
-- **Sub-Assembly Vector Blueprints:**
-  - Switchable 4-tab schematic inspector (`Barrel & Mainspring`, `Going Gear Train`, `Lever Escapement`, `Balance & Hairspring`) with GSAP vector `stroke-dashoffset` line drawing and Replay Draw control.
-- **Live Escapement & Beat-Rate Lab:**
-  - Real-time `requestAnimationFrame` SVG simulation of the 15-tooth escape wheel, rocking pallet fork, and oscillating balance wheel.
-  - Adjustable beat frequency (`2.5 Hz`, `3.0 Hz`, `4.0 Hz`, `5.0 Hz`), mainspring winding tension slider + `Wind Crown` button, and optional synthesized mechanical tick-tock acoustics via the **Web Audio API**.
-- **Exploded Caliber Layer Inspector:**
-  - Interactive 5-layer isometric stack with Explode/Collapse transition and individual sub-assembly visibility toggles.
-- **Accessibility & Theme Persistence:**
-  - Dark/light theme toggle persisted in `localStorage` under `'portfolio-theme'` and initialized from `prefers-color-scheme`.
+- **Sub-Assembly Anatomy Plates:**
+  - Editorial underline tab switcher across 4 plates (`Barrel`, `Gear Train`, `Escapement`, `Balance`) with GSAP `stroke-dashoffset` line drawing and Redraw Plate trigger.
+- **Live Atelier Escapement & Acoustic Lab:**
+  - Real-time `requestAnimationFrame` SVG simulation of the 15-tooth escape wheel, ruby pallet fork, and oscillating balance wheel paired with a live **Canvas acoustic impulse waveform** and radial **SVG amplitude ring gauge**.
+  - Frequency selector (`2.5 Hz` – `5.0 Hz`), sculpted mainspring slider, rotating Crown Wind trigger, Pause/Resume toggle, and synthesized Web Audio API tick-tock acoustics.
+- **Exploded Isometric Layer Inspector:**
+  - Hover-to-spotlight 5-layer isometric stack with Explode/Collapse animation and per-layer visibility toggles.
 
 ---
 

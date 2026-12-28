@@ -90,3 +90,19 @@ Use clear Conventional Commit messages:
 - `docs: update README or automation rules`
 
 Always verify `git status` and `git diff` before pushing to `main` (which triggers automatic GitHub Pages deployment via `.github/workflows/deploy-pages.yml`).
+
+---
+
+## 8. Awwwards-Grade Aesthetic & Premium UI/UX Standard (Required for Every Future Project)
+
+Every project generated in this repository—whether SaaS utility, e-commerce storefront, or creative GSAP showcase—must meet studio-grade editorial craft rather than flat wireframe cards:
+
+1. **Loaded Editorial Typography Pairing:** Always load verified Google Fonts tailored to the domain (e.g., an expressive display serif/grotesk such as `Cormorant Garamond`, `Instrument Serif`, or `Syne` paired with a clean body font like `Plus Jakarta Sans` or `Inter` plus `JetBrains Mono` for tabular readouts). Never rely on plain system fallback fonts.
+2. **Atmosphere, Depth & Restrained Palette:** Avoid generic boxy 1px borders everywhere. Use open editorial spacing, hairline dividers, tonal surface elevation, subtle film grain texture (inline SVG data URI), soft radial ambient lighting blooms, and domain-authentic palettes that look gallery-ready in **both Light and Dark modes**.
+3. **Jewel-Grade Visual Centerpieces:** Hero visuals must feel sculpted and tactile—multi-layered inline SVGs with metallic/glass gradients, specular reflections, textures/patterns, or verified high-resolution photography (`HTTP 200`). Never ship crude bare-stroke diagrams.
+4. **Fluid Motion Choreography & Tactile Micro-Interactions:** Include purposeful entrance reveals, smooth scroll-linked progress/parallax or pinned storytelling where appropriate, crisp underline/spring active states, magnetic CTAs, or custom fine-pointer cursors for creative slots—always wrapped safely with `prefers-reduced-motion` support.
+5. **Effortless Premium UX:** Clear visual hierarchy, generous whitespace, WCAG AA contrast in both themes, responsive touch comfort from `320px` through widescreen, and tactile real-time feedback on every interactive control (live waveform/gauge/state transitions).
+
+---
+
+*Keep every commit clean, zero-build, and verified via `scripts/verify.ps1` before publishing.*

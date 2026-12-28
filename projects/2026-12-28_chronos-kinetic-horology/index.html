@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chronos 01 — Kinetic Horology &amp; Escapement Lab</title>
+  <title>Chronos 01 — Haute Horlogerie &amp; Kinetic Escapement Lab</title>
   <meta
     name="description"
-    content="Awwwards-style kinetic horology showcase with GSAP 3.12.5 ScrollTrigger choreography, animated inline SVG caliber blueprints, exploded layer inspector, and a live Web Audio escapement lab."
+    content="An Awwwards-inspired haute horlogerie monograph and interactive escapement simulator featuring Cormorant Garamond editorial typography, GSAP 3.12.5 ScrollTrigger horizontal storytelling, metallic Côtes de Genève SVG mechanisms, and live Web Audio acoustics."
   />
 
   <!-- Apply saved or system color theme before paint -->
@@ -22,6 +22,14 @@
     })();
   </script>
 
+  <!-- Verified Editorial Typography Trio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,16 +37,21 @@
       theme: {
         extend: {
           colors: {
-            parchment: '#F5F3EE',
-            obsidian: '#0A0C10',
-            graphite: '#141820',
-            copper: '#B45309',
-            gold: '#F59E0B',
-            ruby: '#BE123C'
+            atelier: '#F5F1EA',
+            atelierSoft: '#ECE5D8',
+            nocturne: '#070709',
+            nocturneSoft: '#101116',
+            espresso: '#13110E',
+            ivory: '#F2EDE4',
+            bronze: '#8F6020',
+            champagne: '#D9B26F',
+            ruby: '#B21E3E',
+            blued: '#2D6096'
           },
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Helvetica Neue', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
       }
@@ -46,567 +59,783 @@
   </script>
 
   <style>
+    :root {
+      --bg: #F5F1EA;
+      --bg-elevated: #ECE5D8;
+      --ink: #13110E;
+      --muted: #5F574C;
+      --accent: #8F6020;
+      --accent-soft: rgba(143, 96, 32, 0.14);
+      --line: rgba(19, 17, 14, 0.13);
+      --glow: radial-gradient(circle, rgba(199, 154, 79, 0.18) 0%, rgba(199, 154, 79, 0) 68%);
+    }
+
+    .dark {
+      --bg: #070709;
+      --bg-elevated: #101116;
+      --ink: #F2EDE4;
+      --muted: #9B9387;
+      --accent: #D9B26F;
+      --accent-soft: rgba(217, 178, 111, 0.16);
+      --line: rgba(242, 237, 228, 0.12);
+      --glow: radial-gradient(circle, rgba(217, 178, 111, 0.16) 0%, rgba(217, 178, 111, 0) 66%);
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Swiss horological drafting grid */
-    .drafting-grid {
-      background-image:
-        linear-gradient(to right, rgba(20, 24, 32, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 24, 32, 0.055) 1px, transparent 1px);
-      background-size: 36px 36px;
+    /* Subtle tactile archival grain (zero external image files) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
-    .dark .drafting-grid {
-      background-image:
-        linear-gradient(to right, rgba(245, 243, 238, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(245, 243, 238, 0.05) 1px, transparent 1px);
+    .dark .film-grain {
+      opacity: 0.045;
     }
 
-    /* Masked line reveal */
+    /* Ambient lighting bloom */
+    .ambient-glow {
+      background: var(--glow);
+      pointer-events: none;
+    }
+
+    /* Hairline dividers */
+    .hairline-t { border-top: 1px solid var(--line); }
+    .hairline-b { border-bottom: 1px solid var(--line); }
+    .hairline-all { border: 1px solid var(--line); }
+
+    /* Masked typography reveal */
     .reveal-mask {
       overflow: hidden;
       display: block;
     }
 
-    /* GPU-only marquee */
-    @keyframes ticker-scroll {
+    /* Hero sapphire tilt stage */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .caliber-tilt {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Luxury editorial marquee */
+    @keyframes atelier-marquee {
       0% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    .ticker-track {
+    .marquee-track {
       display: flex;
       width: max-content;
-      animation: ticker-scroll 30s linear infinite;
+      animation: atelier-marquee 38s linear infinite;
     }
 
-    .ticker-wrap:hover .ticker-track {
+    .marquee-wrap:hover .marquee-track {
       animation-play-state: paused;
     }
 
-    /* Precision loupe cursor on desktop fine pointers */
-    .loupe-cursor {
+    /* Dual-layer magnetic reticle cursor (desktop fine pointer only) */
+    .cursor-dot,
+    .cursor-ring {
       position: fixed;
       top: 0;
       left: 0;
-      width: 28px;
-      height: 28px;
-      margin: -14px 0 0 -14px;
-      border: 1.5px solid #B45309;
-      border-radius: 9999px;
       pointer-events: none;
-      z-index: 70;
+      z-index: 80;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
       opacity: 0;
-      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .dark .loupe-cursor {
-      border-color: #F59E0B;
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background-color: var(--accent);
     }
 
-    .loupe-cursor.is-hover {
-      width: 46px;
-      height: 46px;
-      margin: -23px 0 0 -23px;
-      background-color: rgba(180, 83, 9, 0.1);
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.28s ease,
+                  border-color 0.28s ease;
     }
 
-    .dark .loupe-cursor.is-hover {
-      background-color: rgba(245, 158, 11, 0.12);
+    .cursor-ring.is-hover {
+      width: 56px;
+      height: 56px;
+      background-color: var(--accent-soft);
     }
 
-    /* Exploded layer transitions */
+    /* Editorial underline tab */
+    .atelier-tab {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+
+    .atelier-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .atelier-tab:hover,
+    .atelier-tab[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    .atelier-tab[aria-selected="true"]::after {
+      transform: scaleX(1);
+    }
+
+    /* Exploded layer motion */
     .caliber-layer {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    /* Custom luxury range slider */
+    input[type="range"].chronos-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--line);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].chronos-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"].chronos-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    input[type="range"].chronos-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    /* Opening curtain preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #070709;
+      color: #F2EDE4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+    }
+
+    /* Subtle pulse for live beat dot */
+    @keyframes beat-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.4; }
+    }
+
+    .beat-pulse {
+      animation: beat-pulse 0.5s ease-in-out infinite;
     }
 
     :focus-visible {
-      outline: 2px solid #B45309;
-      outline-offset: 3px;
-    }
-
-    .dark :focus-visible {
-      outline-color: #F59E0B;
+      outline: 1.5px solid var(--accent);
+      outline-offset: 4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .ticker-track {
-        animation: none;
-      }
-      .loupe-cursor {
-        display: none !important;
-      }
-      .caliber-layer {
-        transition: none;
-      }
+      #preloader { display: none !important; }
+      .marquee-track { animation: none; }
+      .beat-pulse { animation: none; }
+      .cursor-dot, .cursor-ring { display: none !important; }
+      .caliber-layer, .caliber-tilt { transition: none !important; }
     }
   </style>
 </head>
-<body class="bg-parchment text-graphite dark:bg-obsidian dark:text-parchment antialiased overflow-x-hidden selection:bg-copper selection:text-white transition-colors duration-300">
+
+<body class="font-sans antialiased overflow-x-hidden transition-colors duration-500 selection:bg-bronze selection:text-ivory dark:selection:bg-champagne dark:selection:text-nocturne">
+  <!-- Tactile Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Fast Luxury Curtain Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-6 px-6 text-center">
+      <div class="flex items-center gap-4 font-serif text-3xl sm:text-4xl tracking-widest">
+        <span>C</span>
+        <span class="w-10 h-px bg-champagne/60 inline-block"></span>
+        <span class="italic text-champagne">01</span>
+      </div>
+      <div class="w-44 h-px bg-white/15 overflow-hidden">
+        <div id="preloaderBar" class="w-full h-full bg-champagne origin-left scale-x-0"></div>
+      </div>
+      <span class="font-mono text-xs uppercase tracking-widest text-ivory/60">Calibrating Escapement</span>
+    </div>
+  </div>
+
+  <!-- Dual-Layer Custom Reticle Cursor -->
+  <div id="cursorDot" class="cursor-dot hidden md:block" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring hidden md:block" aria-hidden="true"></div>
+
   <!-- Skip Link -->
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-copper focus:text-white focus:text-xs focus:font-mono focus:uppercase focus:tracking-widest"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-bronze dark:focus:bg-champagne focus:text-ivory dark:focus:text-nocturne focus:font-mono focus:text-xs focus:uppercase focus:tracking-widest"
   >
-    Skip to horology content
+    Skip to content
   </a>
 
-  <!-- Scroll Progress Hairline -->
-  <div
-    id="scrollProgress"
-    aria-hidden="true"
-    class="fixed top-0 left-0 right-0 h-1 bg-copper dark:bg-gold origin-left scale-x-0 z-50 pointer-events-none"
-  ></div>
-
-  <!-- Precision Loupe Cursor -->
-  <div id="loupeCursor" class="loupe-cursor hidden md:block" aria-hidden="true"></div>
-
-  <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-graphite/15 dark:border-parchment/15 bg-parchment/90 dark:bg-obsidian/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
+  <!-- Refined Minimal Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-atelier/80 dark:bg-nocturne/75 hairline-b transition-colors duration-500">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
         <a
           href="../../index.html"
-          class="inline-flex items-center gap-2 px-3 py-1.5 border border-graphite/20 dark:border-parchment/20 text-xs font-mono uppercase tracking-wider hover:border-copper hover:text-copper dark:hover:border-gold dark:hover:text-gold transition-colors shrink-0"
+          class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-espresso/70 dark:text-ivory/70 hover:text-bronze dark:hover:text-champagne transition-colors shrink-0"
           aria-label="Back to Portfolio Gallery"
           data-cursor="hover"
         >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M10 3L5 8l5 5" stroke-linecap="square" />
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>Back to Portfolio</span>
+          <span class="hidden sm:inline">Portfolio</span>
         </a>
 
-        <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-graphite/15 dark:border-parchment/15">
-          <span class="inline-block w-2.5 h-2.5 rounded-full bg-copper dark:bg-gold" aria-hidden="true"></span>
-          <span class="font-mono text-xs uppercase tracking-widest font-semibold truncate">Chronos 01</span>
-        </div>
+        <span class="hidden sm:inline-block w-px h-4 bg-espresso/20 dark:bg-ivory/20" aria-hidden="true"></span>
+
+        <a href="#top" class="font-serif text-lg sm:text-xl tracking-wide truncate" data-cursor="hover">
+          Chronos <span class="italic text-bronze dark:text-champagne">01</span>
+        </a>
       </div>
 
-      <nav aria-label="Section navigation" class="hidden md:flex items-center gap-6 text-xs font-mono uppercase tracking-widest">
-        <a href="#movement" class="hover:text-copper dark:hover:text-gold transition-colors" data-cursor="hover">Kinematics</a>
-        <a href="#schematics" class="hover:text-copper dark:hover:text-gold transition-colors" data-cursor="hover">Schematics</a>
-        <a href="#escapement-lab" class="hover:text-copper dark:hover:text-gold transition-colors" data-cursor="hover">Escapement Lab</a>
-        <a href="#architecture" class="hover:text-copper dark:hover:text-gold transition-colors" data-cursor="hover">Layers</a>
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-widest text-espresso/75 dark:text-ivory/75">
+        <a href="#movement" class="hover:text-bronze dark:hover:text-champagne transition-colors" data-cursor="hover">Chronicle</a>
+        <a href="#schematics" class="hover:text-bronze dark:hover:text-champagne transition-colors" data-cursor="hover">Anatomy</a>
+        <a href="#escapement-lab" class="hover:text-bronze dark:hover:text-champagne transition-colors" data-cursor="hover">Atelier Lab</a>
+        <a href="#architecture" class="hover:text-bronze dark:hover:text-champagne transition-colors" data-cursor="hover">Layers</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="hidden lg:inline-flex items-center gap-2 px-2.5 py-1 border border-graphite/15 dark:border-parchment/15 text-xs font-mono tabular-nums">
-          <span id="headerBeatDot" class="w-1.5 h-1.5 rounded-full bg-copper dark:bg-gold" aria-hidden="true"></span>
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden lg:inline-flex items-center gap-2.5 font-mono text-xs tabular-nums text-espresso/70 dark:text-ivory/70">
+          <span class="w-1.5 h-1.5 rounded-full bg-bronze dark:bg-champagne beat-pulse" aria-hidden="true"></span>
           <span id="headerBeatLabel">4.0 Hz · 28,800 vph</span>
         </span>
 
         <button
           id="themeToggle"
           type="button"
-          class="inline-flex items-center justify-center w-9 h-9 border border-graphite/20 dark:border-parchment/20 hover:border-copper dark:hover:border-gold transition-colors"
+          class="w-9 h-9 rounded-full hairline-all flex items-center justify-center hover:border-bronze dark:hover:border-champagne transition-colors"
           aria-label="Toggle dark mode"
           aria-pressed="false"
           data-cursor="hover"
         >
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
       </div>
     </div>
+
+    <!-- Scroll-Scrubbed Champagne Progress Hairline -->
+    <div id="scrollProgress" class="h-0.5 bg-bronze dark:bg-champagne origin-left scale-x-0" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
-    <!-- HERO SECTION -->
-    <section class="relative drafting-grid border-b border-graphite/15 dark:border-parchment/15 overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <!-- ================================================================
+         HERO: MONUMENTAL EDITORIAL + JEWEL-GRADE TOURBILLON CENTERPIECE
+    ================================================================ -->
+    <section id="top" class="relative min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-24 flex flex-col justify-between overflow-hidden hairline-b">
+      <!-- Atmospheric radial glow -->
+      <div class="ambient-glow absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/4 w-[680px] h-[680px] rounded-full" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 my-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <!-- Left Editorial Column -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-3 px-3 py-1 border border-graphite/20 dark:border-parchment/20 bg-parchment/80 dark:bg-obsidian/80 text-xs font-mono uppercase tracking-widest hero-badge">
-              <span class="w-2 h-2 rounded-full bg-ruby" aria-hidden="true"></span>
-              <span>Caliber 01 // Educational Horology Concept</span>
+          <div class="lg:col-span-6 space-y-8">
+            <div class="hero-fade flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">
+              <span class="w-8 h-px bg-current" aria-hidden="true"></span>
+              <span>Caliber 01 · Geneva Monograph</span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight">
-              <span class="reveal-mask"><span class="hero-line block">Mechanical Time,</span></span>
-              <span class="reveal-mask"><span class="hero-line block text-copper dark:text-gold">Dissected in Motion.</span></span>
+            <h1 class="font-serif font-normal leading-[0.94] tracking-tight" style="font-size: clamp(3.15rem, 6.4vw, 5.75rem);">
+              <span class="reveal-mask"><span class="hero-line block">The Art of</span></span>
+              <span class="reveal-mask"><span class="hero-line block italic text-bronze dark:text-champagne">Measuring</span></span>
+              <span class="reveal-mask"><span class="hero-line block">Silence.</span></span>
             </h1>
 
-            <p class="hero-sub text-base sm:text-lg text-graphite/80 dark:text-parchment/80 max-w-2xl leading-relaxed">
-              An interactive study of how a coiled steel mainspring, a calibrated 1:60:3600 gear train, and a Swiss lever escapement divide continuous torque into discrete, audible pulses of time.
+            <p class="hero-fade text-base sm:text-lg font-light leading-relaxed max-w-md text-espresso/75 dark:text-ivory/75">
+              An interactive study of mechanical haute horlogerie—where coiled alloy torque becomes eight quiet, exact heartbeats every second.
             </p>
 
-            <div class="hero-cta flex flex-wrap items-center gap-4 pt-2">
+            <div class="hero-fade flex flex-wrap items-center gap-5 pt-2">
               <a
                 href="#escapement-lab"
-                class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 bg-graphite text-parchment dark:bg-parchment dark:text-obsidian text-xs font-mono uppercase tracking-widest font-semibold hover:bg-copper dark:hover:bg-gold dark:hover:text-obsidian transition-colors"
+                class="magnetic-btn group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-espresso text-ivory dark:bg-ivory dark:text-nocturne font-mono text-xs uppercase tracking-widest hover:bg-bronze dark:hover:bg-champagne dark:hover:text-nocturne transition-colors duration-300"
                 data-cursor="hover"
               >
-                <span>Open Escapement Lab</span>
-                <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" />
+                <span>Enter Atelier Lab</span>
+                <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2 8h12M10 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </a>
 
               <a
                 href="#schematics"
-                class="magnetic-btn inline-flex items-center gap-2 px-6 py-3 border border-graphite/25 dark:border-parchment/25 text-xs font-mono uppercase tracking-widest hover:border-copper dark:hover:border-gold transition-colors"
+                class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest pb-1 hairline-b hover:text-bronze dark:hover:text-champagne transition-colors"
                 data-cursor="hover"
               >
-                <span>Inspect Vector Blueprints</span>
+                <span>Inspect Plates</span>
               </a>
-            </div>
-
-            <!-- Authentic Horological Specs -->
-            <div class="hero-specs grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-graphite/15 dark:border-parchment/15">
-              <div class="p-3 border border-graphite/10 dark:border-parchment/10 bg-parchment/60 dark:bg-graphite/40">
-                <div class="text-xs font-mono uppercase tracking-wider text-graphite/60 dark:text-parchment/60">Frequency</div>
-                <div class="text-lg font-mono font-bold tabular-nums mt-1">28,800 <span class="text-xs font-normal">vph</span></div>
-              </div>
-              <div class="p-3 border border-graphite/10 dark:border-parchment/10 bg-parchment/60 dark:bg-graphite/40">
-                <div class="text-xs font-mono uppercase tracking-wider text-graphite/60 dark:text-parchment/60">Beat Period</div>
-                <div class="text-lg font-mono font-bold tabular-nums mt-1">0.125 <span class="text-xs font-normal">sec</span></div>
-              </div>
-              <div class="p-3 border border-graphite/10 dark:border-parchment/10 bg-parchment/60 dark:bg-graphite/40">
-                <div class="text-xs font-mono uppercase tracking-wider text-graphite/60 dark:text-parchment/60">Train Ratio</div>
-                <div class="text-lg font-mono font-bold tabular-nums mt-1">1 : 3600</div>
-              </div>
-              <div class="p-3 border border-graphite/10 dark:border-parchment/10 bg-parchment/60 dark:bg-graphite/40">
-                <div class="text-xs font-mono uppercase tracking-wider text-graphite/60 dark:text-parchment/60">Synth Audio</div>
-                <div class="text-lg font-mono font-bold mt-1">Web Audio</div>
-              </div>
             </div>
           </div>
 
-          <!-- Right Column: Animated Caliber Cross-Section Blueprint SVG -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div
-              id="heroCaliberWrap"
-              class="relative w-full max-w-md aspect-square border border-graphite/20 dark:border-parchment/20 bg-parchment/80 dark:bg-graphite/40 p-4 sm:p-6 shadow-sm"
-            >
-              <div class="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-graphite/65 dark:text-parchment/65 mb-2">
-                <span>FIG. 00 // CALIBER TOPOLOGY</span>
-                <span class="tabular-nums">Ø 36.4 MM</span>
-              </div>
-
+          <!-- Right Column: Jewel-Grade Animated Tourbillon Caliber -->
+          <div class="lg:col-span-6 flex justify-center lg:justify-end perspective-stage">
+            <div id="heroCaliberTilt" class="caliber-tilt relative w-full max-w-[490px] aspect-square flex items-center justify-center">
               <svg
                 id="heroCaliberSvg"
-                viewBox="0 0 420 420"
-                class="w-full h-auto"
+                viewBox="0 0 500 500"
+                class="w-full h-full drop-shadow-2xl"
                 role="img"
-                aria-label="Animated inline SVG cross-section of a mechanical watch movement showing outer bezel indices, gear train, ruby bearings, and oscillating balance wheel"
+                aria-label="Metallic haute horlogerie movement with Côtes de Genève bridges, blued steel screws, ruby jewel bearings, rotating gear train, and oscillating balance wheel"
               >
                 <defs>
-                  <pattern id="dialDots" width="14" height="14" patternUnits="userSpaceOnUse">
-                    <circle cx="7" cy="7" r="0.8" fill="currentColor" opacity="0.18" />
+                  <!-- Outer Champagne Gold Bezel Gradient -->
+                  <linearGradient id="goldBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F5DFB0" />
+                    <stop offset="30%" stop-color="#C89B50" />
+                    <stop offset="65%" stop-color="#8A6124" />
+                    <stop offset="100%" stop-color="#E7C885" />
+                  </linearGradient>
+
+                  <!-- Brushed Dial Plate Dark -->
+                  <radialGradient id="dialPlateGrad" cx="42%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#22242C" />
+                    <stop offset="55%" stop-color="#111318" />
+                    <stop offset="100%" stop-color="#07080B" />
+                  </radialGradient>
+
+                  <!-- Geneva Stripe Shade Gradient -->
+                  <linearGradient id="stripeShade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#232630" stop-opacity="0.92" />
+                    <stop offset="50%" stop-color="#14161B" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#232630" stop-opacity="0.92" />
+                  </linearGradient>
+
+                  <!-- Côtes de Genève (Geneva Stripes) Pattern -->
+                  <pattern id="genevaStripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+                    <rect width="22" height="22" fill="#181A21" />
+                    <rect width="22" height="22" fill="url(#stripeShade)" />
+                    <line x1="0" y1="0" x2="0" y2="22" stroke="#D9B26F" stroke-opacity="0.08" stroke-width="1" />
                   </pattern>
+
+                  <!-- Ruby Bearing Radial Gradient -->
+                  <radialGradient id="rubyJewel" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#FF7090" />
+                    <stop offset="45%" stop-color="#C11F42" />
+                    <stop offset="100%" stop-color="#5E081D" />
+                  </radialGradient>
+
+                  <!-- Heat-Blued Steel Screw Gradient -->
+                  <radialGradient id="bluedScrew" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#7EB1E8" />
+                    <stop offset="55%" stop-color="#2B5E94" />
+                    <stop offset="100%" stop-color="#102844" />
+                  </radialGradient>
+
+                  <!-- Sapphire Crystal Reflection -->
+                  <linearGradient id="sapphireSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+                    <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.02" />
+                    <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0" />
+                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04" />
+                  </linearGradient>
+
+                  <!-- Soft Metallic Brass Gear -->
+                  <linearGradient id="brassGear" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F0D79E" />
+                    <stop offset="50%" stop-color="#B98D46" />
+                    <stop offset="100%" stop-color="#7E5920" />
+                  </linearGradient>
+
+                  <clipPath id="dialClip">
+                    <circle cx="250" cy="250" r="212" />
+                  </clipPath>
                 </defs>
 
-                <!-- Base Plate & Crosshairs -->
-                <circle cx="210" cy="210" r="192" fill="url(#dialDots)" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
-                <circle cx="210" cy="210" r="176" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.45" />
-                <line x1="18" y1="210" x2="402" y2="210" stroke="currentColor" stroke-width="0.6" opacity="0.25" />
-                <line x1="210" y1="18" x2="210" y2="402" stroke="currentColor" stroke-width="0.6" opacity="0.25" />
+                <!-- Outer Case Ring & Fluted Chamfer -->
+                <circle cx="250" cy="250" r="236" fill="none" stroke="url(#goldBezel)" stroke-width="1.5" opacity="0.55" />
+                <circle cx="250" cy="250" r="226" fill="url(#goldBezel)" />
+                <circle cx="250" cy="250" r="214" fill="url(#dialPlateGrad)" />
 
-                <!-- 60 Precision Bezel Indices (generated cleanly by JS) -->
-                <g id="heroBezelTicks" stroke="currentColor"></g>
+                <!-- Interior Movement (clipped to crystal) -->
+                <g clip-path="url(#dialClip)">
+                  <!-- Subtle Geneva Striped Mainplate -->
+                  <circle cx="250" cy="250" r="210" fill="url(#genevaStripes)" opacity="0.92" />
 
-                <!-- Mainspring Barrel (Top Left) -->
-                <g id="heroBarrel" transform="translate(142, 152)">
-                  <circle cx="0" cy="0" r="56" fill="none" stroke="currentColor" stroke-width="1.4" />
-                  <circle cx="0" cy="0" r="46" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.6" />
-                  <path d="M0,0 m-32,0 a32,32 0 1,0 64,0 a26,26 0 1,0 -52,0 a20,20 0 1,0 40,0 a14,14 0 1,0 -28,0" fill="none" stroke="#B45309" stroke-width="1.5" opacity="0.9" />
-                  <circle cx="0" cy="0" r="6" fill="#BE123C" />
+                  <!-- Concentric Chapter Rings -->
+                  <circle cx="250" cy="250" r="196" fill="none" stroke="#D9B26F" stroke-width="0.7" opacity="0.45" />
+                  <circle cx="250" cy="250" r="172" fill="none" stroke="#F2EDE4" stroke-width="0.5" opacity="0.16" />
+
+                  <!-- Generated 60 Precision Bezel Ticks -->
+                  <g id="heroBezelTicks" stroke="#D9B26F"></g>
+
+                  <!-- Cardinal Roman Numerals -->
+                  <g font-family="Cormorant Garamond, Georgia, serif" font-size="18" fill="#F2EDE4" opacity="0.9" text-anchor="middle" dominant-baseline="central">
+                    <text x="250" y="76">XII</text>
+                    <text x="424" y="250">III</text>
+                    <text x="250" y="424">VI</text>
+                    <text x="76" y="250">IX</text>
+                  </g>
+
+                  <!-- Sculpted Openwork Barrel (Upper Left) -->
+                  <g id="heroBarrel" transform="translate(178, 184)">
+                    <circle cx="0" cy="0" r="64" fill="#0D0F14" stroke="url(#goldBezel)" stroke-width="1.6" />
+                    <circle cx="0" cy="0" r="54" fill="none" stroke="#D9B26F" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.55" />
+                    <path d="M0,0 m-40,0 a40,40 0 1,0 80,0 a32,32 0 1,0 -64,0 a24,24 0 1,0 48,0 a16,16 0 1,0 -32,0" fill="none" stroke="url(#brassGear)" stroke-width="2.2" />
+                    <circle cx="0" cy="0" r="9" fill="url(#goldBezel)" />
+                    <circle cx="0" cy="0" r="4.5" fill="url(#rubyJewel)" />
+                    <circle cx="-1.5" cy="-1.5" r="1.2" fill="#FFFFFF" opacity="0.85" />
+                  </g>
+
+                  <!-- Center Gear Train Wheel -->
+                  <g id="heroCenterGear" transform="translate(250, 250)">
+                    <g id="heroCenterTeeth" stroke="url(#brassGear)"></g>
+                    <circle cx="0" cy="0" r="52" fill="#0C0E13" fill-opacity="0.7" stroke="url(#goldBezel)" stroke-width="2" />
+                    <circle cx="0" cy="0" r="40" fill="none" stroke="#D9B26F" stroke-width="0.8" opacity="0.5" />
+                    <line x1="-40" y1="0" x2="40" y2="0" stroke="url(#goldBezel)" stroke-width="2.2" />
+                    <line x1="0" y1="-40" x2="0" y2="40" stroke="url(#goldBezel)" stroke-width="2.2" />
+                    <line x1="-28" y1="-28" x2="28" y2="28" stroke="url(#goldBezel)" stroke-width="1.2" opacity="0.6" />
+                    <line x1="28" y1="-28" x2="-28" y2="28" stroke="url(#goldBezel)" stroke-width="1.2" opacity="0.6" />
+                    <circle cx="0" cy="0" r="11" fill="url(#goldBezel)" />
+                    <circle cx="0" cy="0" r="5.5" fill="url(#rubyJewel)" />
+                    <circle cx="-1.8" cy="-1.8" r="1.5" fill="#FFFFFF" opacity="0.9" />
+                  </g>
+
+                  <!-- Escape Wheel (Lower Right) -->
+                  <g id="heroEscapeGear" transform="translate(318, 322)">
+                    <g id="heroEscapeTeeth" stroke="#E5C98E"></g>
+                    <circle cx="0" cy="0" r="34" fill="#0D0F14" fill-opacity="0.85" stroke="url(#goldBezel)" stroke-width="1.4" />
+                    <line x1="-30" y1="0" x2="30" y2="0" stroke="url(#brassGear)" stroke-width="1.5" />
+                    <line x1="0" y1="-30" x2="0" y2="30" stroke="url(#brassGear)" stroke-width="1.5" />
+                    <circle cx="0" cy="0" r="6" fill="url(#rubyJewel)" />
+                    <circle cx="-1.6" cy="-1.6" r="1.4" fill="#FFFFFF" opacity="0.9" />
+                  </g>
+
+                  <!-- Oscillating Golden Balance Wheel & Overcoil Hairspring (Upper Right) -->
+                  <g id="heroBalanceWheel" transform="translate(324, 174)">
+                    <circle cx="0" cy="0" r="62" fill="#090B0F" fill-opacity="0.6" stroke="url(#goldBezel)" stroke-width="3.6" />
+                    <circle cx="0" cy="0" r="53" fill="none" stroke="#F5DFB0" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.65" />
+                    <line x1="-58" y1="0" x2="58" y2="0" stroke="url(#goldBezel)" stroke-width="2" />
+                    <line x1="0" y1="-58" x2="0" y2="58" stroke="url(#goldBezel)" stroke-width="2" />
+                    <!-- Compensation screws -->
+                    <circle cx="0" cy="-62" r="3.2" fill="#F5DFB0" />
+                    <circle cx="0" cy="62" r="3.2" fill="#F5DFB0" />
+                    <circle cx="-62" cy="0" r="3.2" fill="#F5DFB0" />
+                    <circle cx="62" cy="0" r="3.2" fill="#F5DFB0" />
+                    <!-- Overcoil Hairspring -->
+                    <path d="M0,0 m-29,0 a29,29 0 1,0 58,0 a22,22 0 1,0 -44,0 a15,15 0 1,0 30,0 a8,8 0 1,0 -16,0" fill="none" stroke="#7EB1E8" stroke-width="1.3" opacity="0.9" />
+                    <circle cx="0" cy="0" r="7" fill="url(#goldBezel)" />
+                    <circle cx="0" cy="0" r="3.8" fill="url(#rubyJewel)" />
+                    <circle cx="-1.2" cy="-1.2" r="1.1" fill="#FFFFFF" opacity="0.9" />
+                  </g>
+
+                  <!-- Heat-Blued Steel Bridge Screws -->
+                  <g transform="translate(154, 344)">
+                    <circle cx="0" cy="0" r="7.5" fill="url(#bluedScrew)" />
+                    <line x1="-6" y1="0" x2="6" y2="0" stroke="#081423" stroke-width="1.6" />
+                  </g>
+                  <g transform="translate(248, 128)">
+                    <circle cx="0" cy="0" r="6.5" fill="url(#bluedScrew)" />
+                    <line x1="-5" y1="2" x2="5" y2="-2" stroke="#081423" stroke-width="1.4" />
+                  </g>
+                  <g transform="translate(364, 260)">
+                    <circle cx="0" cy="0" r="6.5" fill="url(#bluedScrew)" />
+                    <line x1="-4" y1="-4" x2="4" y2="4" stroke="#081423" stroke-width="1.4" />
+                  </g>
+
+                  <!-- Subtle Sapphire Crystal Diagonal Sheen -->
+                  <path d="M30,190 L220,20 L310,20 L60,310 Z" fill="url(#sapphireSheen)" />
+                  <circle cx="250" cy="250" r="212" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5" />
                 </g>
 
-                <!-- Center Wheel (Center) -->
-                <g id="heroCenterGear" transform="translate(210, 210)">
-                  <circle cx="0" cy="0" r="44" fill="none" stroke="currentColor" stroke-width="1.3" />
-                  <circle cx="0" cy="0" r="34" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.55" />
-                  <line x1="-34" y1="0" x2="34" y2="0" stroke="currentColor" stroke-width="1.2" />
-                  <line x1="0" y1="-34" x2="0" y2="34" stroke="currentColor" stroke-width="1.2" />
-                  <g id="heroCenterTeeth" stroke="currentColor"></g>
-                  <circle cx="0" cy="0" r="7" fill="#B45309" />
-                  <circle cx="0" cy="0" r="3" fill="#BE123C" />
-                </g>
-
-                <!-- Escape Wheel (Bottom Right) -->
-                <g id="heroEscapeGear" transform="translate(274, 266)">
-                  <circle cx="0" cy="0" r="30" fill="none" stroke="currentColor" stroke-width="1.2" />
-                  <g id="heroEscapeTeeth" stroke="currentColor"></g>
-                  <circle cx="0" cy="0" r="4.5" fill="#BE123C" />
-                </g>
-
-                <!-- Oscillating Balance Wheel (Top Right) -->
-                <g id="heroBalanceWheel" transform="translate(278, 146)">
-                  <circle cx="0" cy="0" r="52" fill="none" stroke="#B45309" stroke-width="2.2" />
-                  <circle cx="0" cy="0" r="44" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="2 4" opacity="0.6" />
-                  <line x1="-50" y1="0" x2="50" y2="0" stroke="#B45309" stroke-width="1.5" />
-                  <line x1="0" y1="-50" x2="0" y2="50" stroke="#B45309" stroke-width="1.5" />
-                  <!-- Poising weights -->
-                  <circle cx="0" cy="-52" r="3" fill="currentColor" />
-                  <circle cx="0" cy="52" r="3" fill="currentColor" />
-                  <circle cx="-52" cy="0" r="3" fill="currentColor" />
-                  <circle cx="52" cy="0" r="3" fill="currentColor" />
-                  <!-- Hairspring spiral -->
-                  <path d="M0,0 m-24,0 a24,24 0 1,0 48,0 a18,18 0 1,0 -36,0 a12,12 0 1,0 24,0 a6,6 0 1,0 -12,0" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.75" />
-                  <circle cx="0" cy="0" r="5" fill="#BE123C" />
-                </g>
-
-                <!-- Jewel & Bridge Callout Annotations -->
-                <g font-family="JetBrains Mono, monospace" font-size="9" fill="currentColor" opacity="0.75">
-                  <text x="24" y="34">BARREL 01</text>
-                  <text x="318" y="34">BALANCE 4HZ</text>
-                  <text x="24" y="396">RUBY JEWELS: 17</text>
-                  <text x="292" y="396">SWISS LEVER</text>
-                </g>
+                <!-- Crown (Right Edge) -->
+                <rect x="474" y="228" width="16" height="44" rx="4" fill="url(#goldBezel)" />
+                <line x1="478" y1="234" x2="486" y2="234" stroke="#6B4817" stroke-width="1.2" />
+                <line x1="478" y1="242" x2="486" y2="242" stroke="#6B4817" stroke-width="1.2" />
+                <line x1="478" y1="250" x2="486" y2="250" stroke="#6B4817" stroke-width="1.2" />
+                <line x1="478" y1="258" x2="486" y2="258" stroke="#6B4817" stroke-width="1.2" />
+                <line x1="478" y1="266" x2="486" y2="266" stroke="#6B4817" stroke-width="1.2" />
               </svg>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- Bottom Editorial Specification Strip -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-10 hairline-t mt-12">
+        <div class="flex flex-wrap items-center justify-between gap-6 font-mono text-xs uppercase tracking-widest text-espresso/65 dark:text-ivory/65">
+          <div class="flex flex-wrap items-center gap-8">
+            <span><strong class="text-espresso dark:text-ivory tabular-nums">28,800</strong> vph</span>
+            <span><strong class="text-espresso dark:text-ivory tabular-nums">1 : 3600</strong> Train</span>
+            <span><strong class="text-espresso dark:text-ivory tabular-nums">17</strong> Ruby Jewels</span>
+            <span><strong class="text-espresso dark:text-ivory tabular-nums">48 hr</strong> Reserve</span>
+          </div>
+          <a href="#movement" class="inline-flex items-center gap-2 hover:text-bronze dark:hover:text-champagne transition-colors" data-cursor="hover">
+            <span>Scroll to Dissect</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <!-- KINETIC TICKER STRIP -->
-    <div class="ticker-wrap border-b border-graphite/15 dark:border-parchment/15 bg-graphite text-parchment dark:bg-parchment dark:text-obsidian overflow-hidden py-3" aria-hidden="true">
-      <div class="ticker-track font-mono text-xs uppercase tracking-widest">
-        <div class="flex items-center gap-8 pr-8">
-          <span>01 · Mainspring Torque</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>02 · Going Train 1:60:3600</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>03 · Swiss Lever Escapement</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>04 · Breguet Overcoil Hairspring</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>05 · Isochronous Balance 28,800 vph</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
+    <!-- WHISPER MARQUEE -->
+    <div class="marquee-wrap py-5 hairline-b overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track items-center font-serif italic text-2xl sm:text-3xl tracking-wide text-espresso/30 dark:text-ivory/25">
+        <div class="flex items-center gap-12 pr-12">
+          <span>Mainspring Torque</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>C&ocirc;tes de Gen&egrave;ve</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Swiss Lever Escapement</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Breguet Overcoil</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Isochronous Balance</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Heat-Blued Steel</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
         </div>
-        <div class="flex items-center gap-8 pr-8">
-          <span>01 · Mainspring Torque</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>02 · Going Train 1:60:3600</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>03 · Swiss Lever Escapement</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>04 · Breguet Overcoil Hairspring</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
-          <span>05 · Isochronous Balance 28,800 vph</span>
-          <span class="text-gold dark:text-copper">&diams;</span>
+        <div class="flex items-center gap-12 pr-12">
+          <span>Mainspring Torque</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>C&ocirc;tes de Gen&egrave;ve</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Swiss Lever Escapement</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Breguet Overcoil</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Isochronous Balance</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
+          <span>Heat-Blued Steel</span>
+          <span class="text-bronze dark:text-champagne not-italic text-sm">&diams;</span>
         </div>
       </div>
     </div>
 
-    <!-- CHAPTER 1: SCROLL-CHOREOGRAPHED KINEMATICS -->
-    <section id="movement" class="py-16 sm:py-24 border-b border-graphite/15 dark:border-parchment/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+    <!-- ================================================================
+         CHAPTER I: PINNED HORIZONTAL EXHIBITION MONOGRAPH
+    ================================================================ -->
+    <section id="movement" class="relative hairline-b overflow-hidden">
+      <div id="horizontalPin" class="lg:min-h-screen flex flex-col justify-center py-20 lg:py-0">
+        <!-- Chapter Header -->
+        <div class="max-w-7xl mx-auto w-full px-5 sm:px-8 mb-10 lg:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-2">Chapter 01 // Energy Transmission</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Four-Stage Kinematic Chain</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne mb-2">Chapter I · Kinematic Chronicle</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight">Four Acts of <span class="italic">Transmission</span></h2>
           </div>
-          <p class="text-sm sm:text-base text-graphite/75 dark:text-parchment/75 max-w-md">
-            Scroll-triggered progression illustrating how stored elastic potential transforms into regulated angular intervals without a single circuit board.
-          </p>
+          <div class="flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-espresso/60 dark:text-ivory/60">
+            <span id="chronicleIndex" class="tabular-nums text-espresso dark:text-ivory">01 / 04</span>
+            <div class="w-24 h-px bg-espresso/15 dark:bg-ivory/15 overflow-hidden">
+              <div id="chronicleProgress" class="h-full bg-bronze dark:bg-champagne origin-left" style="transform: scaleX(0.25);"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="relative">
-          <!-- Scroll-scrubbed SVG spine on desktop -->
-          <svg
-            class="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-6 h-full pointer-events-none"
-            viewBox="0 0 24 600"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <line x1="12" y1="0" x2="12" y2="600" stroke="currentColor" stroke-width="1" opacity="0.15" />
-            <line id="spinePath" x1="12" y1="0" x2="12" y2="600" stroke="#B45309" stroke-width="2" />
-          </svg>
+        <!-- Horizontal Track (scrubbed on desktop, vertical editorial stack on mobile) -->
+        <div id="horizontalTrack" class="flex flex-col lg:flex-row lg:w-[400vw]">
+          <!-- Slide 1 -->
+          <article class="chronicle-slide lg:w-screen px-5 sm:px-8 py-10 lg:py-0 flex items-center">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hairline-t pt-10 lg:pt-14">
+              <div class="lg:col-span-4">
+                <span class="font-serif text-7xl sm:text-8xl lg:text-9xl leading-none text-espresso/10 dark:text-ivory/10 select-none">I</span>
+              </div>
+              <div class="lg:col-span-8 space-y-5">
+                <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">Act 01 · Elastic Potential</p>
+                <h3 class="font-serif text-3xl sm:text-5xl font-normal">The Mainspring Barrel</h3>
+                <p class="text-base sm:text-lg font-light text-espresso/75 dark:text-ivory/75 max-w-2xl leading-relaxed">
+                  Wound by hand or rotor, a ribbon of cobalt-nickel alloy coils tightly inside a toothed brass drum. Its unwinding supplies continuous mechanical torque for roughly 48 hours without a drop of electricity.
+                </p>
+                <div class="pt-4 font-mono text-xs text-espresso/70 dark:text-ivory/70 tabular-nums">
+                  &tau;(&theta;) &prop; E &middot; b &middot; t&sup3; / (12 L) &middot; &theta;
+                </div>
+              </div>
+            </div>
+          </article>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
-            <!-- Stage 01 -->
-            <article class="stage-card border border-graphite/15 dark:border-parchment/15 p-6 sm:p-8 bg-parchment/50 dark:bg-graphite/30">
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-4">
-                <span>Stage 01 // Power Source</span>
-                <span class="tabular-nums">~48 hr Reserve</span>
+          <!-- Slide 2 -->
+          <article class="chronicle-slide lg:w-screen px-5 sm:px-8 py-10 lg:py-0 flex items-center">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hairline-t pt-10 lg:pt-14">
+              <div class="lg:col-span-4">
+                <span class="font-serif text-7xl sm:text-8xl lg:text-9xl leading-none text-espresso/10 dark:text-ivory/10 select-none">II</span>
               </div>
-              <h3 class="text-xl font-bold mb-3">Mainspring Barrel</h3>
-              <p class="text-sm text-graphite/80 dark:text-parchment/80 leading-relaxed mb-5">
-                A ribbon of high-elasticity alloy coiled inside a toothed drum stores mechanical energy when wound via the crown. A slipping bridle prevents over-winding in automatic calibers.
-              </p>
-              <div class="font-mono text-xs p-3 border border-graphite/15 dark:border-parchment/15 bg-parchment dark:bg-obsidian tabular-nums">
-                Torque: &tau;(&theta;) &prop; E &middot; b &middot; t&sup3; / (12 L) &middot; &theta;
+              <div class="lg:col-span-8 space-y-5">
+                <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">Act 02 · Epicycloidal Velocity</p>
+                <h3 class="font-serif text-3xl sm:text-5xl font-normal">The Going Gear Train</h3>
+                <p class="text-base sm:text-lg font-light text-espresso/75 dark:text-ivory/75 max-w-2xl leading-relaxed">
+                  Three precisely profiled wheels multiply angular velocity while trading torque. The center wheel completes one revolution per hour; the fourth seconds wheel turns once per minute.
+                </p>
+                <div class="pt-4 font-mono text-xs text-espresso/70 dark:text-ivory/70 tabular-nums">
+                  Transmission Ratio: &omega;&#8324; / &omega;&#8321; = 60 : 1
+                </div>
               </div>
-            </article>
+            </div>
+          </article>
 
-            <!-- Stage 02 -->
-            <article class="stage-card border border-graphite/15 dark:border-parchment/15 p-6 sm:p-8 bg-parchment/50 dark:bg-graphite/30">
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-4">
-                <span>Stage 02 // Transmission</span>
-                <span class="tabular-nums">1 : 60 : 3600</span>
+          <!-- Slide 3 -->
+          <article class="chronicle-slide lg:w-screen px-5 sm:px-8 py-10 lg:py-0 flex items-center">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hairline-t pt-10 lg:pt-14">
+              <div class="lg:col-span-4">
+                <span class="font-serif text-7xl sm:text-8xl lg:text-9xl leading-none text-espresso/10 dark:text-ivory/10 select-none">III</span>
               </div>
-              <h3 class="text-xl font-bold mb-3">Going Gear Train</h3>
-              <p class="text-sm text-graphite/80 dark:text-parchment/80 leading-relaxed mb-5">
-                The center wheel (1 rev/hr), third wheel, and fourth wheel (1 rev/min) step up angular velocity while stepping down torque across precision epicycloidal gear teeth.
-              </p>
-              <div class="font-mono text-xs p-3 border border-graphite/15 dark:border-parchment/15 bg-parchment dark:bg-obsidian tabular-nums">
-                Ratio: &omega;_fourth / &omega;_center = 60 : 1
+              <div class="lg:col-span-8 space-y-5">
+                <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">Act 03 · Discrete Release</p>
+                <h3 class="font-serif text-3xl sm:text-5xl font-normal">The Swiss Lever Escapement</h3>
+                <p class="text-base sm:text-lg font-light text-espresso/75 dark:text-ivory/75 max-w-2xl leading-relaxed">
+                  Twin synthetic ruby pallet stones lock and release a 15-tooth club-tooth wheel twice per oscillation. Each microscopic impulse produces the unmistakable signature tick and tock.
+                </p>
+                <div class="pt-4 font-mono text-xs text-espresso/70 dark:text-ivory/70 tabular-nums">
+                  Step Advance: 360&deg; / (15 &times; 2) = 12&deg; per beat
+                </div>
               </div>
-            </article>
+            </div>
+          </article>
 
-            <!-- Stage 03 -->
-            <article class="stage-card border border-graphite/15 dark:border-parchment/15 p-6 sm:p-8 bg-parchment/50 dark:bg-graphite/30">
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-4">
-                <span>Stage 03 // Impulse Gate</span>
-                <span class="tabular-nums">15-Tooth Escape</span>
+          <!-- Slide 4 -->
+          <article class="chronicle-slide lg:w-screen px-5 sm:px-8 py-10 lg:py-0 flex items-center">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center hairline-t pt-10 lg:pt-14">
+              <div class="lg:col-span-4">
+                <span class="font-serif text-7xl sm:text-8xl lg:text-9xl leading-none text-espresso/10 dark:text-ivory/10 select-none">IV</span>
               </div>
-              <h3 class="text-xl font-bold mb-3">Swiss Lever Escapement</h3>
-              <p class="text-sm text-graphite/80 dark:text-parchment/80 leading-relaxed mb-5">
-                Twin synthetic ruby pallet stones alternately lock and release the escape wheel teeth, transferring tiny mechanical impulses to sustain the balance wheel's swing.
-              </p>
-              <div class="font-mono text-xs p-3 border border-graphite/15 dark:border-parchment/15 bg-parchment dark:bg-obsidian tabular-nums">
-                Advance: 360&deg; / (15 teeth &times; 2 beats) = 12&deg;/beat
+              <div class="lg:col-span-8 space-y-5">
+                <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">Act 04 · Harmonic Time Base</p>
+                <h3 class="font-serif text-3xl sm:text-5xl font-normal">Balance &amp; Breguet Overcoil</h3>
+                <p class="text-base sm:text-lg font-light text-espresso/75 dark:text-ivory/75 max-w-2xl leading-relaxed">
+                  A free-sprung wheel breathing concentrically around a raised terminal curve maintains isochronous swings at 4 Hz—28,800 vibrations every hour—independent of wrist orientation.
+                </p>
+                <div class="pt-4 font-mono text-xs text-espresso/70 dark:text-ivory/70 tabular-nums">
+                  f = (1 / 2&pi;) &middot; &radic;(&kappa; / I) = 4.00 Hz
+                </div>
               </div>
-            </article>
-
-            <!-- Stage 04 -->
-            <article class="stage-card border border-graphite/15 dark:border-parchment/15 p-6 sm:p-8 bg-parchment/50 dark:bg-graphite/30">
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-4">
-                <span>Stage 04 // Time Base</span>
-                <span class="tabular-nums">4.0 Hz Isochronous</span>
-              </div>
-              <h3 class="text-xl font-bold mb-3">Balance Wheel &amp; Hairspring</h3>
-              <p class="text-sm text-graphite/80 dark:text-parchment/80 leading-relaxed mb-5">
-                Acting as a rotational harmonic oscillator, the hairspring's restoring stiffness and the wheel's moment of inertia govern timekeeping accuracy regardless of orientation.
-              </p>
-              <div class="font-mono text-xs p-3 border border-graphite/15 dark:border-parchment/15 bg-parchment dark:bg-obsidian tabular-nums">
-                Frequency: f = (1 / 2&pi;) &middot; &radic;(&kappa; / I)
-              </div>
-            </article>
-          </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 2: VECTOR SCHEMATIC INSPECTOR -->
-    <section id="schematics" class="py-16 sm:py-24 border-b border-graphite/15 dark:border-parchment/15 drafting-grid">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- ================================================================
+         CHAPTER II: EDITORIAL SUB-ASSEMBLY BLUEPRINT PLATES
+    ================================================================ -->
+    <section id="schematics" class="py-24 sm:py-32 hairline-b">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-2">Chapter 02 // Vector Blueprints</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Sub-Assembly Schematics</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne mb-2">Chapter II · Technical Plates</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight">Sub-Assembly <span class="italic">Anatomy</span></h2>
           </div>
 
           <button
             id="replayBlueprintBtn"
             type="button"
-            class="inline-flex items-center gap-2 px-4 py-2 border border-graphite/25 dark:border-parchment/25 bg-parchment dark:bg-obsidian text-xs font-mono uppercase tracking-widest hover:border-copper dark:hover:border-gold transition-colors self-start md:self-auto"
+            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest pb-1 hairline-b hover:text-bronze dark:hover:text-champagne transition-colors self-start md:self-auto"
             data-cursor="hover"
           >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M2.5 8a5.5 5.5 0 1 1 1.6 3.9M2.5 12V8.5H6" stroke-linecap="square" />
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 8a5.5 5.5 0 1 1 1.6 3.9M2.5 12V8.5H6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span>Replay Vector Draw</span>
+            <span>Redraw Plate</span>
           </button>
         </div>
 
-        <!-- Tabs -->
-        <div role="tablist" aria-label="Horological sub-assemblies" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-          <button
-            type="button"
-            role="tab"
-            id="tab-barrel"
-            aria-selected="true"
-            aria-controls="schematic-panel"
-            data-schematic="barrel"
-            class="schematic-tab text-left p-4 border border-copper dark:border-gold bg-parchment dark:bg-obsidian font-mono text-xs uppercase tracking-wider transition-colors"
-            data-cursor="hover"
-          >
-            <span class="block text-copper dark:text-gold mb-1">01 // Torque</span>
-            <span class="font-sans text-sm font-semibold normal-case tracking-normal">Barrel &amp; Mainspring</span>
+        <!-- Underline Editorial Tab Navigation -->
+        <div role="tablist" aria-label="Caliber sub-assembly plates" class="flex flex-wrap gap-x-8 gap-y-4 hairline-b mb-12">
+          <button type="button" role="tab" id="tab-barrel" aria-selected="true" aria-controls="schematic-panel" data-schematic="barrel" class="atelier-tab pb-4 font-mono text-xs uppercase tracking-widest" data-cursor="hover">
+            01. Barrel
           </button>
-
-          <button
-            type="button"
-            role="tab"
-            id="tab-train"
-            aria-selected="false"
-            aria-controls="schematic-panel"
-            data-schematic="train"
-            class="schematic-tab text-left p-4 border border-graphite/20 dark:border-parchment/20 bg-parchment/70 dark:bg-graphite/50 font-mono text-xs uppercase tracking-wider hover:border-copper dark:hover:border-gold transition-colors"
-            data-cursor="hover"
-          >
-            <span class="block opacity-60 mb-1">02 // Ratio</span>
-            <span class="font-sans text-sm font-semibold normal-case tracking-normal">Going Gear Train</span>
+          <button type="button" role="tab" id="tab-train" aria-selected="false" aria-controls="schematic-panel" data-schematic="train" class="atelier-tab pb-4 font-mono text-xs uppercase tracking-widest" data-cursor="hover">
+            02. Gear Train
           </button>
-
-          <button
-            type="button"
-            role="tab"
-            id="tab-escapement"
-            aria-selected="false"
-            aria-controls="schematic-panel"
-            data-schematic="escapement"
-            class="schematic-tab text-left p-4 border border-graphite/20 dark:border-parchment/20 bg-parchment/70 dark:bg-graphite/50 font-mono text-xs uppercase tracking-wider hover:border-copper dark:hover:border-gold transition-colors"
-            data-cursor="hover"
-          >
-            <span class="block opacity-60 mb-1">03 // Impulse</span>
-            <span class="font-sans text-sm font-semibold normal-case tracking-normal">Lever Escapement</span>
+          <button type="button" role="tab" id="tab-escapement" aria-selected="false" aria-controls="schematic-panel" data-schematic="escapement" class="atelier-tab pb-4 font-mono text-xs uppercase tracking-widest" data-cursor="hover">
+            03. Escapement
           </button>
-
-          <button
-            type="button"
-            role="tab"
-            id="tab-balance"
-            aria-selected="false"
-            aria-controls="schematic-panel"
-            data-schematic="balance"
-            class="schematic-tab text-left p-4 border border-graphite/20 dark:border-parchment/20 bg-parchment/70 dark:bg-graphite/50 font-mono text-xs uppercase tracking-wider hover:border-copper dark:hover:border-gold transition-colors"
-            data-cursor="hover"
-          >
-            <span class="block opacity-60 mb-1">04 // Oscillator</span>
-            <span class="font-sans text-sm font-semibold normal-case tracking-normal">Balance &amp; Hairspring</span>
+          <button type="button" role="tab" id="tab-balance" aria-selected="false" aria-controls="schematic-panel" data-schematic="balance" class="atelier-tab pb-4 font-mono text-xs uppercase tracking-widest" data-cursor="hover">
+            04. Balance
           </button>
         </div>
 
-        <!-- Schematic Panel -->
-        <div
-          id="schematic-panel"
-          role="tabpanel"
-          aria-labelledby="tab-barrel"
-          class="grid grid-cols-1 lg:grid-cols-12 border border-graphite/20 dark:border-parchment/20 bg-parchment dark:bg-obsidian"
-        >
-          <div class="lg:col-span-7 p-6 sm:p-10 border-b lg:border-b-0 lg:border-r border-graphite/15 dark:border-parchment/15 flex items-center justify-center min-h-[320px]">
+        <!-- Open Asymmetric Plate Showcase -->
+        <div id="schematic-panel" role="tabpanel" aria-labelledby="tab-barrel" class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 relative flex items-center justify-center p-8 sm:p-12 bg-atelierSoft/70 dark:bg-nocturneSoft/90 min-h-[360px]">
+            <div class="ambient-glow absolute inset-0" aria-hidden="true"></div>
             <svg
               id="blueprintSvg"
-              viewBox="0 0 480 320"
-              class="w-full max-w-lg h-auto"
+              viewBox="0 0 500 320"
+              class="relative z-10 w-full max-w-lg h-auto"
               role="img"
-              aria-label="Vector blueprint of selected watch sub-assembly"
+              aria-label="Detailed technical plate of selected horological sub-assembly"
             ></svg>
           </div>
 
-          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div>
-              <div id="bpCode" class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-2">DWG-01 // BARREL</div>
-              <h3 id="bpTitle" class="text-2xl font-bold mb-3">Mainspring Barrel Assembly</h3>
-              <p id="bpDesc" class="text-sm text-graphite/80 dark:text-parchment/80 leading-relaxed">
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-4">
+              <div id="bpCode" class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">PLATE I · BARREL DRUM</div>
+              <h3 id="bpTitle" class="font-serif text-3xl sm:text-4xl font-normal">Mainspring Barrel</h3>
+              <p id="bpDesc" class="text-sm sm:text-base font-light text-espresso/75 dark:text-ivory/75 leading-relaxed">
                 Stores elastic energy inside a brass drum fitted with perimeter teeth that drive the center pinion.
               </p>
             </div>
 
-            <dl id="bpSpecs" class="grid grid-cols-1 gap-3 border-t border-graphite/15 dark:border-parchment/15 pt-5 text-xs font-mono">
-              <div class="flex justify-between gap-4">
-                <dt class="opacity-65 uppercase">Material</dt>
-                <dd id="bpMaterial" class="text-right font-semibold">Cobalt-Nickel Alloy</dd>
+            <dl class="divide-y divide-espresso/10 dark:divide-ivory/10 font-mono text-xs">
+              <div class="py-3.5 flex justify-between gap-4">
+                <dt class="uppercase tracking-widest opacity-55">Alloy</dt>
+                <dd id="bpMaterial" class="text-right font-medium">Cobalt-Nickel Ribbon</dd>
               </div>
-              <div class="flex justify-between gap-4">
-                <dt class="opacity-65 uppercase">Primary Role</dt>
-                <dd id="bpRole" class="text-right font-semibold">Torque Reservoir</dd>
+              <div class="py-3.5 flex justify-between gap-4">
+                <dt class="uppercase tracking-widest opacity-55">Function</dt>
+                <dd id="bpRole" class="text-right font-medium">Torque Reservoir</dd>
               </div>
-              <div class="flex justify-between gap-4">
-                <dt class="opacity-65 uppercase">Governing Law</dt>
-                <dd id="bpLaw" class="text-right font-semibold">Hookean Bending Torque</dd>
+              <div class="py-3.5 flex justify-between gap-4">
+                <dt class="uppercase tracking-widest opacity-55">Principle</dt>
+                <dd id="bpLaw" class="text-right font-medium">Hookean Bending Torque</dd>
               </div>
             </dl>
           </div>
@@ -614,289 +843,336 @@
       </div>
     </section>
 
-    <!-- CHAPTER 3: INTERACTIVE ESCAPEMENT & BEAT-RATE LAB -->
-    <section id="escapement-lab" class="py-16 sm:py-24 border-b border-graphite/15 dark:border-parchment/15">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- ================================================================
+         CHAPTER III: ATELIER ESCAPEMENT & ACOUSTIC LAB
+    ================================================================ -->
+    <section id="escapement-lab" class="relative py-24 sm:py-32 hairline-b overflow-hidden">
+      <div class="ambient-glow absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[760px] h-[560px] rounded-full" aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-2">Chapter 03 // Real-Time Simulation</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Interactive Escapement &amp; Beat Lab</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne mb-2">Chapter III · Live Acoustic Simulator</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight">The Atelier <span class="italic">Escapement Lab</span></h2>
           </div>
-          <p class="text-sm text-graphite/75 dark:text-parchment/75 max-w-md">
-            Adjust oscillation frequency, wind the mainspring barrel, and enable the Web Audio synthesizer to hear synthesized mechanical ticks at the exact chosen cadence.
+          <p class="text-sm font-light text-espresso/75 dark:text-ivory/75 max-w-sm leading-relaxed">
+            Adjust beat frequency, wind the crown, and unmute the synthesized Web Audio escapement impulse to observe live kinematics and acoustic cadence.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Live Animated Escapement Viewport -->
-          <div class="lg:col-span-7 border border-graphite/20 dark:border-parchment/20 bg-parchment/70 dark:bg-graphite/40 p-5 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-graphite/15 dark:border-parchment/15 font-mono text-xs">
-              <span class="uppercase tracking-widest">LIVE KINEMATIC VIEWPORT</span>
-              <span id="labStatusBadge" class="inline-flex items-center gap-2 px-2.5 py-1 border border-graphite/20 dark:border-parchment/20">
-                <span class="w-2 h-2 rounded-full bg-copper dark:bg-gold"></span>
-                <span>RUNNING</span>
-              </span>
-            </div>
-
-            <svg
-              id="labSvg"
-              viewBox="0 0 520 320"
-              class="w-full h-auto"
-              role="img"
-              aria-label="Live interactive escapement simulation showing an escape wheel, rocking pallet fork, and oscillating balance wheel"
-            >
-              <!-- Grid background lines -->
-              <line x1="20" y1="160" x2="500" y2="160" stroke="currentColor" stroke-width="0.6" opacity="0.2" />
-              <line x1="150" y1="20" x2="150" y2="300" stroke="currentColor" stroke-width="0.6" opacity="0.2" />
-              <line x1="265" y1="20" x2="265" y2="300" stroke="currentColor" stroke-width="0.6" opacity="0.2" />
-              <line x1="390" y1="20" x2="390" y2="300" stroke="currentColor" stroke-width="0.6" opacity="0.2" />
-
-              <!-- Escape Wheel (Left) -->
-              <g id="labEscapeWheel" transform="translate(150, 160)">
-                <circle cx="0" cy="0" r="68" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.45" />
-                <circle cx="0" cy="0" r="46" fill="none" stroke="currentColor" stroke-width="1.2" />
-                <line x1="-46" y1="0" x2="46" y2="0" stroke="currentColor" stroke-width="1.1" />
-                <line x1="0" y1="-46" x2="0" y2="46" stroke="currentColor" stroke-width="1.1" />
-                <g id="labEscapeTeeth"></g>
-                <circle cx="0" cy="0" r="7" fill="#BE123C" />
-              </g>
-
-              <!-- Pallet Fork (Center) -->
-              <g id="labPalletFork" transform="translate(265, 160)">
-                <line x1="-54" y1="-22" x2="-30" y2="0" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                <line x1="-54" y1="22" x2="-30" y2="0" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-                <line x1="-30" y1="0" x2="54" y2="0" stroke="#B45309" stroke-width="3.5" stroke-linecap="round" />
-                <!-- Ruby pallet stones -->
-                <rect x="-58" y="-26" width="8" height="5" fill="#BE123C" transform="rotate(-25 -54 -23)" />
-                <rect x="-58" y="21" width="8" height="5" fill="#BE123C" transform="rotate(25 -54 23)" />
-                <!-- Fork horn -->
-                <path d="M52,-8 L64,0 L52,8" fill="none" stroke="#B45309" stroke-width="2" />
-                <circle cx="0" cy="0" r="6" fill="currentColor" />
-                <circle cx="0" cy="0" r="2.5" fill="#BE123C" />
-              </g>
-
-              <!-- Balance Wheel & Hairspring (Right) -->
-              <g id="labBalanceWheel" transform="translate(390, 160)">
-                <circle cx="0" cy="0" r="82" fill="none" stroke="#B45309" stroke-width="4" />
-                <circle cx="0" cy="0" r="72" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.55" />
-                <line x1="-78" y1="0" x2="78" y2="0" stroke="currentColor" stroke-width="2" />
-                <line x1="0" y1="-78" x2="0" y2="78" stroke="currentColor" stroke-width="2" />
-                <!-- Screws -->
-                <circle cx="0" cy="-82" r="4" fill="currentColor" />
-                <circle cx="0" cy="82" r="4" fill="currentColor" />
-                <circle cx="-82" cy="0" r="4" fill="currentColor" />
-                <circle cx="82" cy="0" r="4" fill="currentColor" />
-                <!-- Spiral Hairspring -->
-                <path id="labHairspring" d="M0,0 m-34,0 a34,34 0 1,0 68,0 a26,26 0 1,0 -52,0 a18,18 0 1,0 36,0 a10,10 0 1,0 -20,0" fill="none" stroke="#B45309" stroke-width="1.4" />
-                <circle cx="0" cy="0" r="7" fill="#BE123C" />
-              </g>
-
-              <g font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.7">
-                <text x="108" y="294">ESCAPE WHEEL</text>
-                <text x="232" y="294">PALLET FORK</text>
-                <text x="346" y="294">BALANCE WHEEL</text>
-              </g>
-            </svg>
-
-            <!-- Live Telemetry Strip -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-graphite/15 dark:border-parchment/15 font-mono">
-              <div>
-                <div class="text-xs opacity-60 uppercase">Amplitude</div>
-                <div id="metricAmplitude" class="text-base font-bold tabular-nums mt-0.5">290&deg;</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left: Live Escapement Stage + Acoustic Oscilloscope -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="bg-nocturne text-ivory p-6 sm:p-10 relative overflow-hidden">
+              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-ivory/55 mb-4">
+                <span>Live Movement Viewport</span>
+                <span id="labStatusBadge" class="inline-flex items-center gap-2 text-champagne">
+                  <span class="w-1.5 h-1.5 rounded-full bg-champagne beat-pulse"></span>
+                  <span>Running</span>
+                </span>
               </div>
-              <div>
-                <div class="text-xs opacity-60 uppercase">Period</div>
-                <div id="metricPeriod" class="text-base font-bold tabular-nums mt-0.5">125 ms</div>
-              </div>
-              <div>
-                <div class="text-xs opacity-60 uppercase">Power Reserve</div>
-                <div id="metricReserve" class="text-base font-bold tabular-nums mt-0.5">38.4 hr</div>
-              </div>
-              <div>
-                <div class="text-xs opacity-60 uppercase">Beats Logged</div>
-                <div id="metricBeats" class="text-base font-bold tabular-nums mt-0.5">0</div>
+
+              <svg
+                id="labSvg"
+                viewBox="0 0 540 310"
+                class="w-full h-auto"
+                role="img"
+                aria-label="Live interactive escapement mechanism with metallic escape wheel, ruby pallet fork, and oscillating golden balance wheel"
+              >
+                <defs>
+                  <linearGradient id="labGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F7E2B3" />
+                    <stop offset="50%" stop-color="#C99B50" />
+                    <stop offset="100%" stop-color="#876021" />
+                  </linearGradient>
+                  <radialGradient id="labRuby" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#FF7898" />
+                    <stop offset="55%" stop-color="#BF1F42" />
+                    <stop offset="100%" stop-color="#58081B" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Subtle engineering crosshairs -->
+                <line x1="20" y1="155" x2="520" y2="155" stroke="#F2EDE4" stroke-width="0.5" opacity="0.12" />
+                <line x1="150" y1="20" x2="150" y2="290" stroke="#F2EDE4" stroke-width="0.5" opacity="0.12" />
+                <line x1="270" y1="20" x2="270" y2="290" stroke="#F2EDE4" stroke-width="0.5" opacity="0.12" />
+                <line x1="400" y1="20" x2="400" y2="290" stroke="#F2EDE4" stroke-width="0.5" opacity="0.12" />
+
+                <!-- Escape Wheel -->
+                <g id="labEscapeWheel" transform="translate(150, 155)">
+                  <circle cx="0" cy="0" r="68" fill="none" stroke="url(#labGold)" stroke-width="1" opacity="0.28" />
+                  <circle cx="0" cy="0" r="46" fill="#0E1015" stroke="url(#labGold)" stroke-width="1.6" />
+                  <line x1="-46" y1="0" x2="46" y2="0" stroke="url(#labGold)" stroke-width="1.4" />
+                  <line x1="0" y1="-46" x2="0" y2="46" stroke="url(#labGold)" stroke-width="1.4" />
+                  <g id="labEscapeTeeth"></g>
+                  <circle cx="0" cy="0" r="8" fill="url(#labGold)" />
+                  <circle cx="0" cy="0" r="4" fill="url(#labRuby)" />
+                </g>
+
+                <!-- Pallet Fork -->
+                <g id="labPalletFork" transform="translate(270, 155)">
+                  <line x1="-58" y1="-22" x2="-30" y2="0" stroke="#F2EDE4" stroke-width="3" stroke-linecap="round" />
+                  <line x1="-58" y1="22" x2="-30" y2="0" stroke="#F2EDE4" stroke-width="3" stroke-linecap="round" />
+                  <line x1="-30" y1="0" x2="54" y2="0" stroke="url(#labGold)" stroke-width="3.6" stroke-linecap="round" />
+                  <rect x="-62" y="-26" width="9" height="5.5" fill="url(#labRuby)" transform="rotate(-24 -57 -23)" />
+                  <rect x="-62" y="20" width="9" height="5.5" fill="url(#labRuby)" transform="rotate(24 -57 23)" />
+                  <path d="M52,-9 L65,0 L52,9" fill="none" stroke="url(#labGold)" stroke-width="2" />
+                  <circle cx="0" cy="0" r="6.5" fill="#F2EDE4" />
+                  <circle cx="0" cy="0" r="3" fill="url(#labRuby)" />
+                </g>
+
+                <!-- Balance Wheel -->
+                <g id="labBalanceWheel" transform="translate(400, 155)">
+                  <circle cx="0" cy="0" r="84" fill="none" stroke="url(#labGold)" stroke-width="4.5" />
+                  <circle cx="0" cy="0" r="74" fill="none" stroke="#F2EDE4" stroke-width="0.6" stroke-dasharray="2 5" opacity="0.45" />
+                  <line x1="-80" y1="0" x2="80" y2="0" stroke="url(#labGold)" stroke-width="2" />
+                  <line x1="0" y1="-80" x2="0" y2="80" stroke="url(#labGold)" stroke-width="2" />
+                  <circle cx="0" cy="-84" r="4" fill="#F7E2B3" />
+                  <circle cx="0" cy="84" r="4" fill="#F7E2B3" />
+                  <circle cx="-84" cy="0" r="4" fill="#F7E2B3" />
+                  <circle cx="84" cy="0" r="4" fill="#F7E2B3" />
+                  <path d="M0,0 m-36,0 a36,36 0 1,0 72,0 a28,28 0 1,0 -56,0 a20,20 0 1,0 40,0 a12,12 0 1,0 -24,0" fill="none" stroke="#7EB1E8" stroke-width="1.4" opacity="0.92" />
+                  <circle cx="0" cy="0" r="8.5" fill="url(#labGold)" />
+                  <circle cx="0" cy="0" r="4.5" fill="url(#labRuby)" />
+                </g>
+
+                <g font-family="JetBrains Mono, monospace" font-size="9.5" fill="#F2EDE4" opacity="0.55" text-anchor="middle">
+                  <text x="150" y="286">ESCAPE WHEEL</text>
+                  <text x="270" y="286">PALLET FORK</text>
+                  <text x="400" y="286">BALANCE WHEEL</text>
+                </g>
+              </svg>
+
+              <!-- Live Acoustic Waveform Canvas -->
+              <div class="mt-6 pt-5 border-t border-white/10">
+                <div class="flex items-center justify-between font-mono text-xs text-ivory/50 mb-2">
+                  <span class="uppercase tracking-widest">Acoustic Impulse Trace</span>
+                  <span id="metricBeats" class="tabular-nums text-champagne">0 beats</span>
+                </div>
+                <canvas id="waveCanvas" class="w-full h-12 block" aria-hidden="true"></canvas>
               </div>
             </div>
           </div>
 
-          <!-- Controls Panel -->
-          <div class="lg:col-span-5 border border-graphite/20 dark:border-parchment/20 p-6 sm:p-8 space-y-6 bg-parchment dark:bg-obsidian">
-            <div>
-              <h3 class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-3">01 // Beat Frequency (Hz)</h3>
-              <div class="grid grid-cols-2 gap-2.5" role="group" aria-label="Select balance frequency">
-                <button type="button" data-hz="2.5" class="freq-btn px-3 py-2.5 border border-graphite/20 dark:border-parchment/20 font-mono text-xs text-left hover:border-copper dark:hover:border-gold transition-colors">
-                  <span class="block font-bold">2.5 Hz</span>
-                  <span class="opacity-70">18,000 vph</span>
+          <!-- Right: Sculpted Controls & Radial Amplitude Gauge -->
+          <div class="lg:col-span-5 space-y-9">
+            <!-- Amplitude Arc + Telemetry -->
+            <div class="flex items-center gap-6 pb-8 hairline-b">
+              <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2" opacity="0.14" />
+                  <circle id="ampRing" cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="264" stroke-dashoffset="52" class="text-bronze dark:text-champagne transition-all duration-300" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center font-mono">
+                  <span id="metricAmplitude" class="text-xl font-medium tabular-nums">268&deg;</span>
+                  <span class="text-xs opacity-55">AMP</span>
+                </div>
+              </div>
+
+              <div class="space-y-3 font-mono text-xs">
+                <div>
+                  <span class="opacity-55 uppercase tracking-widest block">Half-Cycle Period</span>
+                  <span id="metricPeriod" class="text-base tabular-nums font-medium">125 ms</span>
+                </div>
+                <div>
+                  <span class="opacity-55 uppercase tracking-widest block">Power Reserve</span>
+                  <span id="metricReserve" class="text-base tabular-nums font-medium">38.4 hr</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Frequency Selection -->
+            <div class="space-y-4">
+              <div class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne">01 · Oscillation Frequency</div>
+              <div class="grid grid-cols-2 gap-3" role="group" aria-label="Select balance frequency">
+                <button type="button" data-hz="2.5" class="freq-btn py-3 px-4 hairline-all font-mono text-xs text-left transition-all" data-cursor="hover">
+                  <span class="block font-medium text-sm">2.5 Hz</span>
+                  <span class="opacity-60">18,000 vph</span>
                 </button>
-                <button type="button" data-hz="3" class="freq-btn px-3 py-2.5 border border-graphite/20 dark:border-parchment/20 font-mono text-xs text-left hover:border-copper dark:hover:border-gold transition-colors">
-                  <span class="block font-bold">3.0 Hz</span>
-                  <span class="opacity-70">21,600 vph</span>
+                <button type="button" data-hz="3" class="freq-btn py-3 px-4 hairline-all font-mono text-xs text-left transition-all" data-cursor="hover">
+                  <span class="block font-medium text-sm">3.0 Hz</span>
+                  <span class="opacity-60">21,600 vph</span>
                 </button>
-                <button type="button" data-hz="4" class="freq-btn px-3 py-2.5 border border-copper dark:border-gold bg-copper/10 dark:bg-gold/10 font-mono text-xs text-left transition-colors" aria-pressed="true">
-                  <span class="block font-bold">4.0 Hz</span>
+                <button type="button" data-hz="4" class="freq-btn py-3 px-4 border border-bronze dark:border-champagne bg-bronze/10 dark:bg-champagne/10 font-mono text-xs text-left transition-all" aria-pressed="true" data-cursor="hover">
+                  <span class="block font-medium text-sm">4.0 Hz</span>
                   <span class="opacity-70">28,800 vph</span>
                 </button>
-                <button type="button" data-hz="5" class="freq-btn px-3 py-2.5 border border-graphite/20 dark:border-parchment/20 font-mono text-xs text-left hover:border-copper dark:hover:border-gold transition-colors">
-                  <span class="block font-bold">5.0 Hz</span>
-                  <span class="opacity-70">36,000 vph</span>
+                <button type="button" data-hz="5" class="freq-btn py-3 px-4 hairline-all font-mono text-xs text-left transition-all" data-cursor="hover">
+                  <span class="block font-medium text-sm">5.0 Hz</span>
+                  <span class="opacity-60">36,000 vph</span>
                 </button>
               </div>
             </div>
 
-            <div>
-              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest mb-2">
-                <label for="windingSlider" class="text-copper dark:text-gold">02 // Mainspring Tension</label>
-                <span id="windingReadout" class="tabular-nums font-bold">80%</span>
+            <!-- Mainspring Winding -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between font-mono text-xs uppercase tracking-widest">
+                <label for="windingSlider" class="text-bronze dark:text-champagne">02 · Mainspring Winding</label>
+                <span id="windingReadout" class="tabular-nums font-medium">80%</span>
               </div>
-              <input
-                id="windingSlider"
-                type="range"
-                min="0"
-                max="100"
-                value="80"
-                class="w-full accent-amber-700 dark:accent-amber-500 cursor-pointer"
-              />
-              <div class="flex items-center justify-between text-xs font-mono opacity-65 mt-1">
-                <span>0% Exhausted</span>
-                <span>100% Full Torque</span>
-              </div>
+              <input id="windingSlider" type="range" min="0" max="100" value="80" class="chronos-slider" />
             </div>
 
+            <!-- Tactile Action Buttons -->
             <div class="flex flex-wrap gap-3 pt-2">
               <button
                 id="windCrownBtn"
                 type="button"
-                class="px-4 py-2.5 bg-graphite text-parchment dark:bg-parchment dark:text-obsidian font-mono text-xs uppercase tracking-wider hover:bg-copper dark:hover:bg-gold dark:hover:text-obsidian transition-colors"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-espresso text-ivory dark:bg-ivory dark:text-nocturne font-mono text-xs uppercase tracking-widest hover:bg-bronze dark:hover:bg-champagne dark:hover:text-nocturne transition-colors"
                 data-cursor="hover"
               >
-                Wind Crown (+20%)
+                <svg id="crownIcon" class="w-3.5 h-3.5 transition-transform duration-300" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="8" cy="8" r="5" />
+                  <path d="M8 3v2M8 11v2M3 8h2M11 8h2" />
+                </svg>
+                <span>Wind Crown</span>
               </button>
 
               <button
                 id="pauseLabBtn"
                 type="button"
                 aria-pressed="false"
-                class="px-4 py-2.5 border border-graphite/25 dark:border-parchment/25 font-mono text-xs uppercase tracking-wider hover:border-copper dark:hover:border-gold transition-colors"
+                class="px-5 py-3 rounded-full hairline-all font-mono text-xs uppercase tracking-widest hover:border-bronze dark:hover:border-champagne transition-colors"
                 data-cursor="hover"
               >
-                Pause Movement
+                Pause
               </button>
-            </div>
 
-            <div class="pt-4 border-t border-graphite/15 dark:border-parchment/15">
-              <div class="flex items-center justify-between gap-4">
-                <div>
-                  <div class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold">03 // Acoustic Escapement</div>
-                  <p class="text-xs text-graphite/70 dark:text-parchment/70 mt-1">Synthesized tick-tock impulse via Web Audio API (no audio files).</p>
-                </div>
-                <button
-                  id="audioToggleBtn"
-                  type="button"
-                  aria-pressed="false"
-                  class="px-4 py-2 border border-graphite/25 dark:border-parchment/25 font-mono text-xs uppercase tracking-wider hover:border-copper dark:hover:border-gold transition-colors shrink-0"
-                  data-cursor="hover"
-                >
-                  Sound: Off
-                </button>
-              </div>
+              <button
+                id="audioToggleBtn"
+                type="button"
+                aria-pressed="false"
+                class="px-5 py-3 rounded-full hairline-all font-mono text-xs uppercase tracking-widest hover:border-bronze dark:hover:border-champagne transition-colors"
+                data-cursor="hover"
+              >
+                Sound: Off
+              </button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 4: EXPLODED CALIBER LAYER INSPECTOR -->
-    <section id="architecture" class="py-16 sm:py-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- ================================================================
+         CHAPTER IV: EXPLODED CALIBER ARCHITECTURE
+    ================================================================ -->
+    <section id="architecture" class="py-24 sm:py-32">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-copper dark:text-gold mb-2">Chapter 04 // Caliber Stacking</p>
-            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Exploded Layer Architecture</h2>
+            <p class="font-mono text-xs uppercase tracking-widest text-bronze dark:text-champagne mb-2">Chapter IV · Axial Assembly</p>
+            <h2 class="font-serif text-4xl sm:text-5xl font-normal tracking-tight">Exploded <span class="italic">Architecture</span></h2>
           </div>
 
           <button
             id="explodeToggleBtn"
             type="button"
             aria-pressed="true"
-            class="inline-flex items-center gap-2 px-5 py-2.5 bg-graphite text-parchment dark:bg-parchment dark:text-obsidian font-mono text-xs uppercase tracking-widest hover:bg-copper dark:hover:bg-gold dark:hover:text-obsidian transition-colors self-start md:self-auto"
+            class="px-6 py-3 rounded-full hairline-all font-mono text-xs uppercase tracking-widest hover:border-bronze dark:hover:border-champagne transition-colors self-start md:self-auto"
             data-cursor="hover"
           >
-            <span>Collapse Stack</span>
+            Collapse Stack
           </button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Layer Controls -->
-          <div class="lg:col-span-5 space-y-3">
-            <label class="flex items-center justify-between p-4 border border-graphite/15 dark:border-parchment/15 bg-parchment/60 dark:bg-graphite/30 cursor-pointer">
-              <span class="font-mono text-xs uppercase tracking-wider">05 · Hands &amp; Crystal</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Interactive Hairline Layer List -->
+          <div class="lg:col-span-5 divide-y divide-espresso/10 dark:divide-ivory/10 hairline-t hairline-b">
+            <label class="layer-row flex items-center justify-between py-5 cursor-pointer group" data-target="layer-dial" data-cursor="hover">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-bronze dark:text-champagne">05</span>
+                <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Sapphire Crystal &amp; Hands</span>
+              </div>
               <input type="checkbox" class="layer-toggle w-4 h-4 accent-amber-700" data-layer="layer-dial" checked />
             </label>
-            <label class="flex items-center justify-between p-4 border border-graphite/15 dark:border-parchment/15 bg-parchment/60 dark:bg-graphite/30 cursor-pointer">
-              <span class="font-mono text-xs uppercase tracking-wider">04 · Balance &amp; Cock</span>
+
+            <label class="layer-row flex items-center justify-between py-5 cursor-pointer group" data-target="layer-balance" data-cursor="hover">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-bronze dark:text-champagne">04</span>
+                <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Balance Bridge &amp; Overcoil</span>
+              </div>
               <input type="checkbox" class="layer-toggle w-4 h-4 accent-amber-700" data-layer="layer-balance" checked />
             </label>
-            <label class="flex items-center justify-between p-4 border border-graphite/15 dark:border-parchment/15 bg-parchment/60 dark:bg-graphite/30 cursor-pointer">
-              <span class="font-mono text-xs uppercase tracking-wider">03 · Escapement &amp; Fork</span>
+
+            <label class="layer-row flex items-center justify-between py-5 cursor-pointer group" data-target="layer-escapement" data-cursor="hover">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-bronze dark:text-champagne">03</span>
+                <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Swiss Lever Escapement</span>
+              </div>
               <input type="checkbox" class="layer-toggle w-4 h-4 accent-amber-700" data-layer="layer-escapement" checked />
             </label>
-            <label class="flex items-center justify-between p-4 border border-graphite/15 dark:border-parchment/15 bg-parchment/60 dark:bg-graphite/30 cursor-pointer">
-              <span class="font-mono text-xs uppercase tracking-wider">02 · Going Train &amp; Barrel</span>
+
+            <label class="layer-row flex items-center justify-between py-5 cursor-pointer group" data-target="layer-train" data-cursor="hover">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-bronze dark:text-champagne">02</span>
+                <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Going Train &amp; Barrel</span>
+              </div>
               <input type="checkbox" class="layer-toggle w-4 h-4 accent-amber-700" data-layer="layer-train" checked />
             </label>
-            <label class="flex items-center justify-between p-4 border border-graphite/15 dark:border-parchment/15 bg-parchment/60 dark:bg-graphite/30 cursor-pointer">
-              <span class="font-mono text-xs uppercase tracking-wider">01 · Mainplate &amp; Caseback</span>
+
+            <label class="layer-row flex items-center justify-between py-5 cursor-pointer group" data-target="layer-plate" data-cursor="hover">
+              <div class="flex items-center gap-4">
+                <span class="font-mono text-xs text-bronze dark:text-champagne">01</span>
+                <span class="font-serif text-xl group-hover:translate-x-1 transition-transform">Mainplate &amp; Caseback</span>
+              </div>
               <input type="checkbox" class="layer-toggle w-4 h-4 accent-amber-700" data-layer="layer-plate" checked />
             </label>
           </div>
 
-          <!-- Exploded Isometric SVG -->
-          <div class="lg:col-span-7 border border-graphite/20 dark:border-parchment/20 bg-parchment/70 dark:bg-graphite/40 p-6 sm:p-10 flex items-center justify-center">
+          <!-- Exploded Isometric Stage -->
+          <div class="lg:col-span-7 relative flex items-center justify-center p-6 sm:p-10 bg-atelierSoft/70 dark:bg-nocturneSoft/90">
+            <div class="ambient-glow absolute inset-0" aria-hidden="true"></div>
             <svg
               id="explodedSvg"
-              viewBox="0 0 480 420"
-              class="w-full max-w-lg h-auto"
+              viewBox="0 0 520 430"
+              class="relative z-10 w-full max-w-lg h-auto"
               role="img"
-              aria-label="Isometric exploded schematic of five mechanical watch movement layers"
+              aria-label="Isometric exploded view of five mechanical watch layers"
             >
-              <!-- Layer 1: Mainplate -->
-              <g id="layer-plate" class="caliber-layer" style="transform: translateY(72px);">
-                <ellipse cx="240" cy="210" rx="145" ry="52" fill="none" stroke="currentColor" stroke-width="1.6" />
-                <ellipse cx="240" cy="210" rx="125" ry="44" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.5" />
-                <text x="398" y="214" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.7">01 MAINPLATE</text>
+              <defs>
+                <linearGradient id="isoGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8A6124" />
+                  <stop offset="50%" stop-color="#F2D7A0" />
+                  <stop offset="100%" stop-color="#9A702D" />
+                </linearGradient>
+              </defs>
+
+              <!-- Central Vertical Axis Line -->
+              <line x1="250" y1="70" x2="250" y2="355" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 5" opacity="0.25" />
+
+              <g id="layer-plate" class="caliber-layer" style="transform: translateY(84px);">
+                <ellipse cx="250" cy="215" rx="146" ry="50" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.4" />
+                <ellipse cx="250" cy="215" rx="124" ry="42" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.4" />
+                <text x="412" y="219" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">01 PLATE</text>
               </g>
 
-              <!-- Layer 2: Train -->
-              <g id="layer-train" class="caliber-layer" style="transform: translateY(36px);">
-                <ellipse cx="240" cy="210" rx="135" ry="48" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.8" />
-                <ellipse cx="195" cy="206" rx="34" ry="13" fill="none" stroke="#B45309" stroke-width="1.6" />
-                <ellipse cx="255" cy="214" rx="28" ry="11" fill="none" stroke="currentColor" stroke-width="1.4" />
-                <text x="398" y="214" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.7">02 TRAIN</text>
+              <g id="layer-train" class="caliber-layer" style="transform: translateY(42px);">
+                <ellipse cx="250" cy="215" rx="136" ry="46" fill="currentColor" fill-opacity="0.05" stroke="url(#isoGold)" stroke-width="1.2" opacity="0.85" />
+                <ellipse cx="198" cy="211" rx="38" ry="14" fill="none" stroke="url(#isoGold)" stroke-width="1.8" />
+                <ellipse cx="268" cy="219" rx="30" ry="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8" />
+                <text x="412" y="219" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">02 TRAIN</text>
               </g>
 
-              <!-- Layer 3: Escapement -->
               <g id="layer-escapement" class="caliber-layer" style="transform: translateY(0px);">
-                <ellipse cx="240" cy="210" rx="125" ry="44" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.7" />
-                <ellipse cx="275" cy="212" rx="22" ry="9" fill="none" stroke="#BE123C" stroke-width="1.8" />
-                <line x1="230" y1="210" x2="262" y2="212" stroke="#B45309" stroke-width="2" />
-                <text x="398" y="214" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.7">03 ESCAPE</text>
+                <ellipse cx="250" cy="215" rx="124" ry="42" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6" />
+                <ellipse cx="290" cy="217" rx="22" ry="8.5" fill="none" stroke="#C11F42" stroke-width="1.8" />
+                <line x1="234" y1="215" x2="274" y2="217" stroke="url(#isoGold)" stroke-width="2.2" />
+                <text x="412" y="219" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">03 ESCAPE</text>
               </g>
 
-              <!-- Layer 4: Balance -->
-              <g id="layer-balance" class="caliber-layer" style="transform: translateY(-38px);">
-                <ellipse cx="240" cy="210" rx="115" ry="40" fill="none" stroke="#B45309" stroke-width="1.8" />
-                <ellipse cx="240" cy="210" rx="44" ry="16" fill="none" stroke="#B45309" stroke-width="1.4" />
-                <line x1="196" y1="210" x2="284" y2="210" stroke="currentColor" stroke-width="1.2" />
-                <text x="398" y="214" font-family="JetBrains Mono, monospace" font-size="10" fill="#B45309">04 BALANCE</text>
+              <g id="layer-balance" class="caliber-layer" style="transform: translateY(-42px);">
+                <ellipse cx="250" cy="215" rx="116" ry="39" fill="currentColor" fill-opacity="0.06" stroke="url(#isoGold)" stroke-width="1.9" />
+                <ellipse cx="250" cy="215" rx="48" ry="16" fill="none" stroke="#7EB1E8" stroke-width="1.3" />
+                <line x1="202" y1="215" x2="298" y2="215" stroke="url(#isoGold)" stroke-width="1.3" />
+                <text x="412" y="219" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#C99B50">04 BALANCE</text>
               </g>
 
-              <!-- Layer 5: Dial & Hands -->
-              <g id="layer-dial" class="caliber-layer" style="transform: translateY(-76px);">
-                <ellipse cx="240" cy="210" rx="145" ry="52" fill="none" stroke="currentColor" stroke-width="1.8" />
-                <line x1="240" y1="210" x2="295" y2="195" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
-                <line x1="240" y1="210" x2="212" y2="225" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" />
-                <circle cx="240" cy="210" r="4" fill="#BE123C" />
-                <text x="398" y="214" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" opacity="0.7">05 DIAL</text>
+              <g id="layer-dial" class="caliber-layer" style="transform: translateY(-84px);">
+                <ellipse cx="250" cy="215" rx="146" ry="50" fill="currentColor" fill-opacity="0.07" stroke="currentColor" stroke-width="1.6" />
+                <line x1="250" y1="215" x2="318" y2="198" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="250" y1="215" x2="216" y2="229" stroke="url(#isoGold)" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="250" cy="215" r="4" fill="#C11F42" />
+                <text x="412" y="219" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">05 DIAL</text>
               </g>
             </svg>
           </div>
@@ -905,26 +1181,30 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-graphite/15 dark:border-parchment/15 bg-parchment/80 dark:bg-obsidian/80 py-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div class="space-y-1.5">
-        <p class="font-mono text-xs uppercase tracking-widest font-semibold">Chronos 01 — Kinetic Horology &amp; Escapement Lab</p>
-        <p class="text-xs text-graphite/70 dark:text-parchment/70">
-          Original educational frontend &amp; GSAP 3.12.5 ScrollTrigger motion study. Built with zero-build HTML5, Tailwind CSS CDN, Vanilla JS, and inline SVGs.
+  <!-- EDITORIAL COLOPHON FOOTER -->
+  <footer class="hairline-t py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <p class="font-serif italic text-3xl sm:text-4xl lg:text-5xl font-normal max-w-xl leading-tight">
+          Precision, measured one quiet impulse at a time.
         </p>
+
+        <a
+          href="../../index.html"
+          class="inline-flex items-center gap-3 px-6 py-3 rounded-full hairline-all font-mono text-xs uppercase tracking-widest hover:border-bronze dark:hover:border-champagne transition-colors shrink-0 self-start md:self-auto"
+          data-cursor="hover"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M10 3L5 8l5 5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Back to Portfolio</span>
+        </a>
       </div>
 
-      <a
-        href="../../index.html"
-        class="inline-flex items-center gap-2 px-4 py-2 border border-graphite/25 dark:border-parchment/25 font-mono text-xs uppercase tracking-widest hover:border-copper hover:text-copper dark:hover:border-gold dark:hover:text-gold transition-colors shrink-0"
-        data-cursor="hover"
-      >
-        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M10 3L5 8l5 5" stroke-linecap="square" />
-        </svg>
-        <span>Back to Portfolio</span>
-      </a>
+      <div class="pt-8 hairline-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-espresso/60 dark:text-ivory/60">
+        <span>Chronos 01 · Original Educational Horology Concept</span>
+        <span>Zero-Build HTML5 · Tailwind CDN · GSAP 3.12.5 · Web Audio API</span>
+      </div>
     </div>
   </footer>
 
@@ -936,32 +1216,28 @@
     (function () {
       'use strict';
 
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
       /* ------------------------------------------------------------------
          1. THEME TOGGLE (persisted under 'portfolio-theme')
       ------------------------------------------------------------------ */
       const rootEl = document.documentElement;
       const themeToggle = document.getElementById('themeToggle');
-
       function syncThemeAria() {
-        const isDark = rootEl.classList.contains('dark');
-        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-pressed', String(rootEl.classList.contains('dark')));
       }
       syncThemeAria();
-
       themeToggle.addEventListener('click', function () {
         const isDark = rootEl.classList.toggle('dark');
-        try {
-          localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
-        } catch (e) {}
+        try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         syncThemeAria();
       });
 
       /* ------------------------------------------------------------------
-         2. GENERATE PRECISION SVG GEAR TEETH & BEZEL TICKS
+         2. PRECISION SVG TICKS & INVOLUTE-STYLE GEAR TEETH
       ------------------------------------------------------------------ */
-      const SVG_NS = 'http://www.w3.org/2000/svg';
-
-      function buildTicks(groupId, count, rInner, rOuter, majorEvery, majorExtra) {
+      function buildTicks(groupId, count, cx, cy, rInner, rOuter, majorEvery, majorExtra) {
         const g = document.getElementById(groupId);
         if (!g) return;
         for (let i = 0; i < count; i++) {
@@ -969,17 +1245,17 @@
           const isMajor = majorEvery > 0 && i % majorEvery === 0;
           const r1 = isMajor ? rInner - majorExtra : rInner;
           const line = document.createElementNS(SVG_NS, 'line');
-          line.setAttribute('x1', (210 + Math.cos(angle) * r1).toFixed(2));
-          line.setAttribute('y1', (210 + Math.sin(angle) * r1).toFixed(2));
-          line.setAttribute('x2', (210 + Math.cos(angle) * rOuter).toFixed(2));
-          line.setAttribute('y2', (210 + Math.sin(angle) * rOuter).toFixed(2));
-          line.setAttribute('stroke-width', isMajor ? '1.8' : '0.8');
-          line.setAttribute('opacity', isMajor ? '0.9' : '0.45');
+          line.setAttribute('x1', (cx + Math.cos(angle) * r1).toFixed(2));
+          line.setAttribute('y1', (cy + Math.sin(angle) * r1).toFixed(2));
+          line.setAttribute('x2', (cx + Math.cos(angle) * rOuter).toFixed(2));
+          line.setAttribute('y2', (cy + Math.sin(angle) * rOuter).toFixed(2));
+          line.setAttribute('stroke-width', isMajor ? '1.8' : '0.7');
+          line.setAttribute('opacity', isMajor ? '0.9' : '0.42');
           g.appendChild(line);
         }
       }
 
-      function buildGearTeeth(groupId, count, rInner, rOuter, strokeWidth) {
+      function buildGearTeeth(groupId, count, rInner, rOuter, width) {
         const g = document.getElementById(groupId);
         if (!g) return;
         for (let i = 0; i < count; i++) {
@@ -989,40 +1265,61 @@
           line.setAttribute('y1', (Math.sin(angle) * rInner).toFixed(2));
           line.setAttribute('x2', (Math.cos(angle) * rOuter).toFixed(2));
           line.setAttribute('y2', (Math.sin(angle) * rOuter).toFixed(2));
-          line.setAttribute('stroke-width', String(strokeWidth));
+          line.setAttribute('stroke-width', String(width));
+          line.setAttribute('stroke-linecap', 'square');
           g.appendChild(line);
         }
       }
 
-      buildTicks('heroBezelTicks', 60, 182, 190, 5, 6);
-      buildGearTeeth('heroCenterTeeth', 24, 44, 51, 2.2);
-      buildGearTeeth('heroEscapeTeeth', 15, 30, 38, 2);
+      buildTicks('heroBezelTicks', 60, 250, 250, 189, 196, 5, 8);
+      buildGearTeeth('heroCenterTeeth', 30, 52, 60, 2.5);
+      buildGearTeeth('heroEscapeTeeth', 15, 34, 43, 2);
 
-      // Build angled club teeth for the interactive Lab Escape Wheel
+      // Angled club teeth for the interactive Lab Escape Wheel
       (function buildLabEscapeWheel() {
         const g = document.getElementById('labEscapeTeeth');
         if (!g) return;
-        const teeth = 15;
-        for (let i = 0; i < teeth; i++) {
-          const a1 = (i * 360 / teeth) * (Math.PI / 180);
-          const a2 = a1 + 0.16;
-          const x1 = (Math.cos(a1) * 46).toFixed(2);
-          const y1 = (Math.sin(a1) * 46).toFixed(2);
-          const x2 = (Math.cos(a2) * 68).toFixed(2);
-          const y2 = (Math.sin(a2) * 68).toFixed(2);
-          const path = document.createElementNS(SVG_NS, 'path');
-          path.setAttribute('d', 'M' + x1 + ',' + y1 + ' L' + x2 + ',' + y2);
-          path.setAttribute('stroke', 'currentColor');
-          path.setAttribute('stroke-width', '2.5');
-          path.setAttribute('stroke-linecap', 'round');
-          g.appendChild(path);
+        for (let i = 0; i < 15; i++) {
+          const a1 = (i * 360 / 15) * (Math.PI / 180);
+          const a2 = a1 + 0.17;
+          const p = document.createElementNS(SVG_NS, 'path');
+          p.setAttribute('d',
+            'M' + (Math.cos(a1) * 46).toFixed(2) + ',' + (Math.sin(a1) * 46).toFixed(2) +
+            ' L' + (Math.cos(a2) * 68).toFixed(2) + ',' + (Math.sin(a2) * 68).toFixed(2)
+          );
+          p.setAttribute('stroke', 'url(#labGold)');
+          p.setAttribute('stroke-width', '2.6');
+          p.setAttribute('stroke-linecap', 'round');
+          g.appendChild(p);
         }
       })();
 
       /* ------------------------------------------------------------------
-         3. GSAP 3.12.5 + SCROLLTRIGGER CHOREOGRAPHY
+         3. GSAP 3.12.5 PRELOADER, HERO, PINNED HORIZONTAL SCROLL & CURSOR
       ------------------------------------------------------------------ */
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const preloader = document.getElementById('preloader');
+
+      function runHeroEntrance() {
+        if (typeof gsap === 'undefined' || prefersReduced) return;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        tl.from('.hero-line', { yPercent: 112, duration: 0.9, stagger: 0.12 })
+          .from('.hero-fade', { y: 18, opacity: 0, duration: 0.65, stagger: 0.1 }, '-=0.55')
+          .from('#heroCaliberSvg', { scale: 0.94, opacity: 0, duration: 1.0, ease: 'power2.out' }, '-=0.85');
+      }
+
+      if (preloader && !prefersReduced && typeof gsap !== 'undefined') {
+        const pTl = gsap.timeline({
+          onComplete: function () {
+            preloader.style.display = 'none';
+            runHeroEntrance();
+          }
+        });
+        pTl.to('#preloaderBar', { scaleX: 1, duration: 0.65, ease: 'power2.inOut' })
+           .to('#preloader', { yPercent: -100, duration: 0.65, ease: 'power3.inOut' }, '+=0.08');
+      } else {
+        if (preloader) preloader.style.display = 'none';
+        runHeroEntrance();
+      }
 
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
@@ -1030,293 +1327,299 @@
         const mm = gsap.matchMedia();
 
         mm.add('(prefers-reduced-motion: no-preference)', function () {
-          // Scroll progress ruler
+          // Top champagne progress hairline
           gsap.to('#scrollProgress', {
             scaleX: 1,
             ease: 'none',
-            scrollTrigger: {
-              trigger: document.body,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: 0.2
-            }
+            scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.2 }
           });
 
-          // Hero entrance reveal
-          const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-          heroTl
-            .from('.hero-badge', { y: 16, opacity: 0, duration: 0.5 })
-            .from('.hero-line', { yPercent: 110, duration: 0.75, stagger: 0.12 }, '-=0.25')
-            .from('.hero-sub', { y: 18, opacity: 0, duration: 0.55 }, '-=0.35')
-            .from('.hero-cta > a', { y: 14, opacity: 0, duration: 0.45, stagger: 0.1 }, '-=0.3')
-            .from('.hero-specs > div', { y: 14, opacity: 0, duration: 0.45, stagger: 0.08 }, '-=0.25');
+          // Continuous mechanical hero motion
+          gsap.to('#heroCenterGear', { rotation: 360, transformOrigin: '0px 0px', duration: 28, repeat: -1, ease: 'none' });
+          gsap.to('#heroEscapeGear', { rotation: -360, transformOrigin: '0px 0px', duration: 10, repeat: -1, ease: 'none' });
+          gsap.to('#heroBalanceWheel', { rotation: 115, transformOrigin: '0px 0px', duration: 0.5, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        });
 
-          // Continuous Hero Caliber Mechanics
-          gsap.to('#heroCenterGear', {
-            rotation: 360,
-            transformOrigin: '0px 0px',
-            duration: 24,
-            repeat: -1,
-            ease: 'none'
-          });
+        // Pinned horizontal exhibition scroll on desktop only
+        mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', function () {
+          const track = document.getElementById('horizontalTrack');
+          const idxEl = document.getElementById('chronicleIndex');
+          const progEl = document.getElementById('chronicleProgress');
 
-          gsap.to('#heroEscapeGear', {
-            rotation: -360,
-            transformOrigin: '0px 0px',
-            duration: 9,
-            repeat: -1,
-            ease: 'none'
-          });
-
-          gsap.to('#heroBalanceWheel', {
-            rotation: 120,
-            transformOrigin: '0px 0px',
-            duration: 0.55,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-          });
-
-          // Scroll-scrubbed vertical spine
-          const spine = document.getElementById('spinePath');
-          if (spine) {
-            const len = spine.getTotalLength ? spine.getTotalLength() : 600;
-            spine.style.strokeDasharray = String(len);
-            spine.style.strokeDashoffset = String(len);
-            gsap.to(spine, {
-              strokeDashoffset: 0,
+          if (track) {
+            gsap.to(track, {
+              xPercent: -75,
               ease: 'none',
               scrollTrigger: {
-                trigger: '#movement',
-                start: 'top 65%',
-                end: 'bottom 70%',
-                scrub: 0.4
+                trigger: '#horizontalPin',
+                pin: true,
+                scrub: 0.7,
+                end: function () { return '+=' + (window.innerWidth * 2.4); },
+                onUpdate: function (self) {
+                  const p = self.progress;
+                  const slide = Math.min(4, Math.floor(p * 4) + 1);
+                  if (idxEl) idxEl.textContent = '0' + slide + ' / 04';
+                  if (progEl) progEl.style.transform = 'scaleX(' + Math.max(0.25, p).toFixed(3) + ')';
+                }
               }
             });
           }
-
-          // Stage cards stagger on scroll
-          gsap.from('.stage-card', {
-            y: 30,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#movement',
-              start: 'top 72%',
-              once: true
-            }
-          });
         });
 
-        // Precision loupe cursor & magnetic buttons (desktop fine pointers only)
+        // Dual-layer reticle cursor & magnetic buttons (desktop fine pointers)
         if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
-          const loupe = document.getElementById('loupeCursor');
-          if (loupe) {
+          const dot = document.getElementById('cursorDot');
+          const ring = document.getElementById('cursorRing');
+          if (dot && ring) {
+            const ringX = gsap.quickTo(ring, 'left', { duration: 0.28, ease: 'power3.out' });
+            const ringY = gsap.quickTo(ring, 'top', { duration: 0.28, ease: 'power3.out' });
+
             window.addEventListener('pointermove', function (e) {
-              loupe.style.opacity = '1';
-              loupe.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px, 0)';
+              dot.style.opacity = '1';
+              ring.style.opacity = '1';
+              dot.style.left = e.clientX + 'px';
+              dot.style.top = e.clientY + 'px';
+              ringX(e.clientX);
+              ringY(e.clientY);
             }, { passive: true });
 
             document.querySelectorAll('[data-cursor="hover"]').forEach(function (el) {
-              el.addEventListener('mouseenter', function () { loupe.classList.add('is-hover'); });
-              el.addEventListener('mouseleave', function () { loupe.classList.remove('is-hover'); });
+              el.addEventListener('mouseenter', function () { ring.classList.add('is-hover'); });
+              el.addEventListener('mouseleave', function () { ring.classList.remove('is-hover'); });
             });
           }
 
+          // Hero subtle 3D sapphire glass tilt
+          const heroTilt = document.getElementById('heroCaliberTilt');
+          if (heroTilt) {
+            heroTilt.addEventListener('mousemove', function (e) {
+              const r = heroTilt.getBoundingClientRect();
+              const rx = ((e.clientY - r.top) / r.height - 0.5) * -9;
+              const ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+              heroTilt.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+            });
+            heroTilt.addEventListener('mouseleave', function () {
+              heroTilt.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+          }
+
+          // Magnetic CTAs
           document.querySelectorAll('.magnetic-btn').forEach(function (btn) {
             btn.addEventListener('mousemove', function (e) {
               const rect = btn.getBoundingClientRect();
-              const dx = (e.clientX - rect.left - rect.width / 2) * 0.18;
-              const dy = (e.clientY - rect.top - rect.height / 2) * 0.18;
-              gsap.to(btn, { x: dx, y: dy, duration: 0.25, ease: 'power2.out' });
+              gsap.to(btn, {
+                x: (e.clientX - rect.left - rect.width / 2) * 0.16,
+                y: (e.clientY - rect.top - rect.height / 2) * 0.16,
+                duration: 0.25,
+                ease: 'power2.out'
+              });
             });
             btn.addEventListener('mouseleave', function () {
-              gsap.to(btn, { x: 0, y: 0, duration: 0.35, ease: 'elastic.out(1, 0.5)' });
+              gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: 'elastic.out(1, 0.5)' });
             });
           });
         }
       }
 
       /* ------------------------------------------------------------------
-         4. VECTOR SCHEMATIC INSPECTOR (4 SUB-ASSEMBLIES)
+         4. TECHNICAL PLATE INSPECTOR
       ------------------------------------------------------------------ */
       const schematics = {
         barrel: {
-          code: 'DWG-01 // BARREL',
-          title: 'Mainspring Barrel Assembly',
-          desc: 'Stores elastic energy inside a brass drum fitted with perimeter teeth that drive the center pinion. A click pawl prevents backwards unwinding.',
-          material: 'Cobalt-Nickel Alloy',
+          code: 'PLATE I · BARREL DRUM',
+          title: 'Mainspring Barrel',
+          desc: 'Stores elastic energy inside a brass drum fitted with perimeter teeth that drive the center pinion. A slipping bridle prevents overwinding.',
+          material: 'Cobalt-Nickel Ribbon',
           role: 'Torque Reservoir',
           law: 'Hookean Bending Torque',
           svg: [
-            '<circle class="bp-draw" cx="240" cy="160" r="108" fill="none" stroke="currentColor" stroke-width="1.8" />',
-            '<circle class="bp-draw" cx="240" cy="160" r="90" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" />',
-            '<path class="bp-draw" d="M240,160 m-64,0 a64,64 0 1,0 128,0 a50,50 0 1,0 -100,0 a36,36 0 1,0 72,0 a22,22 0 1,0 -44,0" fill="none" stroke="#B45309" stroke-width="2.2" />',
-            '<circle class="bp-draw" cx="240" cy="160" r="12" fill="none" stroke="#BE123C" stroke-width="2.2" />',
-            '<path class="bp-draw" d="M352,92 L386,92 L386,138" fill="none" stroke="currentColor" stroke-width="1.2" />',
-            '<text x="394" y="96" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor">DRUM</text>'
+            '<circle class="bp-draw" cx="250" cy="160" r="112" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.85" />',
+            '<circle class="bp-draw" cx="250" cy="160" r="94" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.45" />',
+            '<path class="bp-draw" d="M250,160 m-68,0 a68,68 0 1,0 136,0 a52,52 0 1,0 -104,0 a36,36 0 1,0 72,0 a20,20 0 1,0 -40,0" fill="none" stroke="#C99B50" stroke-width="2.4" />',
+            '<circle class="bp-draw" cx="250" cy="160" r="11" fill="none" stroke="#C11F42" stroke-width="2.2" />',
+            '<text x="378" y="88" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">BRASS DRUM</text>'
           ].join('')
         },
         train: {
-          code: 'DWG-02 // GOING TRAIN',
-          title: '1:60:3600 Gear Transmission',
+          code: 'PLATE II · GOING TRAIN',
+          title: '1:60:3600 Transmission',
           desc: 'Meshed wheels step up rotation from one revolution per hour at the center wheel to one revolution per minute at the fourth seconds wheel.',
-          material: 'CuBe Brass & Hardened Steel',
-          role: 'Angular Velocity Multiplier',
+          material: 'CuBe Brass & Steel Pinions',
+          role: 'Velocity Multiplier',
           law: 'Conservation of Power (P = τω)',
           svg: [
-            '<circle class="bp-draw" cx="135" cy="160" r="68" fill="none" stroke="currentColor" stroke-width="1.8" />',
-            '<circle class="bp-draw" cx="135" cy="160" r="16" fill="none" stroke="#B45309" stroke-width="1.8" />',
-            '<circle class="bp-draw" cx="255" cy="160" r="52" fill="none" stroke="#B45309" stroke-width="1.8" />',
-            '<circle class="bp-draw" cx="255" cy="160" r="12" fill="none" stroke="currentColor" stroke-width="1.5" />',
-            '<circle class="bp-draw" cx="350" cy="160" r="42" fill="none" stroke="currentColor" stroke-width="1.8" />',
-            '<circle class="bp-draw" cx="350" cy="160" r="8" fill="none" stroke="#BE123C" stroke-width="2" />',
-            '<line class="bp-draw" x1="65" y1="160" x2="415" y2="160" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" />',
-            '<text x="108" y="254" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor">CENTER 1/HR</text>',
-            '<text x="320" y="254" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor">FOURTH 1/MIN</text>'
+            '<circle class="bp-draw" cx="140" cy="160" r="70" fill="none" stroke="currentColor" stroke-width="1.4" />',
+            '<circle class="bp-draw" cx="140" cy="160" r="18" fill="none" stroke="#C99B50" stroke-width="1.8" />',
+            '<circle class="bp-draw" cx="264" cy="160" r="54" fill="none" stroke="#C99B50" stroke-width="1.8" />',
+            '<circle class="bp-draw" cx="264" cy="160" r="12" fill="none" stroke="currentColor" stroke-width="1.3" />',
+            '<circle class="bp-draw" cx="362" cy="160" r="44" fill="none" stroke="currentColor" stroke-width="1.4" />',
+            '<circle class="bp-draw" cx="362" cy="160" r="8" fill="none" stroke="#C11F42" stroke-width="2" />',
+            '<line class="bp-draw" x1="65" y1="160" x2="435" y2="160" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 4" opacity="0.4" />',
+            '<text x="108" y="258" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">CENTER · 1/HR</text>',
+            '<text x="328" y="258" font-family="JetBrains Mono, monospace" font-size="9.5" fill="currentColor" opacity="0.6">FOURTH · 1/MIN</text>'
           ].join('')
         },
         escapement: {
-          code: 'DWG-03 // SWISS LEVER',
-          title: 'Deadbeat & Impulse Escapement',
-          desc: 'Synthetic corundum (ruby) pallet stones minimize friction as they lock and impulse the 15-tooth escape wheel twice per cycle.',
-          material: 'Synthetic Ruby & Steel',
-          role: 'Discrete Impulse Metering',
+          code: 'PLATE III · SWISS LEVER',
+          title: 'Impulse Escapement',
+          desc: 'Synthetic ruby pallet stones minimize friction as they lock and impulse the 15-tooth escape wheel twice per balance oscillation.',
+          material: 'Synthetic Corundum & Steel',
+          role: 'Impulse Metering Gate',
           law: 'Two-Beat Half-Cycle Lock',
           svg: [
-            '<circle class="bp-draw" cx="165" cy="160" r="76" fill="none" stroke="currentColor" stroke-width="1.6" />',
-            '<circle class="bp-draw" cx="165" cy="160" r="46" fill="none" stroke="currentColor" stroke-width="1.2" />',
-            '<path class="bp-draw" d="M235,112 L278,160 L235,208" fill="none" stroke="#BE123C" stroke-width="2.4" />',
-            '<line class="bp-draw" x1="278" y1="160" x2="388" y2="160" stroke="#B45309" stroke-width="2.8" />',
-            '<path class="bp-draw" d="M380,144 L404,160 L380,176" fill="none" stroke="#B45309" stroke-width="2" />',
-            '<circle class="bp-draw" cx="278" cy="160" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />',
-            '<text x="292" y="135" font-family="JetBrains Mono, monospace" font-size="10" fill="#BE123C">RUBY PALLETS</text>'
+            '<circle class="bp-draw" cx="170" cy="160" r="78" fill="none" stroke="currentColor" stroke-width="1.4" />',
+            '<circle class="bp-draw" cx="170" cy="160" r="48" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" />',
+            '<path class="bp-draw" d="M242,110 L286,160 L242,210" fill="none" stroke="#C11F42" stroke-width="2.4" />',
+            '<line class="bp-draw" x1="286" y1="160" x2="402" y2="160" stroke="#C99B50" stroke-width="2.8" />',
+            '<path class="bp-draw" d="M392,143 L418,160 L392,177" fill="none" stroke="#C99B50" stroke-width="2" />',
+            '<circle class="bp-draw" cx="286" cy="160" r="8" fill="none" stroke="currentColor" stroke-width="1.4" />',
+            '<text x="296" y="132" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#C11F42">RUBY PALLETS</text>'
           ].join('')
         },
         balance: {
-          code: 'DWG-04 // OSCILLATOR',
-          title: 'Free-Sprung Balance & Overcoil',
-          desc: 'Concentric expansion of the hairspring produces a symmetrical restoring torque, keeping oscillation frequency constant across varying amplitudes.',
-          material: 'Glucydur & Silicon / Nivarox',
+          code: 'PLATE IV · OSCILLATOR',
+          title: 'Balance & Breguet Overcoil',
+          desc: 'Concentric breathing of the raised hairspring creates symmetrical restoring torque, stabilizing timekeeping accuracy across positions.',
+          material: 'Glucydur & Silicon Alloy',
           role: 'Isochronous Time Base',
           law: 'Simple Harmonic Oscillation',
           svg: [
-            '<circle class="bp-draw" cx="240" cy="160" r="105" fill="none" stroke="#B45309" stroke-width="2.8" />',
-            '<circle class="bp-draw" cx="240" cy="160" r="92" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />',
-            '<line class="bp-draw" x1="138" y1="160" x2="342" y2="160" stroke="currentColor" stroke-width="1.8" />',
-            '<line class="bp-draw" x1="240" y1="58" x2="240" y2="262" stroke="currentColor" stroke-width="1.8" />',
-            '<path class="bp-draw" d="M240,160 m-46,0 a46,46 0 1,0 92,0 a34,34 0 1,0 -68,0 a22,22 0 1,0 44,0 a10,10 0 1,0 -20,0" fill="none" stroke="#B45309" stroke-width="1.6" />',
-            '<circle class="bp-draw" cx="240" cy="160" r="9" fill="none" stroke="#BE123C" stroke-width="2.2" />'
+            '<circle class="bp-draw" cx="250" cy="160" r="108" fill="none" stroke="#C99B50" stroke-width="2.8" />',
+            '<circle class="bp-draw" cx="250" cy="160" r="94" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 5" opacity="0.45" />',
+            '<line class="bp-draw" x1="145" y1="160" x2="355" y2="160" stroke="currentColor" stroke-width="1.4" />',
+            '<line class="bp-draw" x1="250" y1="55" x2="250" y2="265" stroke="currentColor" stroke-width="1.4" />',
+            '<path class="bp-draw" d="M250,160 m-48,0 a48,48 0 1,0 96,0 a36,36 0 1,0 -72,0 a24,24 0 1,0 48,0 a12,12 0 1,0 -24,0" fill="none" stroke="#7EB1E8" stroke-width="1.7" />',
+            '<circle class="bp-draw" cx="250" cy="160" r="9" fill="none" stroke="#C11F42" stroke-width="2.2" />'
           ].join('')
         }
       };
 
       const bpSvg = document.getElementById('blueprintSvg');
-      const bpCode = document.getElementById('bpCode');
-      const bpTitle = document.getElementById('bpTitle');
-      const bpDesc = document.getElementById('bpDesc');
-      const bpMaterial = document.getElementById('bpMaterial');
-      const bpRole = document.getElementById('bpRole');
-      const bpLaw = document.getElementById('bpLaw');
-      const schematicTabs = document.querySelectorAll('.schematic-tab');
+      const schematicTabs = document.querySelectorAll('.atelier-tab');
       const schematicPanel = document.getElementById('schematic-panel');
 
-      function animateBlueprintStroke() {
-        const paths = bpSvg.querySelectorAll('.bp-draw');
+      function animateBlueprint() {
         if (prefersReduced || typeof gsap === 'undefined') return;
-        paths.forEach(function (el) {
+        bpSvg.querySelectorAll('.bp-draw').forEach(function (el) {
           if (typeof el.getTotalLength === 'function') {
-            const length = el.getTotalLength();
-            el.style.strokeDasharray = String(length);
-            el.style.strokeDashoffset = String(length);
-            gsap.to(el, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.out' });
+            const len = el.getTotalLength();
+            el.style.strokeDasharray = String(len);
+            el.style.strokeDashoffset = String(len);
+            gsap.to(el, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.out' });
           }
         });
       }
 
       function renderSchematic(key) {
-        const item = schematics[key];
-        if (!item) return;
-        bpSvg.innerHTML = item.svg;
-        bpCode.textContent = item.code;
-        bpTitle.textContent = item.title;
-        bpDesc.textContent = item.desc;
-        bpMaterial.textContent = item.material;
-        bpRole.textContent = item.role;
-        bpLaw.textContent = item.law;
+        const s = schematics[key];
+        if (!s) return;
+        bpSvg.innerHTML = s.svg;
+        document.getElementById('bpCode').textContent = s.code;
+        document.getElementById('bpTitle').textContent = s.title;
+        document.getElementById('bpDesc').textContent = s.desc;
+        document.getElementById('bpMaterial').textContent = s.material;
+        document.getElementById('bpRole').textContent = s.role;
+        document.getElementById('bpLaw').textContent = s.law;
 
-        schematicTabs.forEach(function (tab) {
-          const active = tab.getAttribute('data-schematic') === key;
-          tab.setAttribute('aria-selected', String(active));
-          if (active) {
-            tab.classList.remove('border-graphite/20', 'dark:border-parchment/20', 'bg-parchment/70', 'dark:bg-graphite/50');
-            tab.classList.add('border-copper', 'dark:border-gold', 'bg-parchment', 'dark:bg-obsidian');
-            schematicPanel.setAttribute('aria-labelledby', tab.id);
-          } else {
-            tab.classList.add('border-graphite/20', 'dark:border-parchment/20', 'bg-parchment/70', 'dark:bg-graphite/50');
-            tab.classList.remove('border-copper', 'dark:border-gold', 'bg-parchment', 'dark:bg-obsidian');
-          }
+        schematicTabs.forEach(function (t) {
+          const active = t.getAttribute('data-schematic') === key;
+          t.setAttribute('aria-selected', String(active));
+          if (active) schematicPanel.setAttribute('aria-labelledby', t.id);
         });
-
-        animateBlueprintStroke();
+        animateBlueprint();
       }
 
-      schematicTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          renderSchematic(tab.getAttribute('data-schematic'));
-        });
+      schematicTabs.forEach(function (t) {
+        t.addEventListener('click', function () { renderSchematic(t.getAttribute('data-schematic')); });
       });
-
-      document.getElementById('replayBlueprintBtn').addEventListener('click', animateBlueprintStroke);
+      document.getElementById('replayBlueprintBtn').addEventListener('click', animateBlueprint);
       renderSchematic('barrel');
 
       /* ------------------------------------------------------------------
-         5. LIVE INTERACTIVE ESCAPEMENT & WEB AUDIO LAB
+         5. LIVE ESCAPEMENT, ACOUSTIC WAVEFORM CANVAS & WEB AUDIO
       ------------------------------------------------------------------ */
-      const labState = {
-        hz: 4,
-        tension: 80,
-        running: true,
-        sound: false,
-        beats: 0,
-        lastHalfCycle: 0,
-        escapeAngle: 0,
-        phase: 0,
-        lastTime: performance.now()
+      const lab = {
+        hz: 4, tension: 80, running: true, sound: false,
+        beats: 0, lastHalfCycle: 0, escapeAngle: 0, phase: 0,
+        lastTime: performance.now(), crownTurns: 0, pulseAmp: 0
       };
 
+      const waveCanvas = document.getElementById('waveCanvas');
+      const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+      const waveSamples = new Array(96).fill(0);
+
+      function resizeWave() {
+        if (!waveCanvas || !waveCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = waveCanvas.getBoundingClientRect();
+        waveCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        waveCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        waveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeWave();
+      window.addEventListener('resize', resizeWave, { passive: true });
+
+      function drawWave() {
+        if (!waveCanvas || !waveCtx) return;
+        const w = waveCanvas.getBoundingClientRect().width;
+        const h = waveCanvas.getBoundingClientRect().height;
+        waveCtx.clearRect(0, 0, w, h);
+
+        waveSamples.shift();
+        waveSamples.push(lab.pulseAmp);
+        lab.pulseAmp *= 0.82;
+
+        // Baseline
+        waveCtx.strokeStyle = 'rgba(242,237,228,0.12)';
+        waveCtx.lineWidth = 1;
+        waveCtx.beginPath();
+        waveCtx.moveTo(0, h / 2);
+        waveCtx.lineTo(w, h / 2);
+        waveCtx.stroke();
+
+        // Impulse trace
+        waveCtx.strokeStyle = '#D9B26F';
+        waveCtx.lineWidth = 1.6;
+        waveCtx.beginPath();
+        const step = w / (waveSamples.length - 1);
+        for (let i = 0; i < waveSamples.length; i++) {
+          const x = i * step;
+          const y = h / 2 - waveSamples[i] * (h * 0.42) * Math.sin(i * 1.9);
+          if (i === 0) waveCtx.moveTo(x, y);
+          else waveCtx.lineTo(x, y);
+        }
+        waveCtx.stroke();
+      }
+
       let audioCtx = null;
-      function playTickSound(isTick) {
-        if (!labState.sound) return;
+      function playTick(isTick) {
+        if (!lab.sound) return;
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return;
             audioCtx = new Ctx();
           }
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(isTick ? 1950 : 1580, now);
-          osc.frequency.exponentialRampToValueAtTime(320, now + 0.025);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+          osc.frequency.setValueAtTime(isTick ? 2100 : 1650, now);
+          osc.frequency.exponentialRampToValueAtTime(290, now + 0.022);
+          gain.gain.setValueAtTime(0.075, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.026);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.03);
+          osc.stop(now + 0.028);
         } catch (e) {}
       }
 
       const labEscapeEl = document.getElementById('labEscapeWheel');
       const labPalletEl = document.getElementById('labPalletFork');
       const labBalanceEl = document.getElementById('labBalanceWheel');
+      const ampRing = document.getElementById('ampRing');
       const metricAmplitude = document.getElementById('metricAmplitude');
       const metricPeriod = document.getElementById('metricPeriod');
       const metricReserve = document.getElementById('metricReserve');
@@ -1327,52 +1630,50 @@
       const labStatusBadge = document.getElementById('labStatusBadge');
       const pauseLabBtn = document.getElementById('pauseLabBtn');
       const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const crownIcon = document.getElementById('crownIcon');
 
       function updateTelemetry() {
-        const amp = labState.tension > 4 ? Math.round(140 + labState.tension * 1.6) : 0;
-        const periodMs = Math.round(1000 / (labState.hz * 2));
-        const reserveHr = (labState.tension * 0.48).toFixed(1);
-        const vph = (labState.hz * 7200).toLocaleString('en-US');
-
+        const amp = lab.tension > 3 ? Math.round(140 + lab.tension * 1.6) : 0;
+        const maxCirc = 264;
+        const offset = maxCirc - (Math.min(amp, 310) / 310) * maxCirc;
+        if (ampRing) ampRing.setAttribute('stroke-dashoffset', offset.toFixed(1));
         metricAmplitude.textContent = amp + '°';
-        metricPeriod.textContent = periodMs + ' ms';
-        metricReserve.textContent = reserveHr + ' hr';
-        metricBeats.textContent = labState.beats.toLocaleString('en-US');
-        headerBeatLabel.textContent = labState.hz.toFixed(1) + ' Hz · ' + vph + ' vph';
-        windingReadout.textContent = labState.tension + '%';
-        windingSlider.value = String(labState.tension);
+        metricPeriod.textContent = Math.round(1000 / (lab.hz * 2)) + ' ms';
+        metricReserve.textContent = (lab.tension * 0.48).toFixed(1) + ' hr';
+        metricBeats.textContent = lab.beats.toLocaleString('en-US') + ' beats';
+        headerBeatLabel.textContent = lab.hz.toFixed(1) + ' Hz · ' + (lab.hz * 7200).toLocaleString('en-US') + ' vph';
+        windingReadout.textContent = lab.tension + '%';
+        windingSlider.value = String(lab.tension);
 
-        const active = labState.running && labState.tension > 0;
+        const active = lab.running && lab.tension > 0;
         labStatusBadge.innerHTML = active
-          ? '<span class="w-2 h-2 rounded-full bg-copper dark:bg-gold"></span><span>RUNNING</span>'
-          : '<span class="w-2 h-2 rounded-full bg-graphite/40 dark:bg-parchment/40"></span><span>' + (labState.tension === 0 ? 'UNWOUND' : 'PAUSED') + '</span>';
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-champagne beat-pulse"></span><span>Running</span>'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-ivory/35"></span><span>' + (lab.tension === 0 ? 'Unwound' : 'Paused') + '</span>';
       }
 
       function stepLab(now) {
-        const dt = Math.min((now - labState.lastTime) / 1000, 0.05);
-        labState.lastTime = now;
+        const dt = Math.min((now - lab.lastTime) / 1000, 0.05);
+        lab.lastTime = now;
 
-        if (labState.running && labState.tension > 0 && !prefersReduced) {
-          labState.phase += dt * labState.hz * Math.PI * 2;
-          const halfCycle = Math.floor(labState.phase / Math.PI);
-
-          if (halfCycle !== labState.lastHalfCycle) {
-            labState.lastHalfCycle = halfCycle;
-            labState.beats += 1;
-            labState.escapeAngle = (labState.escapeAngle + 12) % 360;
-            playTickSound(labState.beats % 2 === 0);
-            metricBeats.textContent = labState.beats.toLocaleString('en-US');
+        if (lab.running && lab.tension > 0 && !prefersReduced) {
+          lab.phase += dt * lab.hz * Math.PI * 2;
+          const halfCycle = Math.floor(lab.phase / Math.PI);
+          if (halfCycle !== lab.lastHalfCycle) {
+            lab.lastHalfCycle = halfCycle;
+            lab.beats += 1;
+            lab.escapeAngle = (lab.escapeAngle + 12) % 360;
+            lab.pulseAmp = 0.85 + (lab.tension / 100) * 0.15;
+            playTick(lab.beats % 2 === 0);
+            metricBeats.textContent = lab.beats.toLocaleString('en-US') + ' beats';
           }
 
-          const maxAmp = 140 + labState.tension * 1.6;
-          const balanceAngle = Math.sin(labState.phase) * (maxAmp * 0.45);
-          const palletAngle = Math.sign(Math.sin(labState.phase)) * 11;
-
-          labBalanceEl.setAttribute('transform', 'translate(390, 160) rotate(' + balanceAngle.toFixed(2) + ')');
-          labPalletEl.setAttribute('transform', 'translate(265, 160) rotate(' + palletAngle.toFixed(2) + ')');
-          labEscapeEl.setAttribute('transform', 'translate(150, 160) rotate(' + labState.escapeAngle + ')');
+          const maxAmp = 140 + lab.tension * 1.6;
+          labBalanceEl.setAttribute('transform', 'translate(400, 155) rotate(' + (Math.sin(lab.phase) * maxAmp * 0.44).toFixed(2) + ')');
+          labPalletEl.setAttribute('transform', 'translate(270, 155) rotate(' + (Math.sign(Math.sin(lab.phase)) * 10.5).toFixed(2) + ')');
+          labEscapeEl.setAttribute('transform', 'translate(150, 155) rotate(' + lab.escapeAngle + ')');
         }
 
+        drawWave();
         requestAnimationFrame(stepLab);
       }
       requestAnimationFrame(stepLab);
@@ -1380,16 +1681,16 @@
 
       document.querySelectorAll('.freq-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          labState.hz = parseFloat(btn.getAttribute('data-hz'));
+          lab.hz = parseFloat(btn.getAttribute('data-hz'));
           document.querySelectorAll('.freq-btn').forEach(function (b) {
             const selected = b === btn;
             b.setAttribute('aria-pressed', String(selected));
             if (selected) {
-              b.classList.remove('border-graphite/20', 'dark:border-parchment/20');
-              b.classList.add('border-copper', 'dark:border-gold', 'bg-copper/10', 'dark:bg-gold/10');
+              b.classList.remove('hairline-all');
+              b.classList.add('border', 'border-bronze', 'dark:border-champagne', 'bg-bronze/10', 'dark:bg-champagne/10');
             } else {
-              b.classList.add('border-graphite/20', 'dark:border-parchment/20');
-              b.classList.remove('border-copper', 'dark:border-gold', 'bg-copper/10', 'dark:bg-gold/10');
+              b.classList.add('hairline-all');
+              b.classList.remove('border', 'border-bronze', 'dark:border-champagne', 'bg-bronze/10', 'dark:bg-champagne/10');
             }
           });
           updateTelemetry();
@@ -1397,60 +1698,78 @@
       });
 
       windingSlider.addEventListener('input', function () {
-        labState.tension = parseInt(windingSlider.value, 10);
+        lab.tension = parseInt(windingSlider.value, 10);
         updateTelemetry();
       });
 
       document.getElementById('windCrownBtn').addEventListener('click', function () {
-        labState.tension = Math.min(100, labState.tension + 20);
+        lab.tension = Math.min(100, lab.tension + 20);
+        lab.crownTurns += 120;
+        if (crownIcon) crownIcon.style.transform = 'rotate(' + lab.crownTurns + 'deg)';
         updateTelemetry();
       });
 
       pauseLabBtn.addEventListener('click', function () {
-        labState.running = !labState.running;
-        pauseLabBtn.setAttribute('aria-pressed', String(!labState.running));
-        pauseLabBtn.textContent = labState.running ? 'Pause Movement' : 'Resume Movement';
+        lab.running = !lab.running;
+        pauseLabBtn.setAttribute('aria-pressed', String(!lab.running));
+        pauseLabBtn.textContent = lab.running ? 'Pause' : 'Resume';
         updateTelemetry();
       });
 
       audioToggleBtn.addEventListener('click', function () {
-        labState.sound = !labState.sound;
-        audioToggleBtn.setAttribute('aria-pressed', String(labState.sound));
-        audioToggleBtn.textContent = labState.sound ? 'Sound: On' : 'Sound: Off';
-        if (labState.sound) playTickSound(true);
+        lab.sound = !lab.sound;
+        audioToggleBtn.setAttribute('aria-pressed', String(lab.sound));
+        audioToggleBtn.textContent = lab.sound ? 'Sound: On' : 'Sound: Off';
+        if (lab.sound) playTick(true);
       });
 
       /* ------------------------------------------------------------------
-         6. EXPLODED CALIBER LAYER MATRIX
+         6. EXPLODED CALIBER LAYERS + HOVER SPOTLIGHT
       ------------------------------------------------------------------ */
       let isExploded = true;
-      const explodeOffsets = {
-        'layer-plate': 72,
-        'layer-train': 36,
+      const offsets = {
+        'layer-plate': 84,
+        'layer-train': 42,
         'layer-escapement': 0,
-        'layer-balance': -38,
-        'layer-dial': -76
+        'layer-balance': -42,
+        'layer-dial': -84
       };
 
       const explodeToggleBtn = document.getElementById('explodeToggleBtn');
       explodeToggleBtn.addEventListener('click', function () {
         isExploded = !isExploded;
         explodeToggleBtn.setAttribute('aria-pressed', String(isExploded));
-        explodeToggleBtn.querySelector('span').textContent = isExploded ? 'Collapse Stack' : 'Explode Stack';
-        Object.keys(explodeOffsets).forEach(function (id) {
+        explodeToggleBtn.textContent = isExploded ? 'Collapse Stack' : 'Explode Stack';
+        Object.keys(offsets).forEach(function (id) {
           const el = document.getElementById(id);
-          if (el) {
-            el.style.transform = 'translateY(' + (isExploded ? explodeOffsets[id] : 0) + 'px)';
-          }
+          if (el) el.style.transform = 'translateY(' + (isExploded ? offsets[id] : 0) + 'px)';
         });
       });
 
       document.querySelectorAll('.layer-toggle').forEach(function (cb) {
         cb.addEventListener('change', function () {
-          const target = document.getElementById(cb.getAttribute('data-layer'));
-          if (target) {
-            target.style.opacity = cb.checked ? '1' : '0.08';
-          }
+          const el = document.getElementById(cb.getAttribute('data-layer'));
+          if (el) el.style.opacity = cb.checked ? '1' : '0.07';
+        });
+      });
+
+      document.querySelectorAll('.layer-row').forEach(function (row) {
+        const targetId = row.getAttribute('data-target');
+        row.addEventListener('mouseenter', function () {
+          Object.keys(offsets).forEach(function (id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const cb = document.querySelector('.layer-toggle[data-layer="' + id + '"]');
+            if (cb && !cb.checked) return;
+            el.style.opacity = id === targetId ? '1' : '0.28';
+          });
+        });
+        row.addEventListener('mouseleave', function () {
+          Object.keys(offsets).forEach(function (id) {
+            const el = document.getElementById(id);
+            const cb = document.querySelector('.layer-toggle[data-layer="' + id + '"]');
+            if (el) el.style.opacity = cb && cb.checked ? '1' : '0.07';
+          });
         });
       });
     })();
