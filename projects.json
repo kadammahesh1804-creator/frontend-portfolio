@@ -1,5 +1,27 @@
 [
   {
+    "title": "BELLA VIITA° — Editorial Fragrance House",
+    "slug": "bella-viita-website",
+    "date": "2026-12-28",
+    "category": "E-Commerce",
+    "summary": "6-page luxury perfumery storefront with Instrument Serif editorial typography, frosted-glass floating note cards, interactive olfactory layer explorer, category-filtered catalog, journal reader modal, persistent shopping bag, and GSAP/Lenis motion.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "GSAP",
+      "ScrollTrigger",
+      "Lenis",
+      "LocalStorage"
+    ],
+    "folder": "projects/2026-12-28_bella-viita-website",
+    "liveUrl": "./projects/2026-12-28_bella-viita-website/index.html",
+    "thumbnail": "./projects/2026-12-28_bella-viita-website/assets/images/bella-viita-hero.png",
+    "accent": "#3F2242",
+    "featured": true,
+    "source": "local"
+  },
+  {
     "title": "Chronos 01 — Kinetic Horology & Escapement Lab",
     "slug": "chronos-kinetic-horology",
     "date": "2026-12-28",

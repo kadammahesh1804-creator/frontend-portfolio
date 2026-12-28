@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BELLA VIITA° — A Quieter Scent for a Bolder You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grain">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header py-4 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-[#655d68] bg-white/70 border border-[rgba(23,19,25,0.1)] hover:text-[#171319] hover:bg-white transition" aria-label="Back to Portfolio Gallery">
+          <span aria-hidden="true">←</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="index.html" class="text-[17px] font-semibold tracking-tight text-[#171319] flex items-center gap-0.5 shrink-0">
+          BELLA VIITA<span class="text-[#3f2242]">°</span>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-full nav-pill-group" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link is-active">Overview</a>
+        <a href="collection.html" class="nav-link">Collection</a>
+        <a href="notes.html" class="nav-link">Notes</a>
+        <a href="craft.html" class="nav-link">Craft</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="contact.html" class="nav-link">Boutique</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-bag-open class="btn-obsidian magnetic-btn text-xs md:text-[13px] !py-2.5 !px-4 md:!px-5">
+          <span>Bag</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white/15 text-[11px]" data-bag-count>0</span>
+        </button>
+        <button type="button" data-menu-open class="lg:hidden btn-ghost !p-2.5 !rounded-full" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <div>
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-lg font-semibold">BELLA VIITA°</span>
+        <button type="button" data-menu-close class="btn-ghost !p-2.5" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-3">
+        <a href="../../index.html" class="text-xs uppercase tracking-[0.2em] text-[#655d68] hover:text-[#171319] mb-2 inline-flex items-center gap-1.5">← Back to Portfolio</a>
+        <a href="index.html" class="font-serif-editorial text-4xl italic text-[#3f2242]">Overview</a>
+        <a href="collection.html" class="font-serif-editorial text-4xl text-[#171319]">Collection</a>
+        <a href="notes.html" class="font-serif-editorial text-4xl text-[#171319]">Notes</a>
+        <a href="craft.html" class="font-serif-editorial text-4xl text-[#171319]">Craft</a>
+        <a href="journal.html" class="font-serif-editorial text-4xl text-[#171319]">Journal</a>
+        <a href="contact.html" class="font-serif-editorial text-4xl text-[#171319]">Boutique</a>
+      </nav>
+    </div>
+    <button type="button" data-add-id="bv-signature-100" class="btn-obsidian w-full py-4">Add No. 01 to Bag — ₹4,850</button>
+  </div>
+
+  <main>
+    <section class="relative pt-28 md:pt-36 pb-16 md:pb-24 px-5 md:px-10 overflow-hidden">
+      <div class="max-w-7xl mx-auto relative">
+        <div class="hidden xl:flex flex-col items-center justify-center absolute right-6 top-8 w-24 h-24 z-10 gsap-hero" data-scrub-rotate>
+          <svg viewBox="0 0 120 120" class="w-full h-full stamp-spin">
+            <defs>
+              <path id="stampCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+            </defs>
+            <text fill="#3f2242" font-size="8.2" letter-spacing="2.4" font-family="Plus Jakarta Sans" font-weight="500">
+              <textPath href="#stampCircle">• A MORE TIMELESS YOU • EVERYDAY </textPath>
+            </text>
+          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#171319" class="absolute">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+        </div>
+
+        <div class="text-center max-w-3xl mx-auto relative z-20">
+          <h1 class="font-serif-editorial text-[clamp(3.3rem,7.8vw,6.4rem)] leading-[0.94] tracking-tight text-[#171319]">
+            <span class="reveal-mask"><span class="hero-mask-line">A quieter scent</span></span>
+            <span class="reveal-mask"><em class="hero-mask-line italic text-[#3f2242]">for a bolder you.</em></span>
+          </h1>
+          <p class="gsap-hero mt-6 text-[15px] md:text-[17px] text-[#655d68] max-w-xl mx-auto leading-relaxed">
+            Smoked plum, Florentine iris, and aged driftwood distilled into one serene architectural Eau de Parfum.
+          </p>
+          <div class="gsap-hero mt-8 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-add-id="bv-signature-100" class="btn-obsidian magnetic-btn !px-6 !py-3.5">
+              <span>Shop No. 01 — ₹4,850</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" data-modal-open="film-modal" class="btn-ghost magnetic-btn !px-6 !py-3.5">
+              <span class="w-5 h-5 rounded-full bg-[#171319] text-[#faf9f6] inline-flex items-center justify-center text-[9px]">▶</span>
+              <span>Watch film</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative mt-10 md:mt-14 max-w-5xl mx-auto">
+          <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-10" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
+            <path class="connector-path" d="M 155 155 C 165 280, 260 325, 365 305" />
+            <path class="connector-path" d="M 845 190 C 825 300, 735 335, 635 305" />
+          </svg>
+
+          <div class="hidden lg:block hero-float-card frosted-card p-5 w-[210px] absolute -left-4 top-6 -rotate-3 z-20" data-parallax="-32">
+            <div class="w-9 h-9 rounded-full bg-[#f2efe9] flex items-center justify-center mb-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3f2242" stroke-width="1.8"><path d="M4 12v0M8 8v8M12 5v14M16 9v6M20 12v0" stroke-linecap="round"/></svg>
+            </div>
+            <p class="text-[14px] font-semibold leading-snug text-[#171319]">Turn notes into memory.</p>
+            <p class="text-xs text-[#655d68] mt-1.5 leading-relaxed">Layered botanicals balanced for 12-hour skin warmth.</p>
+          </div>
+
+          <div class="hidden lg:block hero-float-card frosted-card p-5 w-[215px] absolute -right-4 top-14 rotate-3 z-20" data-parallax="-48">
+            <div class="flex -space-x-2 mb-3">
+              <span class="w-7 h-7 rounded-full bg-[#ece4ef] border-2 border-white flex items-center justify-center text-[10px] font-semibold text-[#3f2242]">B</span>
+              <span class="w-7 h-7 rounded-full bg-[#f4ebe1] border-2 border-white flex items-center justify-center text-[10px] font-semibold text-[#8c6440]">I</span>
+              <span class="w-7 h-7 rounded-full bg-[#e8efe6] border-2 border-white flex items-center justify-center text-[10px] font-semibold text-[#3b5c43]">O</span>
+            </div>
+            <p class="text-[14px] font-semibold leading-snug text-[#171319]">Presence, morning to midnight.</p>
+            <p class="text-xs text-[#655d68] mt-1.5 leading-relaxed">Crafted in small numbered maceration batches.</p>
+          </div>
+
+          <div class="relative mx-auto max-w-2xl rounded-[36px] overflow-hidden border border-[rgba(23,19,25,0.06)] shadow-[0_32px_80px_-34px_rgba(63,34,66,0.28)] bg-[#f4f2ee]">
+            <img src="assets/images/bella-viita-hero.png" alt="BELLA VIITA matte deep plum Eau de Parfum bottle resting on sculpted pale driftwood" class="w-full aspect-[4/3] object-cover" />
+
+            <div class="hidden md:flex hero-float-card frosted-card px-4 py-3 items-center gap-3 absolute left-6 bottom-6 z-20" data-parallax="-18">
+              <span class="w-7 h-7 rounded-lg bg-[#ece4ef] flex items-center justify-center text-[#3f2242] text-xs font-semibold">I</span>
+              <div>
+                <p class="text-xs font-semibold text-[#171319]">Heart · Velvet Iris</p>
+                <p class="text-[11px] text-[#655d68]">Soft powdery floral core</p>
+              </div>
+            </div>
+
+            <div class="hidden md:flex hero-float-card frosted-card px-4 py-3 items-center gap-3 absolute right-6 top-8 z-20" data-parallax="-24">
+              <span class="w-7 h-7 rounded-lg bg-[#e8efe6] flex items-center justify-center text-[#35563c] text-xs font-semibold">T</span>
+              <div>
+                <p class="text-xs font-semibold text-[#171319]">Top · Bergamot</p>
+                <p class="text-[11px] text-[#655d68]">Crisp citrus opening</p>
+              </div>
+            </div>
+
+            <div class="hidden md:flex hero-float-card frosted-card px-4 py-3 items-center gap-3 absolute right-6 bottom-10 z-20" data-parallax="-14">
+              <span class="w-7 h-7 rounded-lg bg-[#f4ebe1] flex items-center justify-center text-[#8c6440] text-xs font-semibold">B</span>
+              <div>
+                <p class="text-xs font-semibold text-[#171319]">Base · Smoked Oud</p>
+                <p class="text-[11px] text-[#655d68]">Warm driftwood trail</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 px-2 text-xs text-[#655d68] gsap-hero">
+            <div class="flex items-center gap-3">
+              <span class="h-px w-8 bg-[rgba(23,19,25,0.2)]"></span>
+              <span>Small-batch Eau de Parfum · 24% oil concentration</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#3f2242"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+              <span>Less noise. More presence.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-[rgba(23,19,25,0.08)] bg-white/50 py-4 overflow-hidden marquee-wrap" aria-label="House pillars">
+      <div class="marquee-track flex items-center gap-10 text-[11px] uppercase tracking-[0.22em] font-medium text-[#655d68]">
+        <span>Six-Week Cold Maceration</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Matte Architectural Glass</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Cruelty-Free Botanicals</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>24% Extrait Concentration</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Unisex Signature Accord</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Six-Week Cold Maceration</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Matte Architectural Glass</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Cruelty-Free Botanicals</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>24% Extrait Concentration</span>
+        <span class="text-[#b38a62]">✦</span>
+        <span>Unisex Signature Accord</span>
+        <span class="text-[#b38a62]">✦</span>
+      </div>
+    </section>
+
+    <section class="py-24 md:py-32 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6 gsap-wipe">
+          <div class="img-frame aspect-[3/4] max-h-[640px]">
+            <img src="assets/images/bella-viita-hand.png" alt="Hand holding the matte plum BELLA VIITA perfume bottle against sunlit limewash plaster" loading="lazy" />
+          </div>
+        </div>
+        <div class="lg:col-span-6 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-4">The Philosophy</p>
+          <h2 class="font-serif-editorial text-4xl md:text-6xl leading-[1.02] text-[#171319]">
+            Designed to linger softly, <em class="italic text-[#3f2242]">never shout.</em>
+          </h2>
+          <p class="mt-6 text-[16px] text-[#655d68] leading-relaxed max-w-xl">
+            BELLA VIITA° was formulated against the loudness of trend-driven perfumery. Rather than piling synthetic sugar onto sharp florals, every accord is edited down to three essential pillars that warm naturally into your skin.
+          </p>
+          <div class="mt-10 grid grid-cols-2 gap-6 border-t border-[rgba(23,19,25,0.1)] pt-8">
+            <div>
+              <p class="font-serif-editorial text-4xl text-[#171319]">12h+</p>
+              <p class="text-xs text-[#655d68] mt-1">Average skin longevity in temperate climates</p>
+            </div>
+            <div>
+              <p class="font-serif-editorial text-4xl text-[#171319]">42 days</p>
+              <p class="text-xs text-[#655d68] mt-1">Rested in chilled dark vessels prior to bottling</p>
+            </div>
+          </div>
+          <a href="craft.html" class="btn-ghost mt-9">Read the craft story <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 px-5 md:px-10 bg-[#f2efe9]/70 border-y border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 gsap-fade">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Olfactory Architecture</p>
+            <h2 class="font-serif-editorial text-4xl md:text-6xl leading-none">Three calm movements.</h2>
+          </div>
+          <a href="notes.html" class="text-sm font-medium text-[#3f2242] hover:underline underline-offset-4">Explore full ingredient ledger →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gsap-stagger-group">
+          <article class="editorial-card p-8 gsap-stagger-item">
+            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-medium bg-[#e8efe6] text-[#35563c]">01 · Top Note</span>
+            <h3 class="font-serif-editorial text-3xl mt-6 text-[#171319]">Calabrian Bergamot</h3>
+            <p class="text-sm text-[#655d68] mt-3 leading-relaxed">A luminous first breath of green citrus peel and crushed dark plum skin that lifts cleanly within twenty minutes.</p>
+            <div class="mt-8 pt-5 border-t border-[rgba(23,19,25,0.08)] flex justify-between text-xs text-[#8d8490]">
+              <span>Projection</span>
+              <span class="text-[#171319] font-medium">Airy & Crisp</span>
+            </div>
+          </article>
+
+          <article class="editorial-card p-8 gsap-stagger-item">
+            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-medium bg-[#ece4ef] text-[#3f2242]">02 · Heart Note</span>
+            <h3 class="font-serif-editorial text-3xl mt-6 text-[#171319]">Florentine Velvet Iris</h3>
+            <p class="text-sm text-[#655d68] mt-3 leading-relaxed">Powdery orris root steeped alongside smoked black tea creates an intimate suede texture at the center of the scent.</p>
+            <div class="mt-8 pt-5 border-t border-[rgba(23,19,25,0.08)] flex justify-between text-xs text-[#8d8490]">
+              <span>Peak Window</span>
+              <span class="text-[#171319] font-medium">20 min — 4 hrs</span>
+            </div>
+          </article>
+
+          <article class="editorial-card p-8 gsap-stagger-item">
+            <span class="inline-flex px-3 py-1 rounded-full text-[11px] font-medium bg-[#f4ebe1] text-[#8c6440]">03 · Base Note</span>
+            <h3 class="font-serif-editorial text-3xl mt-6 text-[#171319]">Smoked Oud & Driftwood</h3>
+            <p class="text-sm text-[#655d68] mt-3 leading-relaxed">Dry toasted cedarwood, translucent golden amber, and aged agarwood resin hold the skin long into the night.</p>
+            <div class="mt-8 pt-5 border-t border-[rgba(23,19,25,0.08)] flex justify-between text-xs text-[#8d8490]">
+              <span>Dry-down</span>
+              <span class="text-[#171319] font-medium">4 — 12+ hrs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section py-24 md:py-32 px-5 md:px-10 overflow-hidden">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#c7a889] font-medium mb-4">After Dusk Edition</p>
+          <h2 class="font-serif-editorial text-4xl md:text-6xl leading-[1.02] text-[#faf9f6]">
+            Carved in matte plum, <em class="italic text-[#d5bfd9]">warmed by amber light.</em>
+          </h2>
+          <p class="mt-6 text-[15px] text-[#c9c0cc] leading-relaxed max-w-lg">
+            Every flacon is dipped in light-blocking deep aubergine lacquer to shield delicate botanicals from UV drift, crowned with a weighted spherical cap and solid brushed gold collar.
+          </p>
+          <dl class="mt-10 space-y-4 border-t plum-hairline pt-8 text-sm">
+            <div class="flex justify-between border-b plum-hairline pb-3">
+              <dt class="text-[#a89cae]">Vessel Material</dt>
+              <dd class="text-[#faf9f6] font-medium">Heavyweight UV-Shielded Matte Glass</dd>
+            </div>
+            <div class="flex justify-between border-b plum-hairline pb-3">
+              <dt class="text-[#a89cae]">Atomizer</dt>
+              <dd class="text-[#faf9f6] font-medium">Fine-Mist Micro-Diffuser (Gold Collar)</dd>
+            </div>
+            <div class="flex justify-between pb-1">
+              <dt class="text-[#a89cae]">Signature Concentration</dt>
+              <dd class="text-[#faf9f6] font-medium">Eau de Parfum · 24% Fragrance Oil</dd>
+            </div>
+          </dl>
+          <button type="button" data-add-id="bv-nocturne" class="mt-9 inline-flex items-center gap-2 rounded-full bg-[#faf9f6] text-[#171319] px-6 py-3.5 text-sm font-medium hover:bg-[#ece4ef] transition">
+            Add No. 02 Extrait — ₹5,900
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 order-1 lg:order-2 gsap-wipe">
+          <div class="img-frame aspect-[4/5] max-h-[660px] bg-[#1e1220] border border-white/10">
+            <img src="assets/images/bella-viita-dark.webp" alt="Dramatic dark studio photograph of BELLA VIITA matte plum perfume bottle on backlit driftwood" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 md:py-32 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 gsap-fade">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">The Editions</p>
+            <h2 class="font-serif-editorial text-4xl md:text-6xl leading-none">Curated essentials.</h2>
+          </div>
+          <a href="collection.html" class="btn-ghost">View all 6 creations ↗</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 gsap-stagger-group">
+          <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+            <div class="img-frame rounded-none aspect-[4/3]">
+              <img src="assets/images/bella-viita-hero.png" alt="No. 01 Smoked Plum EDP 100ml" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif-editorial text-2xl">No. 01 Smoked Plum</h3>
+                  <span class="text-sm font-medium">₹4,850</span>
+                </div>
+                <p class="text-xs text-[#655d68] mt-1">Eau de Parfum · 100 ml</p>
+              </div>
+              <button type="button" data-add-id="bv-signature-100" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+            </div>
+          </article>
+
+          <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+            <div class="img-frame rounded-none aspect-[4/3]">
+              <img src="assets/images/bella-viita-discovery.png" alt="The Velvet Discovery Set" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif-editorial text-2xl">The Velvet Discovery Set</h3>
+                  <span class="text-sm font-medium">₹1,850</span>
+                </div>
+                <p class="text-xs text-[#655d68] mt-1">3 × 10 ml linen coffret</p>
+              </div>
+              <button type="button" data-add-id="bv-discovery" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+            </div>
+          </article>
+
+          <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+            <div class="img-frame rounded-none aspect-[4/3]">
+              <img src="assets/images/bella-viita-ingredients.png" alt="Bergamot Resin Perfume Oil" loading="lazy" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif-editorial text-2xl">Bergamot Resin Oil</h3>
+                  <span class="text-sm font-medium">₹2,150</span>
+                </div>
+                <p class="text-xs text-[#655d68] mt-1">Concentrated pulse oil · 15 ml</p>
+              </div>
+              <button type="button" data-add-id="bv-amber-oil" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 px-5 md:px-10 bg-[#f2efe9]/60 border-t border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-14 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Our Process</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl leading-tight">Four unhurried chapters from root to flacon.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 gsap-stagger-group">
+          <div class="p-6 rounded-3xl bg-white/80 border border-[rgba(23,19,25,0.07)] gsap-stagger-item">
+            <span class="font-serif-editorial text-3xl text-[#b38a62]">01</span>
+            <h3 class="text-base font-semibold mt-4">Seasonal Harvest</h3>
+            <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Iris rhizomes are air-cured and bergamot rinds cold-pressed at peak aromatic clarity.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-white/80 border border-[rgba(23,19,25,0.07)] gsap-stagger-item">
+            <span class="font-serif-editorial text-3xl text-[#b38a62]">02</span>
+            <h3 class="text-base font-semibold mt-4">Cold Maceration</h3>
+            <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Concentrates rest undisturbed for 42 days so citrus edges soften into smoked wood.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-white/80 border border-[rgba(23,19,25,0.07)] gsap-stagger-item">
+            <span class="font-serif-editorial text-3xl text-[#b38a62]">03</span>
+            <h3 class="text-base font-semibold mt-4">Slow Filtration</h3>
+            <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Chilled cellulose filtration removes sediment while protecting natural amber tone.</p>
+          </div>
+          <div class="p-6 rounded-3xl bg-white/80 border border-[rgba(23,19,25,0.07)] gsap-stagger-item">
+            <span class="font-serif-editorial text-3xl text-[#b38a62]">04</span>
+            <h3 class="text-base font-semibold mt-4">Hand Bottling</h3>
+            <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Sealed under a matte spherical cap and brushed brass collar inside linen coffrets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 px-5 md:px-10">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Questions</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl">Before you wear it.</h2>
+        </div>
+
+        <div class="divide-y divide-[rgba(23,19,25,0.1)] border-y border-[rgba(23,19,25,0.1)] gsap-fade">
+          <div class="accordion-item is-open">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4" aria-expanded="true">
+              <span class="text-[16px] font-medium text-[#171319]">How long does No. 01 Smoked Plum last on skin?</span>
+              <span class="accordion-icon text-xl text-[#3f2242] shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner pb-6 text-sm text-[#655d68] leading-relaxed">
+                With a 24% Eau de Parfum oil concentration, expect bright opening projection for the first two hours and a warm, intimate skin trail lasting 10 to 12 hours (even longer on wool or linen).
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-[16px] font-medium text-[#171319]">Is the composition unisex?</span>
+              <span class="accordion-icon text-xl text-[#3f2242] shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner pb-6 text-sm text-[#655d68] leading-relaxed">
+                Yes. BELLA VIITA° balances crisp bergamot, powdery iris, and dry smoked driftwood with zero gendered sweetness—crafted for individual skin chemistry.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-[16px] font-medium text-[#171319]">Can I try it before ordering a full 100 ml bottle?</span>
+              <span class="accordion-icon text-xl text-[#3f2242] shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner pb-6 text-sm text-[#655d68] leading-relaxed">
+                Start with The Velvet Discovery Set (3 × 10 ml), which lets you wear all three compositions across different weather and evenings before committing to a full flacon.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4" aria-expanded="false">
+              <span class="text-[16px] font-medium text-[#171319]">How should I store my matte plum vessel?</span>
+              <span class="accordion-icon text-xl text-[#3f2242] shrink-0">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner pb-6 text-sm text-[#655d68] leading-relaxed">
+                Our matte lacquered glass naturally filters harsh light. Simply keep it upright at cool room temperature away from direct bathroom steam for maximum longevity.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-10 pb-24">
+      <div class="max-w-7xl mx-auto rounded-[36px] bg-[#ece4ef]/75 border border-[#3f2242]/10 p-10 md:p-20 text-center gsap-fade">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-[#3f2242] font-medium mb-4">Private Dispatch</p>
+        <h2 class="font-serif-editorial text-4xl md:text-6xl leading-[0.98] text-[#171319] max-w-2xl mx-auto">
+          Find your signature <em class="italic text-[#3f2242]">calm.</em>
+        </h2>
+        <p class="text-sm md:text-[15px] text-[#554b58] mt-5 max-w-lg mx-auto">
+          Receive early access to seasonal micro-batches and notes from the perfumery table.
+        </p>
+        <form data-demo-form data-success-msg="Welcome — you are on the BELLA VIITA° private dispatch list." class="mt-8 max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+          <input type="email" required placeholder="you@domain.com" class="flex-1 rounded-full bg-white border border-[rgba(23,19,25,0.12)] px-5 py-3.5 text-sm focus:outline-none focus:border-[#3f2242]" />
+          <button type="submit" class="btn-obsidian !px-7 !py-3.5 shrink-0">Join list</button>
+          <p data-form-status class="hidden w-full text-xs text-[#3f2242] mt-2"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[rgba(23,19,25,0.08)] py-16 px-5 md:px-10 bg-[#f6f4ef]">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <a href="index.html" class="text-xl font-semibold tracking-tight">BELLA VIITA<span class="text-[#3f2242]">°</span></a>
+        <p class="text-sm text-[#655d68] mt-3 max-w-sm leading-relaxed">
+          Editorial haute parfumerie crafted around smoked plum, velvet iris, and aged driftwood. Small-batch formulations built for quiet confidence.
+        </p>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8d8490] font-medium mb-4">Explore</p>
+        <ul class="space-y-2.5 text-sm text-[#4f4752]">
+          <li><a href="index.html" class="hover:text-[#3f2242]">Overview</a></li>
+          <li><a href="collection.html" class="hover:text-[#3f2242]">Collection</a></li>
+          <li><a href="notes.html" class="hover:text-[#3f2242]">Olfactory Notes</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-2">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8d8490] font-medium mb-4">House</p>
+        <ul class="space-y-2.5 text-sm text-[#4f4752]">
+          <li><a href="craft.html" class="hover:text-[#3f2242]">Atelier & Craft</a></li>
+          <li><a href="journal.html" class="hover:text-[#3f2242]">The Journal</a></li>
+          <li><a href="contact.html" class="hover:text-[#3f2242]">Boutique & Concierge</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3">
+        <p class="text-xs uppercase tracking-[0.18em] text-[#8d8490] font-medium mb-4">Concierge</p>
+        <p class="text-sm text-[#4f4752]">concierge@bellaviita.example</p>
+        <p class="text-xs text-[#8d8490] mt-2">Mon – Sat · 10:00 AM – 7:00 PM IST</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-[rgba(23,19,25,0.08)] flex flex-col sm:flex-row justify-between gap-3 text-xs text-[#8d8490]">
+      <span>© 2026 BELLA VIITA°. Concept showcase.</span>
+      <span>Mumbai · Small-Batch Fragrance House</span>
+    </div>
+  </footer>
+
+  <div id="bag-backdrop" class="drawer-backdrop"></div>
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[rgba(23,19,25,0.08)]">
+      <div>
+        <h2 class="font-serif-editorial text-2xl">Your Bag</h2>
+        <p class="text-xs text-[#655d68]"><span data-bag-count>0</span> item(s) selected</p>
+      </div>
+      <button type="button" data-bag-close class="btn-ghost !p-2.5" aria-label="Close bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto px-6"></div>
+    <div class="p-6 border-t border-[rgba(23,19,25,0.08)] bg-white/70">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-[#655d68]">Subtotal</span>
+        <span id="bag-subtotal" class="font-semibold text-base">₹0</span>
+      </div>
+      <button type="button" data-checkout-btn class="btn-obsidian w-full py-3.5">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <div id="film-modal" class="modal-backdrop flex items-center justify-center p-5">
+    <div class="relative w-full max-w-2xl rounded-[32px] overflow-hidden bg-[#171319] text-[#faf9f6] border border-white/10 shadow-2xl">
+      <button type="button" data-modal-close class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-sm" aria-label="Close film preview">✕</button>
+      <div class="relative aspect-video">
+        <img src="assets/images/bella-viita-dark.webp" alt="BELLA VIITA campaign film still" class="w-full h-full object-cover opacity-80" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#171319] via-transparent to-transparent flex flex-col justify-end p-8">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#d5bfd9]">Campaign Film Preview</p>
+          <h3 class="font-serif-editorial text-3xl md:text-4xl mt-1">Study in Plum &amp; Driftwood</h3>
+          <p class="text-xs text-[#c9c0cc] mt-2">Replace this preview block with your hosted MP4 or YouTube reel embed when launching.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

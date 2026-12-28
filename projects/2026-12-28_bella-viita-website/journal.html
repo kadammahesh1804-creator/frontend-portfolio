@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Journal — BELLA VIITA°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grain">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header py-4 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-[#655d68] bg-white/70 border border-[rgba(23,19,25,0.1)] hover:text-[#171319] hover:bg-white transition" aria-label="Back to Portfolio Gallery">
+          <span aria-hidden="true">←</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="index.html" class="text-[17px] font-semibold tracking-tight text-[#171319] flex items-center gap-0.5 shrink-0">
+          BELLA VIITA<span class="text-[#3f2242]">°</span>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-full nav-pill-group" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="collection.html" class="nav-link">Collection</a>
+        <a href="notes.html" class="nav-link">Notes</a>
+        <a href="craft.html" class="nav-link">Craft</a>
+        <a href="journal.html" class="nav-link is-active">Journal</a>
+        <a href="contact.html" class="nav-link">Boutique</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-bag-open class="btn-obsidian magnetic-btn text-xs md:text-[13px] !py-2.5 !px-4 md:!px-5">
+          <span>Bag</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white/15 text-[11px]" data-bag-count>0</span>
+        </button>
+        <button type="button" data-menu-open class="lg:hidden btn-ghost !p-2.5 !rounded-full" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <div>
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-lg font-semibold">BELLA VIITA°</span>
+        <button type="button" data-menu-close class="btn-ghost !p-2.5" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-3">
+        <a href="../../index.html" class="text-xs uppercase tracking-[0.2em] text-[#655d68] hover:text-[#171319] mb-2 inline-flex items-center gap-1.5">← Back to Portfolio</a>
+        <a href="index.html" class="font-serif-editorial text-4xl">Overview</a>
+        <a href="collection.html" class="font-serif-editorial text-4xl">Collection</a>
+        <a href="notes.html" class="font-serif-editorial text-4xl">Notes</a>
+        <a href="craft.html" class="font-serif-editorial text-4xl">Craft</a>
+        <a href="journal.html" class="font-serif-editorial text-4xl italic text-[#3f2242]">Journal</a>
+        <a href="contact.html" class="font-serif-editorial text-4xl">Boutique</a>
+      </nav>
+    </div>
+    <button type="button" data-bag-open class="btn-obsidian w-full py-4">Open Bag (<span data-bag-count>0</span>)</button>
+  </div>
+
+  <main>
+    <section class="pt-32 md:pt-40 pb-14 px-5 md:px-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="gsap-hero text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-4">Essays &amp; Field Notes</p>
+        <h1 class="font-serif-editorial text-[clamp(3.2rem,7vw,5.6rem)] leading-[0.95]">
+          <span class="reveal-mask"><span class="hero-mask-line">The Journal</span></span>
+          <span class="reveal-mask"><em class="hero-mask-line italic text-[#3f2242]">of quiet scent.</em></span>
+        </h1>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-10 pb-20">
+      <div class="max-w-7xl mx-auto editorial-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 gsap-fade">
+        <div class="lg:col-span-6 img-frame rounded-none aspect-[4/3] lg:aspect-auto bg-[#1e1220]">
+          <img src="assets/images/bella-viita-dark.webp" alt="BELLA VIITA plum flacon resting on driftwood" />
+        </div>
+        <div class="lg:col-span-6 p-8 md:p-14 flex flex-col justify-center">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-[#b38a62] font-semibold">Featured Essay · 4 min read</p>
+          <h2 class="font-serif-editorial text-3xl md:text-5xl mt-3 leading-tight">Why we age our plum accord beside toasted driftwood.</h2>
+          <p class="text-sm md:text-[15px] text-[#655d68] mt-4 leading-relaxed">
+            Slowing down maceration is the simplest rebellion against flat synthetic fragrance. Inside our six-week cellar schedule.
+          </p>
+          <button type="button" data-article-id="art-driftwood" class="btn-obsidian mt-8 self-start">Read full essay →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 px-5 md:px-10 bg-[#f2efe9]/60 border-y border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-7 gsap-stagger-group">
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-hand.png" alt="Hand holding bottle in afternoon light" loading="lazy" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#3f2242] font-medium">Philosophy · 5 min</p>
+              <h3 class="font-serif-editorial text-2xl mt-2">The case for a one-bottle wardrobe</h3>
+              <p class="text-xs text-[#655d68] mt-2">How wearing a single evolving accord builds deeper personal memory than chasing launches.</p>
+            </div>
+            <button type="button" data-article-id="art-minimal-scent" class="text-left text-xs font-semibold text-[#3f2242] mt-6 hover:underline underline-offset-4">Open essay →</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-ingredients.png" alt="Travertine flat lay of fragrance botanicals" loading="lazy" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#8c6440] font-medium">Ingredients · 3 min</p>
+              <h3 class="font-serif-editorial text-2xl mt-2">Tracing bergamot &amp; iris rhizomes</h3>
+              <p class="text-xs text-[#655d68] mt-2">Harvest windows, cold pressing, and why natural variance keeps each lot alive.</p>
+            </div>
+            <button type="button" data-article-id="art-raw-botanicals" class="text-left text-xs font-semibold text-[#3f2242] mt-6 hover:underline underline-offset-4">Open essay →</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-discovery.png" alt="Velvet discovery set box" loading="lazy" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-[#35563c] font-medium">Craft · 4 min</p>
+              <h3 class="font-serif-editorial text-2xl mt-2">Packing glass for slow travel</h3>
+              <p class="text-xs text-[#655d68] mt-2">Designing linen velvet coffrets that double as permanent bedside trays.</p>
+            </div>
+            <button type="button" data-article-id="art-driftwood" class="text-left text-xs font-semibold text-[#3f2242] mt-6 hover:underline underline-offset-4">Open essay →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="py-24 px-5 md:px-10 text-center">
+      <div class="max-w-3xl mx-auto gsap-fade">
+        <p class="font-serif-editorial italic text-3xl md:text-5xl leading-tight text-[#171319]">
+          “Fragrance should enter the room half a second after you—never announce you from down the hall.”
+        </p>
+        <p class="text-xs uppercase tracking-[0.22em] text-[#8d8490] mt-6">BELLA VIITA° Studio Notebook</p>
+      </div>
+    </section>
+
+    <section class="pb-24 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="font-serif-editorial text-3xl md:text-4xl mb-8 gsap-fade">Visual Archive</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 gsap-stagger-group">
+          <div class="img-frame aspect-square gsap-stagger-item"><img src="assets/images/bella-viita-hero.png" alt="Studio archive still 1" loading="lazy" /></div>
+          <div class="img-frame aspect-square gsap-stagger-item"><img src="assets/images/bella-viita-hand.png" alt="Studio archive still 2" loading="lazy" /></div>
+          <div class="img-frame aspect-square gsap-stagger-item"><img src="assets/images/bella-viita-ingredients.png" alt="Studio archive still 3" loading="lazy" /></div>
+          <div class="img-frame aspect-square gsap-stagger-item"><img src="assets/images/bella-viita-atelier.png" alt="Studio archive still 4" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="py-16 px-5 md:px-10 border-t border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 gsap-fade">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-2">Index</p>
+            <h2 class="font-serif-editorial text-4xl">Browse by topic.</h2>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 gsap-stagger-group">
+          <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#3f2242] font-semibold">Craft &amp; Material</p>
+            <p class="text-sm text-[#655d68] mt-2">Glass finishes, maceration vessels, and slow packaging choices.</p>
+          </div>
+          <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#b38a62] font-semibold">Botanicals</p>
+            <p class="text-sm text-[#655d68] mt-2">Field notes on bergamot harvests, iris curing, and aged resins.</p>
+          </div>
+          <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <p class="text-xs uppercase tracking-[0.18em] text-[#35563c] font-semibold">Rituals</p>
+            <p class="text-sm text-[#655d68] mt-2">Layering guidance across weather, linen fabrics, and evenings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-10 pb-24">
+      <div class="max-w-4xl mx-auto rounded-[32px] bg-[#ece4ef]/75 border border-[#3f2242]/10 p-10 md:p-14 text-center gsap-fade">
+        <h2 class="font-serif-editorial text-3xl md:text-5xl">Subscribe to seasonal letters.</h2>
+        <p class="text-sm text-[#554b58] mt-3">Quarterly essays on botanical sourcing and new micro-batches.</p>
+        <form data-demo-form data-success-msg="Thank you — you will receive the next seasonal letter." class="mt-7 max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+          <input type="email" required placeholder="you@domain.com" class="flex-1 rounded-full bg-white border border-[rgba(23,19,25,0.12)] px-5 py-3 text-sm focus:outline-none focus:border-[#3f2242]" />
+          <button type="submit" class="btn-obsidian !px-6 !py-3 shrink-0">Subscribe</button>
+          <p data-form-status class="hidden w-full text-xs text-[#3f2242] mt-2"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[rgba(23,19,25,0.08)] py-14 px-5 md:px-10 bg-[#f6f4ef]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6 text-sm text-[#655d68]">
+      <div>
+        <span class="font-semibold text-[#171319]">BELLA VIITA°</span>
+        <p class="text-xs mt-1">© 2026 Concept showcase.</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-xs">
+        <a href="index.html" class="hover:text-[#3f2242]">Overview</a>
+        <a href="collection.html" class="hover:text-[#3f2242]">Collection</a>
+        <a href="notes.html" class="hover:text-[#3f2242]">Notes</a>
+        <a href="craft.html" class="hover:text-[#3f2242]">Craft</a>
+        <a href="journal.html" class="hover:text-[#3f2242]">Journal</a>
+        <a href="contact.html" class="hover:text-[#3f2242]">Boutique</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="article-modal" class="modal-backdrop flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-[32px] bg-[#faf9f6] border border-[rgba(23,19,25,0.1)] shadow-2xl">
+      <button type="button" data-modal-close class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-[rgba(23,19,25,0.1)] flex items-center justify-center text-sm" aria-label="Close essay">✕</button>
+      <div class="aspect-[16/9] bg-[#f2efe9] overflow-hidden">
+        <img id="article-modal-img" src="assets/images/bella-viita-dark.webp" alt="Article cover" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-8 md:p-10">
+        <p id="article-modal-category" class="text-[11px] uppercase tracking-[0.2em] text-[#b38a62] font-semibold"></p>
+        <h3 id="article-modal-title" class="font-serif-editorial text-3xl md:text-4xl mt-2 leading-tight"></h3>
+        <div id="article-modal-body" class="mt-6 space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bag-backdrop" class="drawer-backdrop"></div>
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[rgba(23,19,25,0.08)]">
+      <div>
+        <h2 class="font-serif-editorial text-2xl">Your Bag</h2>
+        <p class="text-xs text-[#655d68]"><span data-bag-count>0</span> item(s) selected</p>
+      </div>
+      <button type="button" data-bag-close class="btn-ghost !p-2.5" aria-label="Close bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto px-6"></div>
+    <div class="p-6 border-t border-[rgba(23,19,25,0.08)] bg-white/70">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-[#655d68]">Subtotal</span>
+        <span id="bag-subtotal" class="font-semibold text-base">₹0</span>
+      </div>
+      <button type="button" data-checkout-btn class="btn-obsidian w-full py-3.5">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

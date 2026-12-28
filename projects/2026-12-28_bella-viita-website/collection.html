@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — BELLA VIITA°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grain">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header py-4 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-[#655d68] bg-white/70 border border-[rgba(23,19,25,0.1)] hover:text-[#171319] hover:bg-white transition" aria-label="Back to Portfolio Gallery">
+          <span aria-hidden="true">←</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="index.html" class="text-[17px] font-semibold tracking-tight text-[#171319] flex items-center gap-0.5 shrink-0">
+          BELLA VIITA<span class="text-[#3f2242]">°</span>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-full nav-pill-group" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="collection.html" class="nav-link is-active">Collection</a>
+        <a href="notes.html" class="nav-link">Notes</a>
+        <a href="craft.html" class="nav-link">Craft</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="contact.html" class="nav-link">Boutique</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-bag-open class="btn-obsidian magnetic-btn text-xs md:text-[13px] !py-2.5 !px-4 md:!px-5">
+          <span>Bag</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white/15 text-[11px]" data-bag-count>0</span>
+        </button>
+        <button type="button" data-menu-open class="lg:hidden btn-ghost !p-2.5 !rounded-full" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <div>
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-lg font-semibold">BELLA VIITA°</span>
+        <button type="button" data-menu-close class="btn-ghost !p-2.5" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-3">
+        <a href="../../index.html" class="text-xs uppercase tracking-[0.2em] text-[#655d68] hover:text-[#171319] mb-2 inline-flex items-center gap-1.5">← Back to Portfolio</a>
+        <a href="index.html" class="font-serif-editorial text-4xl">Overview</a>
+        <a href="collection.html" class="font-serif-editorial text-4xl italic text-[#3f2242]">Collection</a>
+        <a href="notes.html" class="font-serif-editorial text-4xl">Notes</a>
+        <a href="craft.html" class="font-serif-editorial text-4xl">Craft</a>
+        <a href="journal.html" class="font-serif-editorial text-4xl">Journal</a>
+        <a href="contact.html" class="font-serif-editorial text-4xl">Boutique</a>
+      </nav>
+    </div>
+    <button type="button" data-bag-open class="btn-obsidian w-full py-4">Open Bag (<span data-bag-count>0</span>)</button>
+  </div>
+
+  <main>
+    <section class="pt-32 md:pt-40 pb-12 px-5 md:px-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="gsap-hero text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-4">The Permanent Wardrobe</p>
+        <h1 class="font-serif-editorial text-[clamp(3.2rem,7vw,5.6rem)] leading-[0.95]">
+          <span class="reveal-mask"><span class="hero-mask-line">Six calm objects</span></span>
+          <span class="reveal-mask"><em class="hero-mask-line italic text-[#3f2242]">built to stay.</em></span>
+        </h1>
+        <p class="gsap-hero mt-5 text-[15px] text-[#655d68] max-w-lg mx-auto">
+          From our flagship matte plum Eau de Parfum to travel coffrets and interior linen mists.
+        </p>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-10 pb-8">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2.5 gsap-hero">
+        <button type="button" class="filter-btn is-active" data-filter="all">All Editions (6)</button>
+        <button type="button" class="filter-btn" data-filter="signature">Signature Scents</button>
+        <button type="button" class="filter-btn" data-filter="discovery">Discovery & Oils</button>
+        <button type="button" class="filter-btn" data-filter="home">Home & Rituals</button>
+      </div>
+    </section>
+
+    <section class="py-8 pb-24 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 gsap-stagger-group">
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="signature">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-hero.png" alt="No. 01 Smoked Plum EDP 100ml" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#ece4ef] text-[#3f2242] mb-3">Signature · 100 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">No. 01 Smoked Plum</h2>
+                <span class="text-sm font-semibold">₹4,850</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Bergamot, Florentine iris, aged driftwood & warm amber.</p>
+            </div>
+            <button type="button" data-add-id="bv-signature-100" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="signature">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-hand.png" alt="No. 01 Smoked Plum EDP 50ml" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#ece4ef] text-[#3f2242] mb-3">Signature · 50 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">No. 01 Smoked Plum</h2>
+                <span class="text-sm font-semibold">₹3,150</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Travel-ready matte plum flacon with micro-diffuser collar.</p>
+            </div>
+            <button type="button" data-add-id="bv-signature-50" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="signature">
+          <div class="img-frame rounded-none aspect-[4/3] bg-[#1e1220]">
+            <img src="assets/images/bella-viita-dark.webp" alt="No. 02 Oud Driftwood Extrait" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#f4ebe1] text-[#8c6440] mb-3">Extrait · 75 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">No. 02 Oud Driftwood</h2>
+                <span class="text-sm font-semibold">₹5,900</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Deeper nocturnal concentration for evening wear.</p>
+            </div>
+            <button type="button" data-add-id="bv-nocturne" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="discovery">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-discovery.png" alt="The Velvet Discovery Set" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#e8efe6] text-[#35563c] mb-3">Discovery · 3 × 10 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">The Velvet Discovery Set</h2>
+                <span class="text-sm font-semibold">₹1,850</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Plum velvet linen box featuring three miniature vials.</p>
+            </div>
+            <button type="button" data-add-id="bv-discovery" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="discovery">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-ingredients.png" alt="Bergamot Resin Perfume Oil" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#f4ebe1] text-[#8c6440] mb-3">Botanical Oil · 15 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">Bergamot Resin Oil</h2>
+                <span class="text-sm font-semibold">₹2,150</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Alcohol-free pulse oil crafted for layering beneath EDP.</p>
+            </div>
+            <button type="button" data-add-id="bv-amber-oil" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+
+        <article class="editorial-card overflow-hidden flex flex-col gsap-stagger-item" data-category="home">
+          <div class="img-frame rounded-none aspect-[4/3]">
+            <img src="assets/images/bella-viita-atelier.png" alt="Linen and Iris Interior Mist" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-medium bg-[#ece4ef] text-[#3f2242] mb-3">Home · 150 ml</span>
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-serif-editorial text-2xl">Linen &amp; Iris Mist</h2>
+                <span class="text-sm font-semibold">₹2,400</span>
+              </div>
+              <p class="text-xs text-[#655d68] mt-2">Gentle botanical mist for curtains, bedding, and studios.</p>
+            </div>
+            <button type="button" data-add-id="bv-atelier-mist" class="btn-obsidian w-full mt-6 text-xs">Add to bag</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="py-20 md:py-28 px-5 md:px-10 bg-[#f2efe9]/70 border-y border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 gsap-wipe">
+          <div class="img-frame aspect-[4/3]">
+            <img src="assets/images/bella-viita-discovery.png" alt="Open cream linen discovery set with deep plum velvet lining" loading="lazy" />
+          </div>
+        </div>
+        <div class="lg:col-span-6 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Start Quietly</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl leading-tight">Experience all three compositions at home.</h2>
+          <p class="mt-4 text-sm md:text-[15px] text-[#655d68] leading-relaxed">
+            Perfume unfolds differently in humid mornings and cool air-conditioned evenings. The Velvet Discovery Set arrives in a keepsake linen case lined in deep plum velvet with three 10 ml matte glass atomizers.
+          </p>
+          <button type="button" data-add-id="bv-discovery" class="btn-obsidian mt-8">Add Discovery Set — ₹1,850</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 px-5 md:px-10">
+      <div class="max-w-5xl mx-auto gsap-fade">
+        <div class="text-center mb-12">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Format Guide</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl">Choose your concentration.</h2>
+        </div>
+        <div class="overflow-x-auto rounded-3xl border border-[rgba(23,19,25,0.09)] bg-white">
+          <table class="w-full text-left text-sm min-w-[560px]">
+            <thead class="bg-[#f7f5f0] text-xs uppercase tracking-wider text-[#655d68]">
+              <tr>
+                <th class="p-5 font-medium">Edition</th>
+                <th class="p-5 font-medium">Volume</th>
+                <th class="p-5 font-medium">Oil Level</th>
+                <th class="p-5 font-medium">Longevity</th>
+                <th class="p-5 font-medium">Price</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[rgba(23,19,25,0.07)]">
+              <tr>
+                <td class="p-5 font-medium">Discovery Coffret</td>
+                <td class="p-5 text-[#655d68]">3 × 10 ml</td>
+                <td class="p-5 text-[#655d68]">20–24%</td>
+                <td class="p-5 text-[#655d68]">8–12 hrs</td>
+                <td class="p-5 font-medium">₹1,850</td>
+              </tr>
+              <tr>
+                <td class="p-5 font-medium">No. 01 Travel</td>
+                <td class="p-5 text-[#655d68]">50 ml</td>
+                <td class="p-5 text-[#655d68]">24% EDP</td>
+                <td class="p-5 text-[#655d68]">10–12 hrs</td>
+                <td class="p-5 font-medium">₹3,150</td>
+              </tr>
+              <tr>
+                <td class="p-5 font-medium">No. 01 Classic</td>
+                <td class="p-5 text-[#655d68]">100 ml</td>
+                <td class="p-5 text-[#655d68]">24% EDP</td>
+                <td class="p-5 text-[#655d68]">10–12 hrs</td>
+                <td class="p-5 font-medium">₹4,850</td>
+              </tr>
+              <tr>
+                <td class="p-5 font-medium">No. 02 Extrait</td>
+                <td class="p-5 text-[#655d68]">75 ml</td>
+                <td class="p-5 text-[#655d68]">30% Extrait</td>
+                <td class="p-5 text-[#655d68]">14+ hrs</td>
+                <td class="p-5 font-medium">₹5,900</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-5 md:px-10 bg-[#faf9f6] border-t border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 gsap-stagger-group">
+        <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+          <p class="font-serif-editorial text-2xl">Plastic-Free Coffrets</p>
+          <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Unbleached textured linen paperboard designed to be reused on desks or dressing tables.</p>
+        </div>
+        <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+          <p class="font-serif-editorial text-2xl">Protective UV Glass</p>
+          <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Opaque matte plum lacquer preserves fragile top citrus notes against sunlight degradation.</p>
+        </div>
+        <div class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+          <p class="font-serif-editorial text-2xl">Personal Gifting Notes</p>
+          <p class="text-sm text-[#655d68] mt-2 leading-relaxed">Complimentary hand-stamped cotton card included on every studio dispatch request.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section py-20 px-5 md:px-10 text-center">
+      <div class="max-w-2xl mx-auto gsap-fade">
+        <h2 class="font-serif-editorial text-4xl md:text-5xl">Unsure which edition fits you?</h2>
+        <p class="text-sm text-[#c9c0cc] mt-4">Explore the interactive dry-down timeline on our Olfactory Notes page.</p>
+        <a href="notes.html" class="mt-8 inline-flex items-center gap-2 rounded-full bg-[#faf9f6] text-[#171319] px-7 py-3.5 text-sm font-medium hover:bg-[#ece4ef] transition">Explore Olfactory Notes →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[rgba(23,19,25,0.08)] py-14 px-5 md:px-10 bg-[#f6f4ef]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6 text-sm text-[#655d68]">
+      <div>
+        <span class="font-semibold text-[#171319]">BELLA VIITA°</span>
+        <p class="text-xs mt-1">© 2026 Concept showcase.</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-xs">
+        <a href="index.html" class="hover:text-[#3f2242]">Overview</a>
+        <a href="collection.html" class="hover:text-[#3f2242]">Collection</a>
+        <a href="notes.html" class="hover:text-[#3f2242]">Notes</a>
+        <a href="craft.html" class="hover:text-[#3f2242]">Craft</a>
+        <a href="journal.html" class="hover:text-[#3f2242]">Journal</a>
+        <a href="contact.html" class="hover:text-[#3f2242]">Boutique</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="bag-backdrop" class="drawer-backdrop"></div>
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[rgba(23,19,25,0.08)]">
+      <div>
+        <h2 class="font-serif-editorial text-2xl">Your Bag</h2>
+        <p class="text-xs text-[#655d68]"><span data-bag-count>0</span> item(s) selected</p>
+      </div>
+      <button type="button" data-bag-close class="btn-ghost !p-2.5" aria-label="Close bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto px-6"></div>
+    <div class="p-6 border-t border-[rgba(23,19,25,0.08)] bg-white/70">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-[#655d68]">Subtotal</span>
+        <span id="bag-subtotal" class="font-semibold text-base">₹0</span>
+      </div>
+      <button type="button" data-checkout-btn class="btn-obsidian w-full py-3.5">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olfactory Notes — BELLA VIITA°</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-grain">
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header py-4 px-5 md:px-10">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../../index.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-[#655d68] bg-white/70 border border-[rgba(23,19,25,0.1)] hover:text-[#171319] hover:bg-white transition" aria-label="Back to Portfolio Gallery">
+          <span aria-hidden="true">←</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="index.html" class="text-[17px] font-semibold tracking-tight text-[#171319] flex items-center gap-0.5 shrink-0">
+          BELLA VIITA<span class="text-[#3f2242]">°</span>
+        </a>
+      </div>
+      <nav class="hidden lg:flex items-center gap-1 p-1.5 rounded-full nav-pill-group" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Overview</a>
+        <a href="collection.html" class="nav-link">Collection</a>
+        <a href="notes.html" class="nav-link is-active">Notes</a>
+        <a href="craft.html" class="nav-link">Craft</a>
+        <a href="journal.html" class="nav-link">Journal</a>
+        <a href="contact.html" class="nav-link">Boutique</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button type="button" data-bag-open class="btn-obsidian magnetic-btn text-xs md:text-[13px] !py-2.5 !px-4 md:!px-5">
+          <span>Bag</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white/15 text-[11px]" data-bag-count>0</span>
+        </button>
+        <button type="button" data-menu-open class="lg:hidden btn-ghost !p-2.5 !rounded-full" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
+    <div>
+      <div class="flex items-center justify-between mb-10">
+        <span class="text-lg font-semibold">BELLA VIITA°</span>
+        <button type="button" data-menu-close class="btn-ghost !p-2.5" aria-label="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-3">
+        <a href="../../index.html" class="text-xs uppercase tracking-[0.2em] text-[#655d68] hover:text-[#171319] mb-2 inline-flex items-center gap-1.5">← Back to Portfolio</a>
+        <a href="index.html" class="font-serif-editorial text-4xl">Overview</a>
+        <a href="collection.html" class="font-serif-editorial text-4xl">Collection</a>
+        <a href="notes.html" class="font-serif-editorial text-4xl italic text-[#3f2242]">Notes</a>
+        <a href="craft.html" class="font-serif-editorial text-4xl">Craft</a>
+        <a href="journal.html" class="font-serif-editorial text-4xl">Journal</a>
+        <a href="contact.html" class="font-serif-editorial text-4xl">Boutique</a>
+      </nav>
+    </div>
+    <button type="button" data-bag-open class="btn-obsidian w-full py-4">Open Bag (<span data-bag-count>0</span>)</button>
+  </div>
+
+  <main>
+    <section class="pt-32 md:pt-40 pb-14 px-5 md:px-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <p class="gsap-hero text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-4">Olfactory Architecture</p>
+        <h1 class="font-serif-editorial text-[clamp(3.2rem,7vw,5.6rem)] leading-[0.95]">
+          <span class="reveal-mask"><span class="hero-mask-line">Raw botanicals,</span></span>
+          <span class="reveal-mask"><em class="hero-mask-line italic text-[#3f2242]">in quiet harmony.</em></span>
+        </h1>
+        <p class="gsap-hero mt-5 text-[15px] text-[#655d68] max-w-xl mx-auto">
+          Trace every hour of BELLA VIITA° — from sparkling green bergamot peel to deep smoked agarwood resting on warm skin.
+        </p>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-10 pb-20">
+      <div class="max-w-5xl mx-auto editorial-card p-8 md:p-12 gsap-fade">
+        <div class="flex flex-wrap gap-2.5 mb-8">
+          <button type="button" class="filter-btn is-active" data-layer-tab="top">Top Movement</button>
+          <button type="button" class="filter-btn" data-layer-tab="heart">Heart Movement</button>
+          <button type="button" class="filter-btn" data-layer-tab="base">Base Dry-Down</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-8">
+            <p id="layer-time" class="text-[11px] uppercase tracking-[0.2em] text-[#b38a62] font-semibold">0 — 20 minutes</p>
+            <h2 id="layer-title" class="font-serif-editorial text-3xl md:text-4xl mt-2">First Impression · Crisp Bergamot &amp; Plum Skin</h2>
+            <p id="layer-desc" class="text-sm md:text-[15px] text-[#655d68] mt-3 leading-relaxed">
+              Volatile citrus oils and dark orchard peel spark immediately upon contact, establishing brightness without sharp acidity.
+            </p>
+            <div id="layer-notes" class="flex flex-wrap gap-2 mt-6">
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#ece4ef] text-[#3f2242]">Calabrian Bergamot</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#ece4ef] text-[#3f2242]">Crushed Plum Skin</span>
+              <span class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#ece4ef] text-[#3f2242]">Pink Peppercorn</span>
+            </div>
+          </div>
+          <div class="md:col-span-4 bg-[#f7f5f0] p-6 rounded-2xl border border-[rgba(23,19,25,0.06)]">
+            <p class="text-xs font-medium text-[#655d68] mb-3">Evolution Depth</p>
+            <div class="h-2.5 w-full rounded-full bg-[rgba(23,19,25,0.08)] overflow-hidden">
+              <div id="layer-bar" class="note-bar-fill h-full rounded-full bg-gradient-to-r from-[#3f2242] to-[#b38a62]" style="width:34%"></div>
+            </div>
+            <p class="text-[11px] text-[#8d8490] mt-3">Click tabs above to inspect how the scent transitions across the day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 md:py-20 px-5 md:px-10">
+      <div class="max-w-7xl mx-auto gsap-wipe">
+        <div class="img-frame aspect-[16/9] max-h-[580px]">
+          <img src="assets/images/bella-viita-ingredients.png" alt="Flat-lay of smoked oud wood, dried velvet iris petals, bergamot zest, amber resin, and brass pipette on travertine" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-5 md:px-10 bg-[#f2efe9]/65 border-y border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-xl mb-12 gsap-fade">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Ingredient Ledger</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl">Six core materials.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 gsap-stagger-group">
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#35563c] font-semibold">Citrus · Top</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Calabrian Bergamot</h3>
+            <p class="text-sm text-[#655d68] mt-2">Cold-pressed rind lending crisp sunlit clarity without piercing sharpness.</p>
+          </article>
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#3f2242] font-semibold">Floral · Heart</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Florentine Iris</h3>
+            <p class="text-sm text-[#655d68] mt-2">Powdery violet root that bridges bright fruit into dry woods seamlessly.</p>
+          </article>
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#8c6440] font-semibold">Wood · Base</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Smoked Oud</h3>
+            <p class="text-sm text-[#655d68] mt-2">Clean resinous agarwood softened through chilled maceration.</p>
+          </article>
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#8c6440] font-semibold">Resin · Base</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Golden Amber</h3>
+            <p class="text-sm text-[#655d68] mt-2">Translucent warm labdanum and benzoin tears providing plush longevity.</p>
+          </article>
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#3f2242] font-semibold">Leaf · Heart</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Black Oolong Tea</h3>
+            <p class="text-sm text-[#655d68] mt-2">Smoked tea tannin balancing plum softness with architectural dryness.</p>
+          </article>
+          <article class="p-7 rounded-3xl bg-white border border-[rgba(23,19,25,0.08)] gsap-stagger-item">
+            <span class="text-[11px] uppercase tracking-[0.18em] text-[#35563c] font-semibold">Wood · Base</span>
+            <h3 class="font-serif-editorial text-2xl mt-2">Driftwood Cedar</h3>
+            <p class="text-sm text-[#655d68] mt-2">Sun-bleached mineral timber echoing the sculpted pedestal of No. 01.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 px-5 md:px-10">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center gsap-fade">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#8d8490] font-medium mb-3">Sensory Profile</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl leading-tight">Balanced sillage across climates.</h2>
+          <p class="text-sm text-[#655d68] mt-4 leading-relaxed">
+            Calibrated so it stays effortlessly refined indoors while opening gently with humid warmth outdoors.
+          </p>
+        </div>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5"><span>Brightness (Citrus &amp; Plum)</span><span>72%</span></div>
+            <div class="h-2 rounded-full bg-[rgba(23,19,25,0.08)]"><div class="h-full rounded-full bg-[#3f2242]" style="width:72%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5"><span>Warmth (Amber &amp; Resin)</span><span>86%</span></div>
+            <div class="h-2 rounded-full bg-[rgba(23,19,25,0.08)]"><div class="h-full rounded-full bg-[#b38a62]" style="width:86%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5"><span>Depth (Smoked Oud)</span><span>78%</span></div>
+            <div class="h-2 rounded-full bg-[rgba(23,19,25,0.08)]"><div class="h-full rounded-full bg-[#241326]" style="width:78%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1.5"><span>Sweetness</span><span>28%</span></div>
+            <div class="h-2 rounded-full bg-[rgba(23,19,25,0.08)]"><div class="h-full rounded-full bg-[#8d8490]" style="width:28%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-5 md:px-10 bg-[#faf9f6] border-t border-[rgba(23,19,25,0.06)]">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="font-serif-editorial text-4xl text-center mb-12 gsap-fade">Layering rituals.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 gsap-stagger-group">
+          <div class="editorial-card p-8 gsap-stagger-item">
+            <p class="text-xs font-semibold text-[#b38a62] uppercase tracking-widest">Morning</p>
+            <h3 class="font-serif-editorial text-2xl mt-2">Two mists on collarbone</h3>
+            <p class="text-sm text-[#655d68] mt-2">Let crisp bergamot and iris lift naturally beneath breathable linen shirts.</p>
+          </div>
+          <div class="editorial-card p-8 gsap-stagger-item">
+            <p class="text-xs font-semibold text-[#3f2242] uppercase tracking-widest">Afternoon</p>
+            <h3 class="font-serif-editorial text-2xl mt-2">One drop of Resin Oil</h3>
+            <p class="text-sm text-[#655d68] mt-2">Touch Bergamot Resin Oil to the inner wrist to refresh brightness without over-spraying.</p>
+          </div>
+          <div class="editorial-card p-8 gsap-stagger-item">
+            <p class="text-xs font-semibold text-[#171319] uppercase tracking-widest">Evening</p>
+            <h3 class="font-serif-editorial text-2xl mt-2">No. 02 on knitwear</h3>
+            <p class="text-sm text-[#655d68] mt-2">Layer Extrait across wool or silk scarves for an enveloping smoked-wood dry-down.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section py-20 px-5 md:px-10">
+      <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 gsap-fade">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-[#d5bfd9]">Ready to wear it</p>
+          <h2 class="font-serif-editorial text-4xl md:text-5xl mt-2">Experience the full architecture.</h2>
+        </div>
+        <a href="collection.html" class="rounded-full bg-[#faf9f6] text-[#171319] px-7 py-3.5 text-sm font-medium hover:bg-[#ece4ef] transition shrink-0">Shop Collection →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[rgba(23,19,25,0.08)] py-14 px-5 md:px-10 bg-[#f6f4ef]">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6 text-sm text-[#655d68]">
+      <div>
+        <span class="font-semibold text-[#171319]">BELLA VIITA°</span>
+        <p class="text-xs mt-1">© 2026 Concept showcase.</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-xs">
+        <a href="index.html" class="hover:text-[#3f2242]">Overview</a>
+        <a href="collection.html" class="hover:text-[#3f2242]">Collection</a>
+        <a href="notes.html" class="hover:text-[#3f2242]">Notes</a>
+        <a href="craft.html" class="hover:text-[#3f2242]">Craft</a>
+        <a href="journal.html" class="hover:text-[#3f2242]">Journal</a>
+        <a href="contact.html" class="hover:text-[#3f2242]">Boutique</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="bag-backdrop" class="drawer-backdrop"></div>
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-[rgba(23,19,25,0.08)]">
+      <div>
+        <h2 class="font-serif-editorial text-2xl">Your Bag</h2>
+        <p class="text-xs text-[#655d68]"><span data-bag-count>0</span> item(s) selected</p>
+      </div>
+      <button type="button" data-bag-close class="btn-ghost !p-2.5" aria-label="Close bag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto px-6"></div>
+    <div class="p-6 border-t border-[rgba(23,19,25,0.08)] bg-white/70">
+      <div class="flex items-center justify-between text-sm mb-4">
+        <span class="text-[#655d68]">Subtotal</span>
+        <span id="bag-subtotal" class="font-semibold text-base">₹0</span>
+      </div>
+      <button type="button" data-checkout-btn class="btn-obsidian w-full py-3.5">Proceed to Demo Checkout</button>
+    </div>
+  </aside>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
