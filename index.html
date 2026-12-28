@@ -6,10 +6,10 @@
   <title>Mahesh Kadam — Frontend Developer Portfolio</title>
   <meta
     name="description"
-    content="Portfolio of Mahesh Kadam — Frontend & UI Developer (Mumbai). Playful editorial craft, zero-build HTML5/Tailwind/JS apps, live client sites, and GSAP motion studies."
+    content="Editorial frontend developer portfolio of Mahesh Kadam (Mumbai) showcasing live client websites, zero-build web apps, VS Code extensions, and GSAP motion studies."
   />
 
-  <!-- Apply saved theme before paint (defaults to bright notebook paper sheet) -->
+  <!-- Apply saved theme before paint (defaults to bright editorial cream sheet) -->
   <script>
     (function () {
       try {
@@ -21,11 +21,11 @@
     })();
   </script>
 
-  <!-- Pixel Display + Handwritten + Clean Grotesk + Mono -->
+  <!-- Verified Poster Display + Glossy Script + Clean Sans + Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -36,23 +36,17 @@
       theme: {
         extend: {
           colors: {
-            mat: '#8A8D93',
-            matDark: '#0A0B0E',
-            paper: '#FAF9F6',
-            paperDark: '#141519',
-            ink: '#171513',
-            marigold: '#F6C945',
-            mint: '#B8E5C8',
-            butter: '#F6E7B4',
-            coral: '#F26B4F',
-            hotpink: '#F45D94',
-            emeraldStamp: '#22B573',
-            royal: '#2458D8'
+            cream: '#FAF7F2',
+            creamDark: '#121316',
+            ink: '#171717',
+            skyFrame: '#CFE6F9',
+            selectBlue: '#2563EB',
+            selectFill: '#D8EAFF'
           },
           fontFamily: {
-            pixel: ['"Silkscreen"', 'monospace'],
-            hand: ['"Caveat"', 'cursive'],
-            sans: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['"Anton"', 'Impact', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
           }
         }
@@ -61,163 +55,104 @@
   </script>
 
   <style>
-    /* Outer architectural drafting grid mat */
-    .grid-mat {
-      background-color: #8A8D93;
+    /* Full-bleed scenic blue-sky & yellow wildflower meadow backdrop framing the editorial sheet */
+    .meadow-backdrop {
+      background-color: #6CA8C8;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
-      background-size: 48px 48px;
+        linear-gradient(to bottom, rgba(16, 46, 70, 0.12), rgba(16, 46, 70, 0.25)),
+        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
-    .dark .grid-mat {
-      background-color: #090A0D;
+    .dark .meadow-backdrop {
+      background-color: #0B1220;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        linear-gradient(to bottom, rgba(7, 11, 20, 0.78), rgba(7, 11, 20, 0.88)),
+        url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=80');
     }
 
-    /* Inner ruled-notebook paper sheet */
-    .ruled-paper {
-      background-color: #FAF9F6;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        rgba(23, 21, 19, 0.075) 31px,
-        rgba(23, 21, 19, 0.075) 32px
-      );
-      box-shadow: 0 24px 80px -20px rgba(0, 0, 0, 0.35);
+    /* Centered poster column sheet */
+    .editorial-sheet {
+      box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.35);
     }
 
-    .dark .ruled-paper {
-      background-color: #141519;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        rgba(255, 255, 255, 0.055) 31px,
-        rgba(255, 255, 255, 0.055) 32px
-      );
-      box-shadow: 0 28px 90px -20px rgba(0, 0, 0, 0.78);
+    /* Figma-style blue selection box highlight with side anchor pins */
+    .connect-select {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 1.85rem;
+      background-color: #D8EAFF;
+      color: #171717;
+      border-left: 2px solid #2563EB;
+      border-right: 2px solid #2563EB;
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
-    /* Subtle masking tape corners for Polaroids & folder photos */
-    .tape-strip {
+    .connect-select:hover {
+      background-color: #C4E0FF;
+      transform: translateY(-2px);
+    }
+
+    .connect-select::before,
+    .connect-select::after {
+      content: '';
       position: absolute;
-      width: 58px;
-      height: 18px;
-      background: rgba(246, 232, 182, 0.78);
-      border: 1px solid rgba(23, 21, 19, 0.08);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      pointer-events: none;
-      z-index: 10;
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #2563EB;
     }
 
-    .dark .tape-strip {
-      background: rgba(246, 232, 182, 0.32);
-      border-color: rgba(255, 255, 255, 0.14);
+    .connect-select::before {
+      left: -5.5px;
+      top: -5px;
     }
 
-    .tape-blue {
-      background: rgba(186, 214, 248, 0.78);
-    }
-    .dark .tape-blue {
-      background: rgba(147, 197, 253, 0.32);
+    .connect-select::after {
+      right: -5.5px;
+      bottom: -5px;
     }
 
-    /* Polaroid frame */
-    .polaroid {
-      background: #FFFFFF;
-      padding: 10px 10px 30px 10px;
-      border: 1px solid rgba(23, 21, 19, 0.12);
-      box-shadow: 0 14px 32px -12px rgba(23, 21, 19, 0.24);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    /* Candy-colored glossy macOS desktop folder icons */
+    .mac-folder {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      cursor: pointer;
     }
 
-    .dark .polaroid {
-      background: #1E2028;
-      border-color: rgba(255, 255, 255, 0.12);
-      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
+    .mac-folder:hover {
+      transform: translateY(-6px) scale(1.06);
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
     }
 
-    .polaroid:hover {
-      box-shadow: 0 20px 44px -12px rgba(23, 21, 19, 0.34);
-      z-index: 20;
+    /* Subtle floating bob */
+    @keyframes folder-bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .bob-1 { animation: folder-bob 5.4s ease-in-out infinite; }
+    .bob-2 { animation: folder-bob 6.2s ease-in-out infinite 0.6s; }
+    .bob-3 { animation: folder-bob 5.8s ease-in-out infinite 1.2s; }
+    .bob-4 { animation: folder-bob 6.6s ease-in-out infinite 0.9s; }
+
+    /* Script overlap shadow for razor legibility over Anton */
+    .script-overlay {
+      text-shadow:
+        0 2px 0 rgba(250, 247, 242, 0.95),
+        0 -2px 0 rgba(250, 247, 242, 0.95),
+        2px 0 0 rgba(250, 247, 242, 0.95),
+        -2px 0 0 rgba(250, 247, 242, 0.95);
     }
 
-    /* Playful postage-stamp / serrated ribbon pill */
-    .stamp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 1.1rem;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: -0.01em;
-      clip-path: polygon(
-        0% 10%, 3% 0%, 97% 0%, 100% 10%,
-        98% 30%, 100% 50%, 98% 70%, 100% 90%,
-        97% 100%, 3% 100%, 0% 90%,
-        2% 70%, 0% 50%, 2% 30%
-      );
-      transition: transform 0.2s ease;
-    }
-
-    .stamp-pill:hover {
-      transform: translateY(-2px) rotate(-1deg);
-    }
-
-    /* Stacked manila folder-tab cards */
-    .folder-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1.5rem 0.5rem 1.15rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 100%, 0 100%);
-    }
-
-    .folder-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .folder-card:hover {
-      transform: translateY(-6px);
-    }
-
-    /* Soft sticker badge */
-    .sticker-pill {
-      border: 1px solid rgba(23, 21, 19, 0.14);
-      box-shadow: 0 4px 10px -4px rgba(23, 21, 19, 0.16);
-    }
-
-    .dark .sticker-pill {
-      border-color: rgba(255, 255, 255, 0.15);
-    }
-
-    /* Crisp dark offset CTA */
-    .tactile-btn {
-      box-shadow: 3px 3px 0px #171513;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .tactile-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #171513;
-    }
-    .tactile-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #171513;
-    }
-    .dark .tactile-btn {
-      box-shadow: 3px 3px 0px #F6C945;
-    }
-    .dark .tactile-btn:hover {
-      box-shadow: 5px 5px 0px #F6C945;
+    .dark .script-overlay {
+      text-shadow:
+        0 2px 0 rgba(18, 19, 22, 0.95),
+        0 -2px 0 rgba(18, 19, 22, 0.95),
+        2px 0 0 rgba(18, 19, 22, 0.95),
+        -2px 0 0 rgba(18, 19, 22, 0.95);
     }
 
     .line-clamp-3 {
@@ -228,107 +163,54 @@
     }
 
     :focus-visible {
-      outline: 2px solid #2458D8;
+      outline: 2px solid #2563EB;
       outline-offset: 2px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .folder-card, .polaroid, .stamp-pill, .tactile-btn {
-        transition: none !important;
+    @media (max-width: 1024px) {
+      .meadow-backdrop {
+        background-attachment: scroll;
       }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bob-1, .bob-2, .bob-3, .bob-4 { animation: none !important; }
+      .mac-folder, .connect-select { transition: none !important; }
     }
   </style>
 </head>
 
-<body class="grid-mat text-ink dark:text-neutral-100 font-sans antialiased min-h-screen px-2 sm:px-6 lg:px-10 py-3 sm:py-6 overflow-x-hidden selection:bg-marigold selection:text-ink">
+<body class="meadow-backdrop text-ink dark:text-neutral-100 font-sans antialiased min-h-screen overflow-x-hidden px-0 sm:px-6 lg:px-10 selection:bg-selectBlue selection:text-white">
   <a
     href="#projects"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-marigold focus:text-ink focus:text-xs focus:font-mono focus:font-bold"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-selectBlue focus:text-white focus:text-xs focus:font-bold"
   >
     Skip to projects
   </a>
 
-  <!-- Centered Ruled-Notebook Paper Sheet -->
-  <div class="ruled-paper max-w-6xl mx-auto border border-ink/20 dark:border-white/15 overflow-hidden flex flex-col">
+  <!-- Centered Full-Height Editorial Poster Column -->
+  <div class="editorial-sheet max-w-[1060px] mx-auto bg-cream dark:bg-creamDark min-h-screen flex flex-col">
     <!-- ================================================================
-         TOP STICKER / TAB NAVIGATION BAR
+         HEADER: CLEAN ALL-CAPS EDITORIAL NAVIGATION
     ================================================================ -->
-    <header class="sticky top-0 z-40 border-b border-ink/15 dark:border-white/15 bg-paper/95 dark:bg-paperDark/95 backdrop-blur-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 min-h-[52px]">
-        <!-- Left Tab Nav -->
-        <nav aria-label="Primary navigation" class="flex items-center flex-wrap">
-          <a
-            href="#top"
-            class="inline-flex items-center gap-1.5 px-4 sm:px-5 h-[52px] bg-marigold text-ink border-r border-ink/15 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-wider hover:brightness-95 transition"
-          >
-            <span aria-hidden="true">&#9733;</span>
-            <span>Home</span>
-          </a>
+    <header class="sticky top-0 z-40 bg-cream/95 dark:bg-creamDark/95 backdrop-blur-sm border-b border-black/5 dark:border-white/10">
+      <div class="px-5 sm:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.14em] shrink-0">
+          Mahesh Kadam
+        </a>
 
-          <a
-            href="#about"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-4 h-[52px] font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-black/5 dark:hover:bg-white/5 transition"
-          >
-            <span aria-hidden="true">&#9679;</span>
-            <span>About</span>
-          </a>
-
-          <a
-            href="#featured-stack"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 sm:px-4 h-[52px] font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-black/5 dark:hover:bg-white/5 transition"
-          >
-            <span aria-hidden="true">&#9638;</span>
-            <span>Selected</span>
-          </a>
-
-          <a
-            href="#projects"
-            class="inline-flex items-center gap-1.5 px-3 sm:px-4 h-[52px] font-mono text-[11px] sm:text-xs uppercase tracking-wider hover:bg-black/5 dark:hover:bg-white/5 transition"
-          >
-            <span aria-hidden="true">&#9670;</span>
-            <span>Archive</span>
-          </a>
-        </nav>
-
-        <!-- Right Circular Social Stickers + Theme Toggle + Contact Button -->
-        <div class="flex items-center gap-2 pr-3 sm:pr-4 py-1.5">
-          <a
-            href="https://www.linkedin.com/in/mahesh-kadam-1ba682397/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            class="w-7 h-7 rounded-full bg-marigold text-ink flex items-center justify-center text-[11px] font-bold hover:scale-110 transition-transform"
-          >
-            in
-          </a>
-          <a
-            href="https://aesthetic-moonbeam-d1ade8.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Original Case #2026 Portfolio"
-            title="Case #2026 Portfolio"
-            class="w-7 h-7 rounded-full bg-hotpink text-white flex items-center justify-center text-[10px] font-mono font-bold hover:scale-110 transition-transform"
-          >
-            26
-          </a>
-          <a
-            href="https://github.com/kadammahesh1804-creator"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            class="w-7 h-7 rounded-full bg-emeraldStamp text-white flex items-center justify-center hover:scale-110 transition-transform"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-            </svg>
-          </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-4 sm:gap-7 font-sans font-semibold text-[11px] sm:text-xs uppercase tracking-[0.12em]">
+          <a href="#projects" class="hover:text-selectBlue transition-colors">My Work</a>
+          <a href="#includes" class="hidden sm:inline hover:text-selectBlue transition-colors">Case Study</a>
+          <a href="#about" class="hidden md:inline hover:text-selectBlue transition-colors">About</a>
+          <a href="#contact" class="hover:text-selectBlue transition-colors">Contact</a>
 
           <button
             id="themeToggle"
             type="button"
             aria-label="Toggle dark mode"
             aria-pressed="false"
-            class="w-7 h-7 rounded-full border border-ink/25 dark:border-white/25 bg-white dark:bg-neutral-800 flex items-center justify-center hover:scale-110 transition-transform"
+            class="w-7 h-7 rounded-full border border-ink/20 dark:border-white/25 flex items-center justify-center hover:border-selectBlue transition-colors shrink-0"
           >
             <svg class="w-3.5 h-3.5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="4"></circle>
@@ -338,172 +220,172 @@
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
-
-          <a
-            href="#contact"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-neutral-900 border border-ink/25 dark:border-white/25 font-mono text-[11px] font-semibold uppercase tracking-wider hover:bg-marigold hover:text-ink transition-colors"
-          >
-            <span aria-hidden="true">&hearts;</span>
-            <span>Contact</span>
-          </a>
-        </div>
+        </nav>
       </div>
     </header>
 
     <main id="top" class="flex-1">
       <!-- ================================================================
-           HERO: PIXEL NAMEPLATE + HANDWRITTEN STICKERS
+           HERO: SCRIPT + ANTON PORTFOLIO + DESKTOP FOLDER COLLAGE
       ================================================================ -->
-      <section class="relative px-5 sm:px-10 pt-14 sm:pt-20 pb-16 sm:pb-24 text-center overflow-hidden">
-        <!-- Handwritten eyebrow -->
-        <div class="hero-el inline-flex flex-col items-center mb-3">
-          <span class="font-hand text-2xl sm:text-3xl font-semibold text-ink/85 dark:text-neutral-200 -rotate-2">
-            my name is
-          </span>
-          <svg class="w-20 h-3 text-emeraldStamp -mt-1" viewBox="0 0 80 12" fill="none" aria-hidden="true">
-            <path d="M2 8 Q 40 1 78 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
-          </svg>
-        </div>
+      <section class="px-5 sm:px-10 pt-10 sm:pt-14 pb-16 sm:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-6 items-center">
+          <!-- Left Poster Typography Stack -->
+          <div class="lg:col-span-6 text-center flex flex-col items-center">
+            <div class="relative inline-block pt-5 sm:pt-7">
+              <span
+                class="hero-anim script-overlay font-script absolute -top-1 sm:top-0 left-3 sm:left-6 z-10 text-ink dark:text-white leading-none select-none"
+                style="font-size: clamp(2.8rem, 6vw, 4.4rem);"
+              >
+                Frontend
+              </span>
+              <h1
+                class="hero-anim font-display uppercase tracking-tight leading-[0.88] text-ink dark:text-white"
+                style="font-size: clamp(4.2rem, 10vw, 6.8rem);"
+              >
+                PORTFOLIO
+              </h1>
+            </div>
 
-        <!-- Nameplate + Floating Sticker Pills -->
-        <div class="relative max-w-2xl mx-auto flex flex-col items-center">
-          <!-- Top floating pills -->
-          <div class="hidden sm:flex items-center justify-between w-full max-w-xl mb-3 px-2">
-            <span class="hero-el sticker-pill px-3.5 py-1 rounded-full bg-mint text-ink font-mono text-[11px] font-semibold uppercase tracking-wider -rotate-3">
-              Makes Things
-            </span>
-            <span class="hero-el sticker-pill px-3.5 py-1 rounded-full bg-butter text-ink font-mono text-[11px] font-semibold uppercase tracking-wider rotate-2">
-              Sweats the Details
-            </span>
+            <p class="hero-anim mt-5 text-sm sm:text-[15px] text-ink/75 dark:text-neutral-300 max-w-sm leading-relaxed">
+              Frontend developer portfolio designed to showcase interactive web apps, live client websites, and creative engineering.
+            </p>
+
+            <!-- Figma-Style Blue Selection Box Highlight CTA -->
+            <div class="hero-anim mt-7">
+              <a href="#contact" class="connect-select font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.14em]">
+                Let's Connect
+              </a>
+            </div>
+
+            <!-- Crisp Dark Social Icon Row -->
+            <div class="hero-anim mt-7 flex items-center justify-center gap-6 text-ink dark:text-neutral-200">
+              <a
+                href="https://github.com/kadammahesh1804-creator"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="hover:text-selectBlue hover:scale-110 transition-all"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/mahesh-kadam-1ba682397/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="hover:text-selectBlue hover:scale-110 transition-all"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                </svg>
+              </a>
+              <a
+                href="https://aesthetic-moonbeam-d1ade8.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Case #2026 Portfolio"
+                title="Case #2026 Portfolio"
+                class="hover:text-selectBlue hover:scale-110 transition-all"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+                </svg>
+              </a>
+              <a
+                href="./projects.json"
+                aria-label="projects.json"
+                title="projects.json"
+                class="hover:text-selectBlue hover:scale-110 transition-all"
+              >
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </a>
+            </div>
           </div>
 
-          <!-- Big Chunky Pixel Nameplate inside Coral Hand-Drawn Frame -->
-          <div class="hero-el relative inline-block px-6 sm:px-12 py-4 sm:py-6 bg-white dark:bg-neutral-950 border-[3px] border-coral -rotate-1 shadow-[6px_6px_0px_rgba(242,107,79,0.22)]">
-            <h1 class="font-pixel font-bold text-ink dark:text-white tracking-wider leading-none" style="font-size: clamp(2.6rem, 7.6vw, 5.2rem);">
-              MAHESH
-            </h1>
-          </div>
-
-          <!-- Bottom Handwritten Sticky Tags + Curved Arrows -->
-          <div class="hero-el mt-4 flex flex-wrap items-center justify-center gap-3 sm:gap-5">
-            <span class="px-3 py-1 bg-marigold text-ink font-hand text-xl font-bold -rotate-2 shadow-sm">
-              Frontend Dev
-            </span>
-
-            <span class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-ink/80 dark:text-neutral-300">
-              <span class="w-2 h-2 rounded-full bg-royal inline-block" aria-hidden="true"></span>
-              Open to new work &amp; good problems
-            </span>
-
-            <span class="px-3 py-1 bg-mint text-ink font-hand text-xl font-bold rotate-2 shadow-sm">
-              Mumbai, IN
-            </span>
-          </div>
-        </div>
-
-        <!-- Bold Centerpiece Statement -->
-        <p class="hero-el mt-10 sm:mt-14 max-w-2xl mx-auto text-2xl sm:text-4xl font-bold tracking-tight leading-snug">
-          I build interfaces that
-          <span class="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emeraldStamp text-white align-middle mx-1" aria-hidden="true">
-            <span class="w-3 h-3 rounded-full border-2 border-white"></span>
-          </span>
-          get out of your way.
-          <span class="inline-block text-hotpink align-middle ml-1 text-3xl sm:text-4xl leading-none" aria-hidden="true">&#10047;</span>
-        </p>
-
-        <!-- Tactile CTA -->
-        <div class="hero-el mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#featured-stack"
-            class="tactile-btn inline-flex items-center gap-2.5 px-6 py-3 bg-ink text-white dark:bg-white dark:text-ink font-mono text-xs font-semibold uppercase tracking-widest"
-          >
-            <span class="w-5 h-5 bg-royal text-white flex items-center justify-center text-[11px]" aria-hidden="true">&#8599;</span>
-            <span>View Selected Work</span>
-          </a>
-
-          <a
-            href="#contact"
-            class="px-5 py-3 border border-ink/25 dark:border-white/25 bg-white/80 dark:bg-neutral-900 font-mono text-xs font-semibold uppercase tracking-widest hover:bg-marigold hover:text-ink transition-colors"
-          >
-            Contact Me
-          </a>
-        </div>
-      </section>
-
-      <!-- Subtle Curved Section Divider -->
-      <div class="px-5 sm:px-10" aria-hidden="true">
-        <svg class="w-full h-7 text-ink/20 dark:text-white/20" viewBox="0 0 1000 28" preserveAspectRatio="none" fill="none">
-          <path d="M0 24 Q 500 2 1000 24" stroke="currentColor" stroke-width="1.2" />
-        </svg>
-      </div>
-
-      <!-- ================================================================
-           ABOUT ME: TAPED POLAROIDS + HANDWRITTEN BIO + STAMP SKILLS
-      ================================================================ -->
-      <section id="about" class="relative px-5 sm:px-10 py-14 sm:py-20">
-        <div class="max-w-5xl mx-auto">
-          <div class="font-hand text-xl text-ink/70 dark:text-neutral-300 -rotate-2 mb-4">
-            about me!
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <!-- Left Taped Polaroid -->
-            <div class="lg:col-span-3 flex justify-center">
-              <div class="polaroid relative w-52 -rotate-3 hover:rotate-0">
-                <div class="tape-strip tape-blue -top-2.5 left-1/2 -translate-x-1/2 -rotate-2" aria-hidden="true"></div>
+          <!-- Right Sky-Blue Collage Frame + 4 Candy-Colored Interactive Folders -->
+          <div class="lg:col-span-6 flex flex-col items-center">
+            <div class="relative w-full max-w-[360px] sm:max-w-[390px] pt-6 pb-8 px-6 sm:px-8">
+              <!-- Center Sky-Blue Square Frame Holding Real Studio Photo -->
+              <div class="relative w-[220px] sm:w-[250px] h-[255px] sm:h-[285px] mx-auto bg-skyFrame dark:bg-slate-800 rounded-md overflow-hidden shadow-lg border border-black/5">
                 <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80"
-                  alt="Modernist glass architectural skyline"
-                  class="w-full h-52 object-cover"
-                  loading="lazy"
+                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+                  alt="Frontend developer studio desk showing code editor on laptop"
+                  class="w-full h-full object-cover"
                 />
-                <span class="block text-center font-hand text-lg text-ink/75 dark:text-neutral-300 mt-2">
-                  mumbai &middot; 2026
-                </span>
-              </div>
-            </div>
-
-            <!-- Center Handwritten Intro + Stamp Skills -->
-            <div class="lg:col-span-6 text-center space-y-6">
-              <div class="inline-block px-4 py-1 border border-ink/30 dark:border-white/30 bg-white dark:bg-neutral-900 font-sans font-semibold text-lg tracking-tight">
-                what's up
+                <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
               </div>
 
-              <p class="font-hand text-2xl sm:text-3xl leading-snug text-ink/90 dark:text-neutral-100">
-                I'm a frontend developer (BCA, YCMOU 2025) who gets a little too excited about making complicated web apps feel effortless.
-                I care about real photography, crisp motion, accessible code, and shipping zero-bloat websites that make someone's day easier.
-              </p>
+              <!-- Folder 1: Pink (Top Left) -->
+              <button
+                type="button"
+                data-jump-cat="All"
+                class="mac-folder bob-1 absolute top-0 left-0 sm:left-1 flex flex-col items-center"
+                aria-label="Open all projects"
+              >
+                <svg class="w-16 h-14 sm:w-[74px] sm:h-[60px]" viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                  <path d="M4 10C4 6.686 6.686 4 10 4H29L35 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#FF9FC8" />
+                  <path d="M4 20C4 17.791 5.791 16 8 16H72C74.209 16 76 17.791 76 20V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V20Z" fill="#FFB8D6" />
+                </svg>
+                <span class="font-mono text-[10px] font-medium -mt-1 bg-cream/90 dark:bg-creamDark/90 px-1.5 rounded">projects_01</span>
+              </button>
 
-              <!-- Colorful Postage-Stamp Skill Ribbons -->
-              <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <span class="stamp-pill bg-marigold text-ink">
-                  UI Engineering
-                </span>
-                <span class="stamp-pill bg-emeraldStamp text-white">
-                  Zero-Build JS
-                </span>
-                <span class="stamp-pill bg-hotpink text-white">
-                  Responsive CSS
-                </span>
-                <span class="stamp-pill bg-royal text-white">
-                  GSAP Motion
-                </span>
-              </div>
-            </div>
+              <!-- Folder 2: Peach/Orange (Top Right) -->
+              <button
+                type="button"
+                data-jump-cat="Client Work"
+                class="mac-folder bob-2 absolute top-1 right-0 sm:right-1 flex flex-col items-center"
+                aria-label="Filter Client Work"
+              >
+                <svg class="w-16 h-14 sm:w-[74px] sm:h-[60px]" viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                  <path d="M4 10C4 6.686 6.686 4 10 4H29L35 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#F29456" />
+                  <path d="M4 20C4 17.791 5.791 16 8 16H72C74.209 16 76 17.791 76 20V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V20Z" fill="#FFAE75" />
+                </svg>
+                <span class="font-mono text-[10px] font-medium -mt-1 bg-cream/90 dark:bg-creamDark/90 px-1.5 rounded">clients_02</span>
+              </button>
 
-            <!-- Right Taped Polaroid -->
-            <div class="lg:col-span-3 flex justify-center">
-              <div class="polaroid relative w-52 rotate-3 hover:rotate-0">
-                <div class="tape-strip -top-2.5 left-1/2 -translate-x-1/2 rotate-2" aria-hidden="true"></div>
-                <img
-                  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
-                  alt="Minimalist developer desk with laptop and code editor"
-                  class="w-full h-52 object-cover"
-                  loading="lazy"
-                />
-                <span class="block text-center font-hand text-lg text-ink/75 dark:text-neutral-300 mt-2">
-                  my workspace
+              <!-- Folder 3: Sky Blue (Bottom Left) -->
+              <button
+                type="button"
+                data-jump-cat="VS Code Extensions"
+                class="mac-folder bob-3 absolute bottom-12 left-0 flex flex-col items-center"
+                aria-label="Filter VS Code Extensions"
+              >
+                <svg class="w-16 h-14 sm:w-[74px] sm:h-[60px]" viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                  <path d="M4 10C4 6.686 6.686 4 10 4H29L35 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#7AB4F2" />
+                  <path d="M4 20C4 17.791 5.791 16 8 16H72C74.209 16 76 17.791 76 20V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V20Z" fill="#9ECAFA" />
+                </svg>
+                <span class="font-mono text-[10px] font-medium -mt-1 bg-cream/90 dark:bg-creamDark/90 px-1.5 rounded">tools_03</span>
+              </button>
+
+              <!-- Folder 4: Lime Green (Bottom Right) -->
+              <button
+                type="button"
+                data-jump-cat="Creative & GSAP Motion"
+                class="mac-folder bob-4 absolute bottom-10 right-0 flex flex-col items-center"
+                aria-label="Filter Creative & GSAP Motion"
+              >
+                <svg class="w-16 h-14 sm:w-[74px] sm:h-[60px]" viewBox="0 0 80 64" fill="none" aria-hidden="true">
+                  <path d="M4 10C4 6.686 6.686 4 10 4H29L35 11H70C73.314 11 76 13.686 76 17V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V10Z" fill="#B5E058" />
+                  <path d="M4 20C4 17.791 5.791 16 8 16H72C74.209 16 76 17.791 76 20V52C76 55.314 73.314 58 70 58H10C6.686 58 4 55.314 4 52V20Z" fill="#CBF274" />
+                </svg>
+                <span class="font-mono text-[10px] font-medium -mt-1 bg-cream/90 dark:bg-creamDark/90 px-1.5 rounded">motion_04</span>
+              </button>
+
+              <!-- Name Caption + Classic Click Hand Cursor SVG -->
+              <div class="relative mt-3 flex items-center justify-center">
+                <span class="font-sans font-bold text-xs sm:text-sm uppercase tracking-[0.14em]">
+                  Mahesh Kadam
                 </span>
+                <svg class="w-6 h-6 ml-0.5 -mb-3 text-ink dark:text-white" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M8 11V4.5a1.5 1.5 0 0 1 3 0V10h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v2.5A4.5 4.5 0 0 1 14.5 22h-3a5 5 0 0 1-4.5-2.8L4.5 14a1.5 1.5 0 0 1 2.6-1.5L8 14" stroke-linejoin="round" />
+                </svg>
               </div>
             </div>
           </div>
@@ -511,130 +393,224 @@
       </section>
 
       <!-- ================================================================
-           STACKED MANILA-FOLDER FEATURED SHOWCASE (TOP 3 PROJECTS)
+           ABOUT SECTION: MACOS BROWSER WINDOW + SCRIPT INTRO + CLIENT BAR
       ================================================================ -->
-      <section id="featured-stack" class="px-4 sm:px-8 pt-6 pb-16">
-        <div class="max-w-5xl mx-auto">
-          <div class="flex items-center justify-between gap-4 mb-5 px-1">
-            <span class="font-mono text-xs uppercase tracking-widest text-ink/60 dark:text-neutral-400">
-              Featured Folder Stack
-            </span>
-            <a href="#projects" class="font-mono text-xs uppercase tracking-wider underline underline-offset-4 hover:text-royal dark:hover:text-marigold transition-colors">
-              See all <span id="statCount">—</span> projects &darr;
-            </a>
+      <section id="about" class="bg-white dark:bg-[#17181D] border-t border-b border-black/5 dark:border-white/10 px-5 sm:px-10 py-14 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <!-- Left macOS Browser Frame Holding Real Studio Photograph -->
+          <div class="md:col-span-5">
+            <div class="border-[3px] border-ink dark:border-neutral-200 bg-ink rounded-sm overflow-hidden shadow-[10px_10px_0px_#CFE6F9] dark:shadow-[10px_10px_0px_rgba(37,99,235,0.35)]">
+              <div class="h-7 px-3 flex items-center gap-1.5 bg-ink">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" aria-hidden="true"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]" aria-hidden="true"></span>
+                <span class="ml-auto font-mono text-[10px] text-neutral-400">studio.local</span>
+              </div>
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85"
+                alt="Clean minimalist design and development workspace"
+                class="w-full aspect-[4/3] object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
 
-          <div id="featuredFolders" class="space-y-0"></div>
+          <!-- Right Script Intro + Real Client Links Black Bar -->
+          <div class="md:col-span-7 space-y-5">
+            <h2 class="font-script text-5xl sm:text-6xl text-ink dark:text-white leading-none">
+              Hi, I'm Mahesh!
+            </h2>
+
+            <p class="text-sm sm:text-base text-ink/80 dark:text-neutral-300 leading-relaxed">
+              <strong class="text-ink dark:text-white">Frontend developer passionate</strong> about helping founders and teams turn ideas into crisp, memorable, zero-bloat websites that perform across every device.
+            </p>
+
+            <p class="text-sm sm:text-base text-ink/80 dark:text-neutral-300 leading-relaxed">
+              Based in <strong class="text-ink dark:text-white">Ambarnath, Mumbai (BCA, YCMOU 2025)</strong> — specializing in
+              <strong class="text-ink dark:text-white">HTML5, Tailwind CSS, Vanilla JS, GSAP</strong>, and open-source VS Code developer tooling.
+            </p>
+
+            <!-- High-Contrast Ink-Black Real Client Strip -->
+            <div class="bg-ink text-white px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+              <a href="https://auraedgesolutions.in/" target="_blank" rel="noopener noreferrer" class="font-sans font-bold text-sm tracking-tight hover:text-skyFrame transition-colors">
+                AuraEdge.
+              </a>
+              <a href="https://deluxe-fenglisu-c0b0c3.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-serif italic text-base hover:text-skyFrame transition-colors">
+                Artiqoo
+              </a>
+              <a href="https://atharvagloballogistic.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-sans font-semibold text-sm uppercase tracking-wider hover:text-skyFrame transition-colors">
+                Atharva
+              </a>
+              <a href="https://khanrukhsar.netlify.app/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-widest hover:text-skyFrame transition-colors">
+                Rukhsar
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- ================================================================
-           COMPLETE DYNAMIC ARCHIVE (SEARCH + CATEGORY FILTERS + SORT)
+           MY WORK INCLUDES: GIANT ANTON HEADER + 3 REAL UI COLLAGES
       ================================================================ -->
-      <section id="projects" class="px-5 sm:px-10 py-14 sm:py-20 border-t border-ink/15 dark:border-white/15">
-        <div class="max-w-6xl mx-auto">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-ink/15 dark:border-white/15">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-widest text-royal dark:text-marigold mb-1">
-                Complete Index
-              </p>
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">All Projects &amp; Client Work</h2>
-              <p id="resultCount" class="mt-1 text-xs font-mono text-ink/60 dark:text-neutral-400" aria-live="polite">
-                Loading project catalog...
-              </p>
+      <section id="includes" class="px-5 sm:px-10 py-16 sm:py-20 bg-cream dark:bg-creamDark">
+        <h2 class="font-display text-center uppercase text-4xl sm:text-6xl tracking-tight mb-12 text-ink dark:text-white">
+          My Work Includes
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Pillar 1: Real Client Collage (2x2 real live client screenshots!) -->
+          <article class="space-y-3 group">
+            <div class="border-2 border-ink dark:border-white/25 bg-ink overflow-hidden aspect-[4/3] grid grid-cols-2 grid-rows-2 gap-0.5">
+              <img src="https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/aura-edge.png" alt="AuraEdge Solutions client website" class="w-full h-full object-cover object-top" loading="lazy" />
+              <img src="https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/artiqoo.png" alt="Artiqoo marketplace client website" class="w-full h-full object-cover object-top" loading="lazy" />
+              <img src="https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/atharva-global.png" alt="Atharva Global Logistics client website" class="w-full h-full object-cover object-top" loading="lazy" />
+              <img src="https://aesthetic-moonbeam-d1ade8.netlify.app/assets/media/khan-rukhsar.png" alt="Khan Rukhsar portfolio client website" class="w-full h-full object-cover object-top" loading="lazy" />
             </div>
+            <h3 class="font-sans font-bold text-sm uppercase tracking-wider">Client Websites</h3>
+            <p class="text-xs sm:text-sm text-ink/75 dark:text-neutral-400 leading-relaxed">
+              Production corporate, logistics, creator marketplace, and personal portfolio websites shipped live for real clients.
+            </p>
+          </article>
 
-            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-              <div class="relative flex-1 sm:w-64">
-                <label for="searchInput" class="sr-only">Search projects</label>
-                <input
-                  id="searchInput"
-                  type="search"
-                  placeholder="Search title, tech... ( / )"
-                  autocomplete="off"
-                  class="w-full h-10 px-3.5 text-sm bg-white dark:bg-neutral-900 border border-ink/25 dark:border-white/25 focus:border-royal transition-colors"
-                />
-              </div>
-
-              <div>
-                <label for="sortSelect" class="sr-only">Sort projects</label>
-                <select
-                  id="sortSelect"
-                  class="w-full sm:w-40 h-10 px-3 text-sm bg-white dark:bg-neutral-900 border border-ink/25 dark:border-white/25 cursor-pointer"
-                >
-                  <option value="newest">Sort: Newest</option>
-                  <option value="oldest">Sort: Oldest</option>
-                  <option value="title">Sort: Title A–Z</option>
-                </select>
-              </div>
+          <!-- Pillar 2: Interactive Web Apps & Motion -->
+          <article class="space-y-3 group">
+            <div class="border-2 border-ink dark:border-white/25 bg-white dark:bg-neutral-900 overflow-hidden aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1646724810360-abfa1bb76d6d?auto=format&fit=crop&w=900&q=80"
+                alt="Chronos kinetic horology macro showcase"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
             </div>
-          </div>
+            <h3 class="font-sans font-bold text-sm uppercase tracking-wider">Interactive Web Apps</h3>
+            <p class="text-xs sm:text-sm text-ink/75 dark:text-neutral-400 leading-relaxed">
+              Zero-build editorial showcases, real-photography storefronts, SaaS calculators, and GSAP ScrollTrigger experiences.
+            </p>
+          </article>
 
-          <!-- Category Filter Pills -->
-          <div
-            id="categoryFilters"
-            role="group"
-            aria-label="Filter projects by category"
-            class="flex flex-wrap items-center gap-2 py-6"
-          ></div>
+          <!-- Pillar 3: Open Source & VS Code Tooling -->
+          <article class="space-y-3 group">
+            <div class="border-2 border-ink dark:border-white/25 bg-white dark:bg-neutral-900 overflow-hidden aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80"
+                alt="Code editor highlighting VS Code extension development"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="font-sans font-bold text-sm uppercase tracking-wider">VS Code Extensions</h3>
+            <p class="text-xs sm:text-sm text-ink/75 dark:text-neutral-400 leading-relaxed">
+              Three free zero-dependency extensions for Tailwind sorting, debug log cleanup, and rapid boilerplate scaffolding.
+            </p>
+          </article>
+        </div>
+      </section>
 
-          <!-- Project Grid -->
-          <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-          <!-- Empty State -->
-          <div id="emptyState" class="hidden border-2 border-dashed border-ink/25 dark:border-white/25 py-14 px-6 text-center mt-4 bg-white/60 dark:bg-neutral-900/50">
-            <p class="font-mono text-xs uppercase tracking-widest text-ink/60 dark:text-neutral-400">No Matches</p>
-            <p class="mt-2 text-base font-semibold">No projects match your current search or category.</p>
-            <button
-              id="resetFilters"
-              type="button"
-              class="tactile-btn mt-4 px-5 py-2 bg-marigold text-ink font-mono text-xs font-semibold uppercase tracking-wider border border-ink"
-            >
-              Reset filters
-            </button>
-          </div>
-
-          <!-- Error / file:// notice -->
-          <div id="errorState" class="hidden border border-amber-400 bg-amber-50 dark:bg-amber-950/30 p-6 mt-4" role="alert">
-            <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-200">Unable to load <code>projects.json</code></h3>
-            <p class="mt-1 text-sm text-amber-800 dark:text-amber-300">
-              If opened via <code>file://</code>, browsers block <code>fetch()</code>. Serve over GitHub Pages, Live Server, or <code>python -m http.server 8000</code>.
+      <!-- ================================================================
+           FULL DYNAMIC PROJECT ARCHIVE (POWERED BY ./projects.json)
+      ================================================================ -->
+      <section id="projects" class="bg-white dark:bg-[#17181D] border-t border-black/5 dark:border-white/10 px-5 sm:px-10 py-16 sm:py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ink/10 dark:border-white/10">
+          <div>
+            <h2 class="font-display uppercase text-3xl sm:text-5xl tracking-tight text-ink dark:text-white">
+              Selected Archive
+            </h2>
+            <p id="resultCount" class="mt-1 text-xs font-mono text-ink/60 dark:text-neutral-400" aria-live="polite">
+              Loading project catalog...
             </p>
           </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <div class="relative flex-1 sm:w-64">
+              <label for="searchInput" class="sr-only">Search projects</label>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search title, tech... ( / )"
+                autocomplete="off"
+                class="w-full h-10 px-3.5 text-sm bg-cream dark:bg-neutral-900 border-2 border-ink/20 dark:border-white/20 focus:border-selectBlue transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="sortSelect" class="sr-only">Sort projects</label>
+              <select
+                id="sortSelect"
+                class="w-full sm:w-40 h-10 px-3 text-sm bg-cream dark:bg-neutral-900 border-2 border-ink/20 dark:border-white/20 cursor-pointer"
+              >
+                <option value="newest">Sort: Newest</option>
+                <option value="oldest">Sort: Oldest</option>
+                <option value="title">Sort: Title A–Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div
+          id="categoryFilters"
+          role="group"
+          aria-label="Filter projects by category"
+          class="flex flex-wrap items-center gap-2 py-6"
+        ></div>
+
+        <!-- Project Cards Grid -->
+        <div id="projectGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden border-2 border-dashed border-ink/20 dark:border-white/20 py-14 px-6 text-center mt-4">
+          <p class="font-mono text-xs uppercase tracking-widest text-ink/60 dark:text-neutral-400">No Matches</p>
+          <p class="mt-2 text-base font-semibold">No projects match your current search or category.</p>
+          <button
+            id="resetFilters"
+            type="button"
+            class="mt-4 px-5 py-2 bg-selectBlue text-white font-mono text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition"
+          >
+            Reset filters
+          </button>
+        </div>
+
+        <!-- Error / file:// notice -->
+        <div id="errorState" class="hidden border-2 border-amber-400 bg-amber-50 dark:bg-amber-950/30 p-6 mt-4" role="alert">
+          <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-200">Unable to load <code>projects.json</code></h3>
+          <p class="mt-1 text-sm text-amber-800 dark:text-amber-300">
+            If opened via <code>file://</code>, browsers block <code>fetch()</code>. Serve over GitHub Pages, Live Server, or <code>python -m http.server 8000</code>.
+          </p>
         </div>
       </section>
     </main>
 
     <!-- ================================================================
-         FOOTER / CONTACT
+         EDITORIAL FOOTER & CONTACT
     ================================================================ -->
-    <footer id="contact" class="border-t border-ink/15 dark:border-white/15 bg-white/75 dark:bg-neutral-950/75 px-5 sm:px-10 py-10">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div class="space-y-1">
-          <p class="font-pixel text-lg tracking-wider">MAHESH KADAM</p>
-          <p class="text-xs font-mono text-ink/65 dark:text-neutral-400">
-            Ambarnath, Mumbai &middot; BCA (YCMOU, 2025) &middot; Open to Frontend Roles
+    <footer id="contact" class="bg-ink text-white px-5 sm:px-10 py-14 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <div class="space-y-2">
+          <span class="font-script text-4xl sm:text-5xl text-skyFrame block leading-none">Let's build together!</span>
+          <h2 class="font-display uppercase text-4xl sm:text-6xl tracking-tight leading-none">Contact</h2>
+          <p class="font-mono text-xs text-neutral-400 pt-2">
+            Mahesh Kadam &middot; Ambarnath, Mumbai &middot; BCA (YCMOU, 2025)
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
-          <a href="./projects.json" class="hover:text-royal dark:hover:text-marigold transition-colors">projects.json</a>
-          <a href="./AUTOMATION_RULES.md" class="hover:text-royal dark:hover:text-marigold transition-colors">rules</a>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-wider">
+          <a href="./projects.json" class="px-3.5 py-2 border border-white/20 hover:border-white transition-colors">projects.json</a>
+          <a href="./AUTOMATION_RULES.md" class="px-3.5 py-2 border border-white/20 hover:border-white transition-colors">rules</a>
           <a
             href="https://www.linkedin.com/in/mahesh-kadam-1ba682397/"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-3 py-1.5 bg-marigold text-ink font-semibold hover:brightness-95 transition"
+            class="px-4 py-2 bg-selectFill text-ink font-bold hover:opacity-90 transition"
           >
-            LinkedIn &nearr;
+            LinkedIn &#8599;
           </a>
           <a
             href="https://github.com/kadammahesh1804-creator"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-3 py-1.5 bg-ink text-white dark:bg-white dark:text-ink font-semibold hover:opacity-90 transition"
+            class="px-4 py-2 bg-white text-ink font-bold hover:opacity-90 transition"
           >
-            GitHub &nearr;
+            GitHub &#8599;
           </a>
         </div>
       </div>
@@ -657,22 +633,21 @@
         themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       }
       syncThemeAria();
-
       themeToggle.addEventListener('click', function () {
         const isDark = document.documentElement.classList.toggle('dark');
         try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
         syncThemeAria();
       });
 
-      // --- Subtle GSAP Entrance ---
+      // --- GSAP Smooth Entrance ---
       if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
         const mm = gsap.matchMedia();
         mm.add('(prefers-reduced-motion: no-preference)', function () {
-          gsap.from('.hero-el', {
+          gsap.from('.hero-anim', {
             y: 18,
             opacity: 0,
-            duration: 0.65,
+            duration: 0.7,
             stagger: 0.08,
             ease: 'power2.out'
           });
@@ -698,11 +673,9 @@
       let searchQuery = '';
       let sortOrder = 'newest';
 
-      const featuredEl = document.getElementById('featuredFolders');
       const gridEl = document.getElementById('projectGrid');
       const filtersEl = document.getElementById('categoryFilters');
       const countEl = document.getElementById('resultCount');
-      const statCountEl = document.getElementById('statCount');
       const searchInput = document.getElementById('searchInput');
       const sortSelect = document.getElementById('sortSelect');
       const emptyState = document.getElementById('emptyState');
@@ -733,81 +706,19 @@
         return project.thumbnail || PHOTO_MAP[project.slug] || FALLBACK_PHOTOS[index % FALLBACK_PHOTOS.length];
       }
 
-      /* Render top 3 local featured projects as stacked Robin-style Manila folder tabs */
-      function renderFeaturedStack() {
-        const localTop = allProjects.filter((p) => !p.external && p.liveUrl).slice(0, 3);
-        const themes = [
-          { tabBg: 'bg-royal text-white', bodyBg: 'bg-[#171513] text-white', sub: 'text-neutral-300', link: 'text-marigold', offset: '' },
-          { tabBg: 'bg-marigold text-ink', bodyBg: 'bg-marigold text-ink', sub: 'text-ink/80', link: 'text-ink', offset: '-mt-3' },
-          { tabBg: 'bg-emeraldStamp text-white', bodyBg: 'bg-[#1F4FD8] text-white', sub: 'text-blue-100', link: 'text-white', offset: '-mt-3' }
-        ];
-
-        featuredEl.innerHTML = localTop.map((project, i) => {
-          const t = themes[i % themes.length];
-          const num = String(i + 1).padStart(2, '0');
-          const img = getThumb(project, i);
-          const tabAlign = i === 1 ? 'ml-16 sm:ml-40' : i === 2 ? 'ml-8 sm:ml-24' : 'ml-0';
-
-          return `
-            <article class="folder-card relative ${t.offset}" style="z-index: ${10 + i};">
-              <div class="${tabAlign}">
-                <span class="folder-tab ${t.tabBg}">
-                  <span>+</span>
-                  <span>Project ${num}</span>
-                </span>
-              </div>
-              <div class="${t.bodyBg} p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-[0_-4px_24px_rgba(0,0,0,0.16)]">
-                <div class="md:col-span-6 space-y-4">
-                  <div class="font-mono text-[11px] uppercase tracking-widest opacity-80">
-                    &#9679; ${escapeHtml(formatDisplayDate(project.date))} &middot; ${escapeHtml(project.category)}
-                  </div>
-                  <h3 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
-                    ${escapeHtml(project.title.split('—')[0].trim())}
-                  </h3>
-                  <p class="text-sm sm:text-base ${t.sub} leading-relaxed max-w-md">
-                    ${escapeHtml(project.summary)}
-                  </p>
-                  <div class="pt-2">
-                    <a
-                      href="${escapeHtml(project.liveUrl)}"
-                      class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest underline underline-offset-4 ${t.link} hover:opacity-80 transition-opacity"
-                    >
-                      View Project &#8599;
-                    </a>
-                  </div>
-                </div>
-
-                <div class="md:col-span-6 flex justify-center">
-                  <a href="${escapeHtml(project.liveUrl)}" class="relative block w-full max-w-md bg-white p-2 shadow-xl -rotate-1 hover:rotate-0 transition-transform">
-                    <div class="tape-strip -top-2.5 -left-3 -rotate-12" aria-hidden="true"></div>
-                    <div class="tape-strip -top-2.5 -right-3 rotate-12" aria-hidden="true"></div>
-                    <img
-                      src="${escapeHtml(img)}"
-                      alt="${escapeHtml(project.title)} preview"
-                      class="w-full aspect-[16/10] object-cover"
-                      loading="lazy"
-                    />
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
       function renderCategoryFilters() {
         const categories = ['All', ...new Set(allProjects.map((p) => p.category).filter(Boolean))];
         filtersEl.innerHTML = categories.map((cat) => {
           const isActive = cat === activeCategory;
           const classes = isActive
-            ? 'bg-marigold text-ink border-ink font-semibold'
-            : 'bg-white dark:bg-neutral-900 text-ink/75 dark:text-neutral-300 border-ink/20 dark:border-white/20 hover:border-ink dark:hover:border-white';
+            ? 'bg-selectFill text-ink border-l-2 border-r-2 border-selectBlue font-bold'
+            : 'bg-cream dark:bg-neutral-900 text-ink/75 dark:text-neutral-300 border border-ink/15 dark:border-white/20 hover:border-selectBlue';
           return `
             <button
               type="button"
               data-category="${escapeHtml(cat)}"
               aria-pressed="${isActive}"
-              class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider border transition-colors ${classes}"
+              class="px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors ${classes}"
             >
               ${escapeHtml(cat)}
             </button>
@@ -836,7 +747,6 @@
       function renderProjects() {
         const visible = getFilteredProjects();
         const total = allProjects.length;
-        statCountEl.textContent = String(total).padStart(2, '0');
         countEl.textContent = `Showing ${visible.length} of ${total} project${total === 1 ? '' : 's'}`;
 
         if (visible.length === 0) {
@@ -849,7 +759,7 @@
         gridEl.innerHTML = visible.map((project, idx) => {
           const techTags = Array.isArray(project.tech)
             ? project.tech.slice(0, 4).map((tag) =>
-                `<span class="px-2 py-0.5 text-[10px] font-mono bg-ink/5 dark:bg-white/10 text-ink/80 dark:text-neutral-300 border border-ink/10 dark:border-white/10">${escapeHtml(tag)}</span>`
+                `<span class="px-2 py-0.5 text-[10px] font-mono bg-ink/5 dark:bg-white/10 text-ink/80 dark:text-neutral-300">${escapeHtml(tag)}</span>`
               ).join('')
             : '';
 
@@ -863,23 +773,15 @@
           const secondaryLabel = project.folder ? 'README' : 'GitHub';
           const secondaryTarget = !project.folder && secondaryHref ? ' target="_blank" rel="noopener noreferrer"' : '';
 
-          const badgeClass =
-            project.source === 'client' ? 'bg-emeraldStamp text-white' :
-            project.source === 'github' ? 'bg-ink text-white dark:bg-white dark:text-ink' :
-            'bg-marigold text-ink';
-          const badgeText =
-            project.source === 'client' ? 'Client Live' :
-            project.source === 'github' ? 'GitHub' : 'Zero-Build';
-
           const displayIndex = allProjects.indexOf(project);
           const img = getThumb(project, displayIndex >= 0 ? displayIndex : idx);
 
           return `
-            <article class="group flex flex-col bg-white dark:bg-neutral-900 border border-ink/20 dark:border-white/15 shadow-[4px_4px_0px_rgba(23,21,19,0.08)] hover:shadow-[6px_6px_0px_rgba(23,21,19,0.18)] hover:-translate-y-0.5 transition-all">
-              <a href="${primaryHref}"${linkTarget} class="relative block aspect-[16/9] border-b border-ink/15 dark:border-white/15 overflow-hidden bg-neutral-200 dark:bg-neutral-800">
+            <article class="group flex flex-col bg-cream dark:bg-neutral-900 border-2 border-ink dark:border-white/20 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#CFE6F9] dark:hover:shadow-[6px_6px_0px_rgba(37,99,235,0.4)] transition-all">
+              <a href="${primaryHref}"${linkTarget} class="relative block aspect-[16/10] border-b-2 border-ink dark:border-white/20 overflow-hidden bg-neutral-200 dark:bg-neutral-800">
                 <img src="${escapeHtml(img)}" alt="${escapeHtml(project.title)} preview" loading="lazy" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider ${badgeClass}">
-                  ${badgeText}
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider bg-ink text-white">
+                  ${project.source === 'client' ? 'Client' : project.source === 'github' ? 'GitHub' : 'Web App'}
                 </span>
               </a>
 
@@ -889,20 +791,20 @@
                   <time datetime="${escapeHtml(project.date)}" class="shrink-0">${escapeHtml(formatDisplayDate(project.date))}</time>
                 </div>
 
-                <h3 class="text-base sm:text-lg font-bold tracking-tight leading-snug">
-                  <a href="${primaryHref}"${linkTarget} class="hover:text-royal dark:hover:text-marigold transition-colors">
+                <h3 class="font-sans font-bold text-base uppercase tracking-tight leading-snug">
+                  <a href="${primaryHref}"${linkTarget} class="hover:text-selectBlue transition-colors">
                     ${escapeHtml(project.title)}
                   </a>
                 </h3>
 
-                <p class="mt-2 text-xs sm:text-sm text-ink/70 dark:text-neutral-400 leading-relaxed line-clamp-3">
+                <p class="mt-2 text-xs sm:text-sm text-ink/75 dark:text-neutral-400 leading-relaxed line-clamp-3">
                   ${escapeHtml(project.summary)}
                 </p>
 
                 <div class="mt-4 mb-4 flex flex-wrap gap-1.5">${techTags}</div>
 
                 <div class="mt-auto pt-3.5 border-t border-ink/10 dark:border-white/10 flex items-center justify-between gap-3">
-                  <a href="${primaryHref}"${linkTarget} class="font-mono text-xs font-semibold uppercase tracking-wider text-royal dark:text-marigold hover:underline underline-offset-4">
+                  <a href="${primaryHref}"${linkTarget} class="font-mono text-xs font-semibold uppercase tracking-wider text-selectBlue hover:underline underline-offset-4">
                     ${primaryLabel} &#8599;
                   </a>
                   ${secondaryHref ? `<a href="${escapeHtml(secondaryHref)}"${secondaryTarget} class="text-[11px] font-mono text-ink/60 dark:text-neutral-400 hover:text-ink dark:hover:text-white transition-colors">${secondaryLabel} &rarr;</a>` : ''}
@@ -912,6 +814,16 @@
           `;
         }).join('');
       }
+
+      /* Interactive desktop folder buttons jump & filter right into #projects */
+      document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          activeCategory = btn.getAttribute('data-jump-cat');
+          renderCategoryFilters();
+          renderProjects();
+          document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
 
       filtersEl.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-category]');
@@ -939,7 +851,6 @@
           const data = await response.json();
           if (!Array.isArray(data)) throw new Error('Invalid projects.json');
           allProjects = data;
-          renderFeaturedStack();
           renderCategoryFilters();
           renderProjects();
         } catch (err) {
