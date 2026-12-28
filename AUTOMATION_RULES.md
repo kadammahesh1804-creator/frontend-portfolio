@@ -93,15 +93,15 @@ Always verify `git status` and `git diff` before pushing to `main` (which trigge
 
 ---
 
-## 8. Awwwards-Grade Aesthetic & Premium UI/UX Standard (Required for Every Future Project)
+## 8. Real Photographic & Modern Product UI Standard (Required for Every Future Project)
 
-Every project generated in this repository—whether SaaS utility, e-commerce storefront, or creative GSAP showcase—must meet studio-grade editorial craft rather than flat wireframe cards:
+Every project generated in this repository must look like a **real shipped modern product / Awwwards-winning studio site**—**never** a flat 2D AI-cartoon vector page or boxy wireframe layout:
 
-1. **Loaded Editorial Typography Pairing:** Always load verified Google Fonts tailored to the domain (e.g., an expressive display serif/grotesk such as `Cormorant Garamond`, `Instrument Serif`, or `Syne` paired with a clean body font like `Plus Jakarta Sans` or `Inter` plus `JetBrains Mono` for tabular readouts). Never rely on plain system fallback fonts.
-2. **Atmosphere, Depth & Restrained Palette:** Avoid generic boxy 1px borders everywhere. Use open editorial spacing, hairline dividers, tonal surface elevation, subtle film grain texture (inline SVG data URI), soft radial ambient lighting blooms, and domain-authentic palettes that look gallery-ready in **both Light and Dark modes**.
-3. **Jewel-Grade Visual Centerpieces:** Hero visuals must feel sculpted and tactile—multi-layered inline SVGs with metallic/glass gradients, specular reflections, textures/patterns, or verified high-resolution photography (`HTTP 200`). Never ship crude bare-stroke diagrams.
-4. **Fluid Motion Choreography & Tactile Micro-Interactions:** Include purposeful entrance reveals, smooth scroll-linked progress/parallax or pinned storytelling where appropriate, crisp underline/spring active states, magnetic CTAs, or custom fine-pointer cursors for creative slots—always wrapped safely with `prefers-reduced-motion` support.
-5. **Effortless Premium UX:** Clear visual hierarchy, generous whitespace, WCAG AA contrast in both themes, responsive touch comfort from `320px` through widescreen, and tactile real-time feedback on every interactive control (live waveform/gauge/state transitions).
+1. **Real Verified Photography First (No 2D AI Look):** Use real, high-resolution, verified Unsplash/public editorial photography (`Invoke-WebRequest -Method Head` confirming `HTTP 200 image/*`) seamlessly masked into heroes, feature cards, and galleries. Reserve inline SVGs strictly for minimal UI icons, hairline curved connector arcs, micro-gauges, and rotating text stamps—never flat 2D cartoon illustrations as the main centerpiece.
+2. **Airy Modern Palette & Frosted Glass Depth:** Favor bright, clean gallery surfaces (`#FAF9F6` off-white, crisp charcoal `#111110`, muted slate `#6E6B65`) with a refined matte dark mode (`#0D0D0F`). Layer real **frosted-glass UI cards** (`backdrop-filter: blur(18px+)`, soft multi-layer diffuse shadows, subtle 3D perspective tilt, `rounded-2xl` / `rounded-3xl`) and pastel icon pill accents over generous whitespace.
+3. **High-Contrast Editorial Typography:** Load verified Google Fonts tailored to the product (e.g., `Instrument Serif` or `Cormorant Garamond` upright + italic display headlines paired with `Inter` / `Plus Jakarta Sans` UI body and `JetBrains Mono` for tabular specs).
+4. **Real Product UI Components & Pill Navigation:** Build authentic, tactile UI chrome—floating translucent center pill navbars, rounded-full primary CTAs with crisp arrow/play icons, segmented tab pills, interactive lightbox modals, sliders, live audio/canvas controls—with zero fake testimonials or invented user counts.
+5. **Tasteful Motion & Accessibility:** Use GSAP 3.12.5 + ScrollTrigger for subtle scroll parallax, staggered card reveals, and floating orbital depth—always honoring `prefers-reduced-motion`, WCAG AA contrast in both themes, and responsive layout from `320px` through widescreen.
 
 ---
 
