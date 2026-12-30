@@ -33,6 +33,7 @@ A clean, zero-build-step showcase bringing together **self-contained HTML5/Tailw
 | 04 | **bauhaus 1919 — Kinetic Geometry Exhibition** | Creative & GSAP Motion | HTML5, Tailwind CSS, Vanilla JS, GSAP, ScrollTrigger, Inline SVG, Web Audio API | [Open Demo](./projects/2026-12-25_bauhaus-kinetic-exhibition/index.html) | [README](./projects/2026-12-25_bauhaus-kinetic-exhibition/README.md) |
 | 05 | **Chronos 01 — Kinetic Horology & Escapement Lab** | Creative & GSAP Motion | HTML5, Tailwind CSS, Vanilla JS, GSAP, ScrollTrigger, Inline SVG, Web Audio API | [Open Demo](./projects/2026-12-28_chronos-kinetic-horology/index.html) | [README](./projects/2026-12-28_chronos-kinetic-horology/README.md) |
 | 06 | **BELLA VIITA° — Editorial Fragrance House** | E-Commerce | HTML5, Tailwind CSS, Vanilla JS, GSAP, ScrollTrigger, Lenis, LocalStorage | [Open Demo](./projects/2026-12-28_bella-viita-website/index.html) | [README](./projects/2026-12-28_bella-viita-website/README.md) |
+| 07 | **ChromaLab — WCAG Contrast & Design Token Studio** | Developer Tools | HTML5, Tailwind CSS, Vanilla JS, WCAG 2.1, Inline SVG, LocalStorage | [Open Demo](./projects/2026-12-30_color-contrast-palette-studio/index.html) | [README](./projects/2026-12-30_color-contrast-palette-studio/README.md) |
 
 ---
 

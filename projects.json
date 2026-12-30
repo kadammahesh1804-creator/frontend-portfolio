@@ -1,5 +1,26 @@
 [
   {
+    "title": "ChromaLab — WCAG Contrast & Design Token Studio",
+    "slug": "color-contrast-palette-studio",
+    "date": "2026-12-30",
+    "category": "Developer Tools",
+    "summary": "Interactive WCAG 2.1 color contrast analyzer and design token studio with real-time AA/AAA luminance math, one-click contrast auto-fix, 50–950 shade scale generator, SVG color-vision deficiency simulator, photography scrim tester, and CSS/Tailwind/JSON export.",
+    "tech": [
+      "HTML5",
+      "Tailwind CSS",
+      "Vanilla JS",
+      "WCAG 2.1",
+      "Inline SVG",
+      "LocalStorage"
+    ],
+    "folder": "projects/2026-12-30_color-contrast-palette-studio",
+    "liveUrl": "./projects/2026-12-30_color-contrast-palette-studio/index.html",
+    "thumbnail": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    "accent": "#4F46E5",
+    "featured": true,
+    "source": "local"
+  },
+  {
     "title": "BELLA VIITA° — Editorial Fragrance House",
     "slug": "bella-viita-website",
     "date": "2026-12-28",

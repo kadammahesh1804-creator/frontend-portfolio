@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChromaLab — WCAG Contrast &amp; Design Token Studio</title>
+  <meta
+    name="description"
+    content="Interactive WCAG 2.1 color contrast analyzer, 50-950 shade scale generator, color-vision deficiency simulator, photography scrim tester, and CSS/Tailwind token exporter."
+  />
+
+  <!-- Apply saved or system color theme before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gallery: '#FAF9F6',
+            obsidian: '#0D0D0F',
+            charcoal: '#111110',
+            slateMuted: '#6E6B65',
+            studioAccent: '#4F46E5'
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    .dark {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #FAF9F6;
+      color: #111110;
+    }
+    .dark body {
+      background-color: #0D0D0F;
+      color: #F4F4F5;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .studio-grid-bg {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(79, 70, 229, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.06), transparent 36%),
+        radial-gradient(rgba(17, 17, 16, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    .dark .studio-grid-bg {
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 10%, rgba(16, 185, 129, 0.09), transparent 38%),
+        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(17, 17, 16, 0.08);
+      box-shadow:
+        0 1px 2px rgba(17, 17, 16, 0.04),
+        0 18px 42px -20px rgba(17, 17, 16, 0.14);
+    }
+
+    .dark .glass-panel {
+      background: rgba(20, 20, 24, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 20px 48px -20px rgba(0, 0, 0, 0.55);
+    }
+
+    .nav-pill-bar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 17, 16, 0.09);
+      box-shadow: 0 12px 32px -14px rgba(17, 17, 16, 0.14);
+    }
+
+    .dark .nav-pill-bar {
+      background: rgba(22, 22, 27, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 12px 34px -14px rgba(0, 0, 0, 0.6);
+    }
+
+    input[type='color'].swatch-picker {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type='color'].swatch-picker::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type='color'].swatch-picker::-webkit-color-swatch {
+      border: 1px solid rgba(17, 17, 16, 0.15);
+      border-radius: 0.75rem;
+    }
+
+    input[type='range'].studio-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(17, 17, 16, 0.14);
+      outline: none;
+    }
+    .dark input[type='range'].studio-range {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    input[type='range'].studio-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+      cursor: pointer;
+    }
+    input[type='range'].studio-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #4F46E5;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+      cursor: pointer;
+    }
+
+    .cvd-protanopia { filter: url(#cvd-protanopia); }
+    .cvd-deuteranopia { filter: url(#cvd-deuteranopia); }
+    .cvd-tritanopia { filter: url(#cvd-tritanopia); }
+    .cvd-achromatopsia { filter: url(#cvd-achromatopsia); }
+
+    :focus-visible {
+      outline: 2px solid #4F46E5;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="studio-grid-bg font-sans antialiased min-h-screen overflow-x-hidden selection:bg-studioAccent selection:text-white">
+  <!-- Inline SVG Color Vision Deficiency Matrices (hidden utility) -->
+  <svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="cvd-protanopia">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="cvd-deuteranopia">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="cvd-tritanopia">
+        <feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0" />
+      </filter>
+      <filter id="cvd-achromatopsia">
+        <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <a
+    href="#studio-main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-studioAccent focus:text-white focus:text-xs focus:font-semibold"
+  >
+    Skip to ChromaLab studio
+  </a>
+
+  <!-- ===================================================================
+       HEADER: FLOATING TRANSLUCENT PILL NAVIGATION
+  ==================================================================== -->
+  <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+    <div class="max-w-7xl mx-auto nav-pill-bar rounded-full px-3 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a
+          href="../../index.html"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-charcoal/80 dark:text-neutral-200 bg-charcoal/5 dark:bg-white/10 hover:bg-charcoal/10 dark:hover:bg-white/15 transition-colors shrink-0"
+          aria-label="Back to Portfolio Gallery"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+          <span class="hidden sm:inline">Back to Portfolio</span>
+          <span class="sm:hidden">Portfolio</span>
+        </a>
+
+        <a href="#top" class="flex items-center gap-2 font-semibold text-sm sm:text-base tracking-tight text-charcoal dark:text-white truncate">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-studioAccent text-white shrink-0" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M12 4v16"></path>
+            </svg>
+          </span>
+          <span>ChromaLab<span class="text-studioAccent">°</span></span>
+        </a>
+      </div>
+
+      <nav aria-label="Studio sections" class="hidden md:flex items-center gap-1 text-xs font-medium text-slateMuted dark:text-neutral-300">
+        <a href="#contrast-studio" class="px-3 py-1.5 rounded-full hover:text-charcoal dark:hover:text-white hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors">Contrast Lab</a>
+        <a href="#shade-ramp" class="px-3 py-1.5 rounded-full hover:text-charcoal dark:hover:text-white hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors">Shade Scale</a>
+        <a href="#ui-preview" class="px-3 py-1.5 rounded-full hover:text-charcoal dark:hover:text-white hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors">UI &amp; Photo Preview</a>
+        <a href="#token-export" class="px-3 py-1.5 rounded-full hover:text-charcoal dark:hover:text-white hover:bg-charcoal/5 dark:hover:bg-white/10 transition-colors">Export Tokens</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="randomizeBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-charcoal dark:bg-white text-white dark:text-charcoal text-xs font-semibold hover:opacity-90 transition-opacity"
+          title="Generate harmonious accessible palette (Shortcut: Space)"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>Generate</span>
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-9 h-9 rounded-full border border-charcoal/15 dark:border-white/20 flex items-center justify-center text-charcoal dark:text-neutral-200 hover:border-studioAccent transition-colors"
+        >
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="studio-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 space-y-10">
+    <!-- ===================================================================
+         HERO: EDITORIAL STUDIO HEADER + PRESET BAR
+    ==================================================================== -->
+    <section id="top" class="pt-4 sm:pt-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-xs font-mono uppercase tracking-wider mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>WCAG 2.1 Luminance Engine &middot; Zero-Build</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-tight text-charcoal dark:text-white">
+            Design palettes with
+            <em class="italic text-studioAccent dark:text-indigo-400">verified contrast.</em>
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-base text-slateMuted dark:text-neutral-300 max-w-2xl leading-relaxed">
+            Audit foreground/background luminance in real time, auto-repair failing pairs to WCAG AA or AAA, inspect 50–950 shade scales, simulate color-vision deficiencies, and export production CSS or Tailwind tokens.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label for="harmonySelect" class="sr-only">Color harmony rule</label>
+          <select
+            id="harmonySelect"
+            class="px-3.5 py-2.5 rounded-full text-xs font-medium bg-white dark:bg-neutral-900 border border-charcoal/15 dark:border-white/15 text-charcoal dark:text-neutral-100"
+          >
+            <option value="complementary">Harmony: Complementary</option>
+            <option value="analogous">Harmony: Analogous</option>
+            <option value="triadic">Harmony: Triadic</option>
+            <option value="split">Harmony: Split-Complementary</option>
+            <option value="monochrome">Harmony: Monochrome</option>
+          </select>
+
+          <button
+            id="mobileRandomizeBtn"
+            type="button"
+            class="sm:hidden inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-charcoal dark:bg-white text-white dark:text-charcoal text-xs font-semibold"
+          >
+            Generate Palette
+          </button>
+
+          <button
+            id="copyShareUrlBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/90 dark:bg-neutral-900 border border-charcoal/15 dark:border-white/15 text-xs font-semibold text-charcoal dark:text-neutral-100 hover:border-studioAccent transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span>Share URL</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Curated Presets Strip -->
+      <div class="mt-6 flex flex-wrap items-center gap-2" aria-label="Curated palette presets">
+        <span class="text-xs font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400 mr-1">Presets:</span>
+        <div id="presetChips" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 1: CONTRAST STUDIO & TOKEN EDITORS
+    ==================================================================== -->
+    <section id="contrast-studio" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left 5 cols: 4 Semantic Token Controls -->
+      <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold tracking-tight text-charcoal dark:text-white">Semantic Tokens</h2>
+            <p class="text-xs text-slateMuted dark:text-neutral-400">Edit any swatch or press <kbd class="px-1.5 py-0.5 rounded bg-charcoal/10 dark:bg-white/10 font-mono text-[11px]">Space</kbd> to roll</p>
+          </div>
+          <button
+            id="swapSurfaceInkBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-charcoal/15 dark:border-white/15 hover:border-studioAccent text-charcoal dark:text-neutral-200 transition-colors"
+            title="Swap Surface and Ink colors"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span>Swap Ink/Bg</span>
+          </button>
+        </div>
+
+        <div id="tokenEditors" class="space-y-3.5"></div>
+
+        <!-- Save Current Palette Form -->
+        <form id="savePaletteForm" class="pt-4 border-t border-charcoal/10 dark:border-white/10 flex flex-col sm:flex-row gap-2">
+          <label for="paletteNameInput" class="sr-only">Palette name</label>
+          <input
+            id="paletteNameInput"
+            type="text"
+            maxlength="36"
+            placeholder="Name palette (e.g. Nordic Slate)"
+            class="flex-1 px-3.5 py-2 rounded-xl text-xs bg-white dark:bg-neutral-900 border border-charcoal/15 dark:border-white/15 text-charcoal dark:text-white placeholder:text-slateMuted"
+          />
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl bg-studioAccent text-white text-xs font-semibold hover:opacity-90 transition-opacity shrink-0"
+          >
+            Save Palette
+          </button>
+        </form>
+
+        <!-- Saved Palettes Drawer -->
+        <div id="savedPalettesWrap" class="hidden pt-2 space-y-2">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Saved in Browser</p>
+          <div id="savedPalettesList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Right 7 cols: Live WCAG 2.1 Contrast Readout + Auto-Fix + 4x4 Matrix -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Primary Readability Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card A: Ink on Surface -->
+          <article class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Body Copy Pair</span>
+                <h3 class="text-sm font-semibold text-charcoal dark:text-white mt-0.5">Ink on Surface</h3>
+              </div>
+              <div class="text-right">
+                <span id="inkSurfaceRatio" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-charcoal dark:text-white">0.00:1</span>
+              </div>
+            </div>
+
+            <div id="inkSurfaceSample" class="rounded-2xl p-4 border border-black/10 transition-colors">
+              <p class="text-lg font-bold leading-snug">Clarity begins with contrast.</p>
+              <p class="text-xs mt-1 leading-relaxed opacity-90">14px normal body text &amp; 18px+ bold headings tested against WCAG 2.1 relative luminance thresholds.</p>
+            </div>
+
+            <div id="inkSurfaceBadges" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                data-autofix="ink-aa"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal/5 dark:bg-white/10 hover:bg-studioAccent hover:text-white text-charcoal dark:text-neutral-100 transition-colors"
+              >
+                Auto-Fix Ink AA (4.5:1)
+              </button>
+              <button
+                type="button"
+                data-autofix="ink-aaa"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal/5 dark:bg-white/10 hover:bg-studioAccent hover:text-white text-charcoal dark:text-neutral-100 transition-colors"
+              >
+                Auto-Fix AAA (7:1)
+              </button>
+            </div>
+          </article>
+
+          <!-- Card B: Primary Button & Brand Link -->
+          <article class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Action &amp; Link Pair</span>
+                <h3 class="text-sm font-semibold text-charcoal dark:text-white mt-0.5">Primary Brand Contrast</h3>
+              </div>
+              <div class="text-right">
+                <span id="primaryRatio" class="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-charcoal dark:text-white">0.00:1</span>
+              </div>
+            </div>
+
+            <div id="primarySampleWrap" class="rounded-2xl p-4 border border-black/10 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="primaryBtnSample" class="inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold shadow-sm">
+                  Primary CTA
+                </span>
+                <span id="primaryLinkSample" class="text-xs font-semibold underline underline-offset-4">
+                  Text link on surface
+                </span>
+              </div>
+              <p id="primaryBestOnLabel" class="text-[11px] font-mono opacity-80"></p>
+            </div>
+
+            <div id="primaryBadges" class="flex flex-wrap items-center gap-1.5"></div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                data-autofix="primary-btn"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal/5 dark:bg-white/10 hover:bg-studioAccent hover:text-white text-charcoal dark:text-neutral-100 transition-colors"
+              >
+                Auto-Fix Button Text (4.5:1)
+              </button>
+              <button
+                type="button"
+                data-autofix="primary-surface"
+                class="px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal/5 dark:bg-white/10 hover:bg-studioAccent hover:text-white text-charcoal dark:text-neutral-100 transition-colors"
+              >
+                Tune Link on Bg
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4x4 Pairwise Contrast Matrix -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-charcoal dark:text-white">4&times;4 Token Contrast Matrix</h3>
+              <p class="text-xs text-slateMuted dark:text-neutral-400">Row = Foreground text &middot; Column = Background container</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">AAA &ge; 7.0</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">AA &ge; 4.5</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">AA Lg &ge; 3.0</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[460px]" aria-label="Pairwise WCAG contrast matrix">
+              <thead>
+                <tr id="matrixHeaderRow" class="border-b border-charcoal/10 dark:border-white/10 text-[11px] font-mono uppercase text-slateMuted dark:text-neutral-400"></tr>
+              </thead>
+              <tbody id="matrixBody" class="divide-y divide-charcoal/10 dark:divide-white/10"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: 50-950 PERCEPTUAL SHADE SCALE
+    ==================================================================== -->
+    <section id="shade-ramp" class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Tailwind-Ready Ramp</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-charcoal dark:text-white mt-0.5">
+            50–950 Shade Scale
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-slateMuted dark:text-neutral-400">Target token:</span>
+          <div class="inline-flex p-1 rounded-full bg-charcoal/5 dark:bg-white/10" role="group" aria-label="Select token for shade scale">
+            <button type="button" data-ramp-source="primary" aria-pressed="true" class="ramp-src-btn px-3 py-1 rounded-full text-xs font-semibold transition-colors">Primary</button>
+            <button type="button" data-ramp-source="accent" aria-pressed="false" class="ramp-src-btn px-3 py-1 rounded-full text-xs font-semibold transition-colors">Accent</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="shadeGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-11 gap-2.5"></div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: CVD SIMULATOR + LIVE UI & PHOTO SCRIM PREVIEW
+    ==================================================================== -->
+    <section id="ui-preview" class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Real-World Stress Test</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-charcoal dark:text-white">
+            Live Interface &amp; Photography Scrim Preview
+          </h2>
+        </div>
+
+        <!-- CVD Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl glass-panel" role="group" aria-label="Color vision deficiency simulator">
+          <button type="button" data-cvd="normal" aria-pressed="true" class="cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Normal</button>
+          <button type="button" data-cvd="protanopia" aria-pressed="false" class="cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Protanopia</button>
+          <button type="button" data-cvd="deuteranopia" aria-pressed="false" class="cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Deuteranopia</button>
+          <button type="button" data-cvd="tritanopia" aria-pressed="false" class="cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Tritanopia</button>
+          <button type="button" data-cvd="achromatopsia" aria-pressed="false" class="cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors">Monochrome</button>
+        </div>
+      </div>
+
+      <!-- Simulated Viewport Container -->
+      <div id="previewCanvas" class="rounded-3xl p-5 sm:p-8 border border-charcoal/10 dark:border-white/10 shadow-xl transition-all">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- UI Component Mockup (Styled Live by Tokens) -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span id="previewBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-current"></span>
+                Release 2.4 &middot; Design System
+              </span>
+              <span id="previewMetaTag" class="text-xs font-mono opacity-75">tokens.chromalab.dev</span>
+            </div>
+
+            <div>
+              <h3 class="font-serif text-3xl sm:text-4xl leading-tight">
+                Typography, hierarchy &amp; interactive surfaces in harmony.
+              </h3>
+              <p id="previewLead" class="mt-3 text-sm sm:text-base leading-relaxed opacity-85 max-w-xl">
+                Every button, input focus state, and status badge below inherits your active tokens so you can verify legibility under both normal vision and simulated color-vision deficiency.
+              </p>
+            </div>
+
+            <!-- Interactive Controls Sample -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="previewSubCard" class="rounded-2xl p-4 border">
+                <p class="text-xs font-mono uppercase tracking-wider opacity-70">Contrast Health</p>
+                <p id="previewCardMetric" class="text-2xl font-bold font-mono tabular-nums mt-1">AA / AAA</p>
+                <p class="text-xs mt-1 opacity-80">Real-time luminance check across primary &amp; accent pairs.</p>
+              </div>
+
+              <div id="previewFormCard" class="rounded-2xl p-4 border space-y-2.5">
+                <label for="previewInputDemo" class="block text-xs font-semibold">Sample Input Field</label>
+                <input
+                  id="previewInputDemo"
+                  type="text"
+                  value="hello@studio.design"
+                  class="w-full px-3 py-2 rounded-xl text-xs border bg-transparent"
+                />
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button id="previewPrimaryBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold transition-transform active:scale-95">
+                    Primary Action
+                  </button>
+                  <button id="previewAccentBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold border transition-transform active:scale-95">
+                    Accent Pill
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Photography Overlay Scrim Tester -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="relative flex-1 min-h-[300px] rounded-2xl overflow-hidden border border-black/10 dark:border-white/15">
+              <img
+                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80"
+                alt="Abstract fluid light gradient surface for testing overlay text contrast"
+                class="absolute inset-0 w-full h-full object-cover"
+              />
+              <div id="photoScrimLayer" class="absolute inset-0 transition-opacity"></div>
+
+              <div class="relative z-10 h-full p-5 sm:p-6 flex flex-col justify-between text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-white/15 backdrop-blur-md border border-white/25">
+                    Photo Overlay Test
+                  </span>
+                  <span id="scrimRatioBadge" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/50 backdrop-blur-md border border-white/20 tabular-nums">
+                    Scrim 55%
+                  </span>
+                </div>
+
+                <div>
+                  <h4 class="font-serif text-2xl sm:text-3xl leading-tight">
+                    Editorial caption over photography.
+                  </h4>
+                  <p class="mt-1.5 text-xs text-white/85 leading-relaxed">
+                    Adjust the dark scrim below to ensure white hero typography stays readable over bright highlights.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center gap-3 px-1">
+              <label for="scrimSlider" class="text-xs font-medium shrink-0">Scrim Opacity</label>
+              <input id="scrimSlider" type="range" min="0" max="90" value="55" class="studio-range flex-1" />
+              <span id="scrimValueLabel" class="text-xs font-mono tabular-nums w-10 text-right">55%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: TOKEN EXPORT (CSS, TAILWIND, JSON)
+    ==================================================================== -->
+    <section id="token-export" class="glass-panel rounded-3xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-wider text-slateMuted dark:text-neutral-400">Ship to Production</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-charcoal dark:text-white mt-0.5">Export Design Tokens</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex p-1 rounded-full bg-charcoal/5 dark:bg-white/10" role="tablist" aria-label="Token export format">
+            <button type="button" role="tab" data-export-tab="css" aria-selected="true" class="export-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">CSS Vars</button>
+            <button type="button" role="tab" data-export-tab="tailwind" aria-selected="false" class="export-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Tailwind</button>
+            <button type="button" role="tab" data-export-tab="json" aria-selected="false" class="export-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">JSON</button>
+          </div>
+
+          <button
+            id="copyCodeBtn"
+            type="button"
+            class="px-4 py-2 rounded-full bg-studioAccent text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+          >
+            Copy Code
+          </button>
+
+          <button
+            id="downloadCodeBtn"
+            type="button"
+            class="px-4 py-2 rounded-full border border-charcoal/15 dark:border-white/20 text-xs font-semibold text-charcoal dark:text-neutral-100 hover:border-studioAccent transition-colors"
+          >
+            Download
+          </button>
+        </div>
+      </div>
+
+      <pre class="rounded-2xl bg-charcoal text-neutral-100 p-4 sm:p-5 overflow-x-auto text-xs font-mono leading-relaxed border border-white/10"><code id="exportCodeOutput"></code></pre>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+  ==================================================================== -->
+  <footer class="border-t border-charcoal/10 dark:border-white/10 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted dark:text-neutral-400">
+      <p>
+        <strong class="text-charcoal dark:text-white font-semibold">ChromaLab°</strong> &mdash; Client-side WCAG 2.1 Contrast &amp; Design Token Studio.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="../../index.html" class="font-semibold text-studioAccent dark:text-indigo-400 hover:underline underline-offset-4">
+          &larr; Back to Portfolio Gallery
+        </a>
+        <a href="README.md" class="hover:text-charcoal dark:hover:text-white transition-colors">Project README</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Live Toast Region -->
+  <div
+    id="liveToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 px-4 py-2.5 rounded-full bg-charcoal dark:bg-white text-white dark:text-charcoal text-xs font-semibold shadow-xl"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =================================================================
+      // 1. STATE & PRESETS
+      // =================================================================
+      const PRESETS = [
+        { name: 'Swiss Studio', surface: '#FAF9F6', ink: '#111110', primary: '#4F46E5', accent: '#10B981' },
+        { name: 'Editorial Plum', surface: '#FCF8FA', ink: '#1A1118', primary: '#5B21B6', accent: '#D97706' },
+        { name: 'Botanical Paper', surface: '#F4F7F2', ink: '#132217', primary: '#1E6B2F', accent: '#0284C7' },
+        { name: 'Midnight Slate', surface: '#0F172A', ink: '#F8FAFC', primary: '#38BDF8', accent: '#F472B6' },
+        { name: 'Warm Terracotta', surface: '#FDF7F2', ink: '#261710', primary: '#C2410C', accent: '#0D9488' }
+      ];
+
+      const TOKEN_META = [
+        { key: 'surface', label: 'Surface', hint: 'Page & card canvas' },
+        { key: 'ink', label: 'Ink', hint: 'Primary body typography' },
+        { key: 'primary', label: 'Primary', hint: 'Buttons & key brand focus' },
+        { key: 'accent', label: 'Accent', hint: 'Badges, highlights & status' }
+      ];
+
+      const state = {
+        palette: { ...PRESETS[0] },
+        rampSource: 'primary',
+        cvdMode: 'normal',
+        exportTab: 'css',
+        scrim: 55
+      };
+
+      const SAVED_KEY = 'chromalab-saved-palettes';
+
+      // =================================================================
+      // 2. COLOR & WCAG 2.1 LUMINANCE MATH
+      // =================================================================
+      function normalizeHex(val) {
+        if (!val) return null;
+        let hex = String(val).trim().replace(/^#/, '');
+        if (/^[0-9a-fA-F]{3}$/.test(hex)) {
+          hex = hex.split('').map((c) => c + c).join('');
+        }
+        if (/^[0-9a-fA-F]{6}$/.test(hex)) {
+          return '#' + hex.toUpperCase();
+        }
+        return null;
+      }
+
+      function hexToRgb(hex) {
+        const clean = normalizeHex(hex).slice(1);
+        const num = parseInt(clean, 16);
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function rgbToHex(r, g, b) {
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        return '#' + [clamp(r), clamp(g), clamp(b)]
+          .map((n) => n.toString(16).padStart(2, '0'))
+          .join('')
+          .toUpperCase();
+      }
+
+      function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+          }
+          h /= 6;
+        }
+        return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+      }
+
+      function hslToHex(h, s, l) {
+        h = ((h % 360) + 360) % 360;
+        s = Math.max(0, Math.min(100, s)) / 100;
+        l = Math.max(0, Math.min(100, l)) / 100;
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+      }
+
+      function relativeLuminance(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const linear = [r, g, b].map((c) => {
+          const s = c / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+      }
+
+      function contrastRatio(hexA, hexB) {
+        const lumA = relativeLuminance(hexA);
+        const lumB = relativeLuminance(hexB);
+        const bright = Math.max(lumA, lumB);
+        const dark = Math.min(lumA, lumB);
+        return (bright + 0.05) / (dark + 0.05);
+      }
+
+      function bestTextColor(bgHex) {
+        const whiteRatio = contrastRatio('#FFFFFF', bgHex);
+        const darkRatio = contrastRatio('#111110', bgHex);
+        return whiteRatio >= darkRatio
+          ? { hex: '#FFFFFF', ratio: whiteRatio, label: 'White (#FFFFFF)' }
+          : { hex: '#111110', ratio: darkRatio, label: 'Charcoal (#111110)' };
+      }
+
+      // Adjust lightness in HSL to reach target WCAG contrast against anchorHex
+      function tuneLightnessForContrast(fgHex, bgHex, targetRatio) {
+        const rgb = hexToRgb(fgHex);
+        const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+        const bgLum = relativeLuminance(bgHex);
+        const goDarker = bgLum > 0.179;
+        let low = goDarker ? 0 : hsl.l;
+        let high = goDarker ? hsl.l : 100;
+        let best = fgHex;
+
+        // If already passing, return closest passing value
+        if (contrastRatio(fgHex, bgHex) >= targetRatio) return fgHex;
+
+        for (let step = 0; step <= 100; step++) {
+          const testL = goDarker ? Math.max(0, hsl.l - step) : Math.min(100, hsl.l + step);
+          const candidate = hslToHex(hsl.h, hsl.s, testL);
+          if (contrastRatio(candidate, bgHex) >= targetRatio) {
+            best = candidate;
+            break;
+          }
+          best = candidate;
+        }
+        return best;
+      }
+
+      function generateScale(baseHex) {
+        const { r, g, b } = hexToRgb(baseHex);
+        const { h, s } = rgbToHsl(r, g, b);
+        const steps = [
+          { stop: 50, l: 97, sFactor: 0.72 },
+          { stop: 100, l: 93, sFactor: 0.8 },
+          { stop: 200, l: 86, sFactor: 0.86 },
+          { stop: 300, l: 75, sFactor: 0.92 },
+          { stop: 400, l: 62, sFactor: 0.97 },
+          { stop: 500, l: 50, sFactor: 1.0 },
+          { stop: 600, l: 41, sFactor: 1.0 },
+          { stop: 700, l: 32, sFactor: 0.96 },
+          { stop: 800, l: 23, sFactor: 0.92 },
+          { stop: 900, l: 15, sFactor: 0.88 },
+          { stop: 950, l: 9, sFactor: 0.84 }
+        ];
+        return steps.map((st) => ({
+          stop: st.stop,
+          hex: hslToHex(h, Math.min(100, Math.round(s * st.sFactor)), st.l)
+        }));
+      }
+
+      // =================================================================
+      // 3. HARMONY & URL / STORAGE HELPERS
+      // =================================================================
+      function generateHarmoniousPalette(mode) {
+        const baseHue = Math.floor(Math.random() * 360);
+        const isDarkSurface = document.documentElement.classList.contains('dark') && Math.random() > 0.55;
+        const primarySat = 62 + Math.floor(Math.random() * 26);
+        const primaryLight = isDarkSurface ? 60 : 44;
+        let accentHue = baseHue;
+
+        if (mode === 'complementary') accentHue = (baseHue + 180) % 360;
+        else if (mode === 'analogous') accentHue = (baseHue + 34) % 360;
+        else if (mode === 'triadic') accentHue = (baseHue + 120) % 360;
+        else if (mode === 'split') accentHue = (baseHue + 150) % 360;
+        else accentHue = baseHue;
+
+        const primary = hslToHex(baseHue, primarySat, primaryLight);
+        const accent = mode === 'monochrome'
+          ? hslToHex(baseHue, Math.max(25, primarySat - 24), isDarkSurface ? 72 : 34)
+          : hslToHex(accentHue, 68, isDarkSurface ? 62 : 42);
+
+        const surface = isDarkSurface
+          ? hslToHex(baseHue, 22, 9)
+          : hslToHex(baseHue, 28, 97);
+
+        let ink = isDarkSurface
+          ? hslToHex(baseHue, 18, 95)
+          : hslToHex(baseHue, 24, 11);
+        ink = tuneLightnessForContrast(ink, surface, 7.2);
+
+        state.palette = { surface, ink, primary, accent };
+        syncHashFromState();
+        renderAll();
+      }
+
+      function syncHashFromState() {
+        const { surface, ink, primary, accent } = state.palette;
+        const encoded = [surface, ink, primary, accent].map((h) => h.slice(1)).join('-');
+        try {
+          history.replaceState(null, '', '#palette=' + encoded);
+        } catch (e) {}
+      }
+
+      function loadPaletteFromHash() {
+        const m = window.location.hash.match(/palette=([0-9a-fA-F]{6})-([0-9a-fA-F]{6})-([0-9a-fA-F]{6})-([0-9a-fA-F]{6})/);
+        if (!m) return false;
+        state.palette = {
+          surface: '#' + m[1].toUpperCase(),
+          ink: '#' + m[2].toUpperCase(),
+          primary: '#' + m[3].toUpperCase(),
+          accent: '#' + m[4].toUpperCase()
+        };
+        return true;
+      }
+
+      // =================================================================
+      // 4. DOM REFERENCES & TOAST / CLIPBOARD
+      // =================================================================
+      const toastEl = document.getElementById('liveToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2100);
+      }
+
+      async function copyText(text, label) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(label + ' copied to clipboard');
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast(label + ' copied to clipboard'); }
+          catch (err) { showToast('Copy failed — please copy manually'); }
+          document.body.removeChild(ta);
+        }
+      }
+
+      // =================================================================
+      // 5. RENDERERS
+      // =================================================================
+      function renderPresets() {
+        const wrap = document.getElementById('presetChips');
+        wrap.innerHTML = PRESETS.map((p, idx) => `
+          <button
+            type="button"
+            data-preset-idx="${idx}"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-white/85 dark:bg-neutral-900 border border-charcoal/10 dark:border-white/15 hover:border-studioAccent text-charcoal dark:text-neutral-100 transition-colors"
+          >
+            <span class="flex -space-x-1" aria-hidden="true">
+              <span class="w-3 h-3 rounded-full border border-black/15" style="background:${p.surface}"></span>
+              <span class="w-3 h-3 rounded-full border border-black/15" style="background:${p.primary}"></span>
+              <span class="w-3 h-3 rounded-full border border-black/15" style="background:${p.accent}"></span>
+            </span>
+            <span>${p.name}</span>
+          </button>
+        `).join('');
+      }
+
+      function renderTokenEditors() {
+        const container = document.getElementById('tokenEditors');
+        container.innerHTML = TOKEN_META.map((meta) => {
+          const hex = state.palette[meta.key];
+          const { r, g, b } = hexToRgb(hex);
+          const hsl = rgbToHsl(r, g, b);
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/70 dark:bg-neutral-900/70 border border-charcoal/10 dark:border-white/10">
+              <div class="flex items-center gap-3 min-w-0">
+                <input
+                  type="color"
+                  aria-label="${meta.label} color picker"
+                  data-token-picker="${meta.key}"
+                  value="${hex}"
+                  class="swatch-picker w-11 h-11 rounded-xl shrink-0"
+                />
+                <div class="min-w-0">
+                  <label for="hex-${meta.key}" class="block text-sm font-semibold text-charcoal dark:text-white">${meta.label}</label>
+                  <p class="text-[11px] text-slateMuted dark:text-neutral-400 truncate">${meta.hint}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-end gap-1 shrink-0">
+                <input
+                  id="hex-${meta.key}"
+                  type="text"
+                  maxlength="7"
+                  data-token-hex="${meta.key}"
+                  value="${hex}"
+                  class="w-24 px-2.5 py-1 rounded-lg text-xs font-mono uppercase text-right bg-charcoal/5 dark:bg-white/10 border border-charcoal/10 dark:border-white/15 text-charcoal dark:text-white"
+                />
+                <span class="text-[10px] font-mono tabular-nums text-slateMuted dark:text-neutral-400">
+                  hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)
+                </span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function badgeMarkup(label, pass) {
+        const cls = pass
+          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25'
+          : 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/25';
+        const icon = pass ? 'PASS' : 'FAIL';
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono border ${cls}"><strong>${icon}</strong> ${label}</span>`;
+      }
+
+      function renderContrastDashboard() {
+        const { surface, ink, primary, accent } = state.palette;
+
+        // Card A: Ink on Surface
+        const inkRatio = contrastRatio(ink, surface);
+        document.getElementById('inkSurfaceRatio').textContent = inkRatio.toFixed(2) + ':1';
+        const sampleEl = document.getElementById('inkSurfaceSample');
+        sampleEl.style.backgroundColor = surface;
+        sampleEl.style.color = ink;
+
+        document.getElementById('inkSurfaceBadges').innerHTML = [
+          badgeMarkup('AA Normal (4.5)', inkRatio >= 4.5),
+          badgeMarkup('AA Large (3.0)', inkRatio >= 3.0),
+          badgeMarkup('AAA Normal (7.0)', inkRatio >= 7.0)
+        ].join('');
+
+        // Card B: Primary Button & Link on Surface
+        const bestBtnText = bestTextColor(primary);
+        const primarySurfaceRatio = contrastRatio(primary, surface);
+        document.getElementById('primaryRatio').textContent = bestBtnText.ratio.toFixed(2) + ':1';
+
+        const sampleWrap = document.getElementById('primarySampleWrap');
+        sampleWrap.style.backgroundColor = surface;
+        sampleWrap.style.color = ink;
+
+        const btnSample = document.getElementById('primaryBtnSample');
+        btnSample.style.backgroundColor = primary;
+        btnSample.style.color = bestBtnText.hex;
+
+        const linkSample = document.getElementById('primaryLinkSample');
+        linkSample.style.color = primary;
+
+        document.getElementById('primaryBestOnLabel').textContent =
+          `Button uses ${bestBtnText.label} · Link on surface: ${primarySurfaceRatio.toFixed(2)}:1`;
+
+        document.getElementById('primaryBadges').innerHTML = [
+          badgeMarkup('Btn AA (4.5)', bestBtnText.ratio >= 4.5),
+          badgeMarkup('Btn AAA (7.0)', bestBtnText.ratio >= 7.0),
+          badgeMarkup('Link AA (4.5)', primarySurfaceRatio >= 4.5)
+        ].join('');
+
+        // 4x4 Matrix
+        const keys = ['surface', 'ink', 'primary', 'accent'];
+        const labels = { surface: 'Surface', ink: 'Ink', primary: 'Primary', accent: 'Accent' };
+        document.getElementById('matrixHeaderRow').innerHTML =
+          '<th class="py-2 pr-3">Fg \\ Bg</th>' +
+          keys.map((k) => `<th class="py-2 px-2 text-center">${labels[k]}</th>`).join('');
+
+        document.getElementById('matrixBody').innerHTML = keys.map((fgKey) => {
+          const cells = keys.map((bgKey) => {
+            if (fgKey === bgKey) {
+              return '<td class="py-2.5 px-2 text-center text-[11px] font-mono text-slateMuted/50">&mdash;</td>';
+            }
+            const r = contrastRatio(state.palette[fgKey], state.palette[bgKey]);
+            let tier = 'Fail';
+            let pill = 'bg-rose-500/10 text-rose-700 dark:text-rose-300';
+            if (r >= 7.0) { tier = 'AAA'; pill = 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'; }
+            else if (r >= 4.5) { tier = 'AA'; pill = 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'; }
+            else if (r >= 3.0) { tier = 'AA Lg'; pill = 'bg-amber-500/15 text-amber-700 dark:text-amber-300'; }
+
+            return `
+              <td class="py-2 px-2 text-center">
+                <div class="inline-flex flex-col items-center px-2.5 py-1 rounded-xl ${pill}">
+                  <span class="text-xs font-mono font-semibold tabular-nums">${r.toFixed(2)}</span>
+                  <span class="text-[10px] font-mono uppercase">${tier}</span>
+                </div>
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr>
+              <th scope="row" class="py-2.5 pr-3 text-xs font-semibold text-charcoal dark:text-white">
+                <span class="inline-flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full border border-black/15" style="background:${state.palette[fgKey]}"></span>
+                  ${labels[fgKey]}
+                </span>
+              </th>
+              ${cells}
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderShadeScale() {
+        const baseHex = state.palette[state.rampSource];
+        const stops = generateScale(baseHex);
+        const grid = document.getElementById('shadeGrid');
+
+        grid.innerHTML = stops.map((item) => {
+          const textInfo = bestTextColor(item.hex);
+          return `
+            <button
+              type="button"
+              data-copy-hex="${item.hex}"
+              class="group text-left rounded-2xl p-3 border border-black/10 dark:border-white/10 transition-transform hover:-translate-y-0.5 flex flex-col justify-between min-h-[96px]"
+              style="background-color:${item.hex}; color:${textInfo.hex}"
+              title="Copy ${item.hex}"
+            >
+              <div class="flex items-center justify-between text-[11px] font-mono font-semibold">
+                <span>${item.stop}</span>
+                <span class="opacity-75 group-hover:opacity-100">Copy</span>
+              </div>
+              <div class="mt-4">
+                <div class="text-xs font-mono font-semibold tabular-nums">${item.hex}</div>
+                <div class="text-[10px] font-mono opacity-80 tabular-nums">${textInfo.ratio.toFixed(1)}:1</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.ramp-src-btn').forEach((btn) => {
+          const active = btn.dataset.rampSource === state.rampSource;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'ramp-src-btn px-3 py-1 rounded-full text-xs font-semibold bg-white dark:bg-neutral-800 text-charcoal dark:text-white shadow-sm'
+            : 'ramp-src-btn px-3 py-1 rounded-full text-xs font-semibold text-slateMuted dark:text-neutral-400 hover:text-charcoal dark:hover:text-white';
+        });
+      }
+
+      function renderPreview() {
+        const { surface, ink, primary, accent } = state.palette;
+        const canvas = document.getElementById('previewCanvas');
+        canvas.style.backgroundColor = surface;
+        canvas.style.color = ink;
+
+        canvas.classList.remove('cvd-protanopia', 'cvd-deuteranopia', 'cvd-tritanopia', 'cvd-achromatopsia');
+        if (state.cvdMode !== 'normal') {
+          canvas.classList.add('cvd-' + state.cvdMode);
+        }
+
+        const badge = document.getElementById('previewBadge');
+        badge.style.backgroundColor = accent + '22';
+        badge.style.color = tuneLightnessForContrast(accent, surface, 4.5);
+
+        const subCard = document.getElementById('previewSubCard');
+        subCard.style.borderColor = ink + '22';
+        subCard.style.backgroundColor = ink + '08';
+
+        const formCard = document.getElementById('previewFormCard');
+        formCard.style.borderColor = ink + '22';
+
+        const inputDemo = document.getElementById('previewInputDemo');
+        inputDemo.style.borderColor = ink + '33';
+        inputDemo.style.color = ink;
+
+        const btnPrimary = document.getElementById('previewPrimaryBtn');
+        btnPrimary.style.backgroundColor = primary;
+        btnPrimary.style.color = bestTextColor(primary).hex;
+
+        const btnAccent = document.getElementById('previewAccentBtn');
+        btnAccent.style.borderColor = accent;
+        btnAccent.style.color = tuneLightnessForContrast(accent, surface, 4.5);
+
+        const inkRatio = contrastRatio(ink, surface);
+        document.getElementById('previewCardMetric').textContent =
+          inkRatio >= 7 ? 'AAA (' + inkRatio.toFixed(1) + ':1)' :
+          inkRatio >= 4.5 ? 'AA (' + inkRatio.toFixed(1) + ':1)' :
+          'Needs Fix (' + inkRatio.toFixed(1) + ':1)';
+
+        // Photo Scrim
+        const scrimAlpha = state.scrim / 100;
+        const scrimLayer = document.getElementById('photoScrimLayer');
+        scrimLayer.style.background = `linear-gradient(to top, rgba(10,10,14,${Math.min(0.95, scrimAlpha + 0.15)}), rgba(10,10,14,${scrimAlpha}))`;
+        document.getElementById('scrimRatioBadge').textContent = `Scrim ${state.scrim}%`;
+        document.getElementById('scrimValueLabel').textContent = `${state.scrim}%`;
+
+        document.querySelectorAll('.cvd-btn').forEach((btn) => {
+          const active = btn.dataset.cvd === state.cvdMode;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-studioAccent text-white shadow-sm'
+            : 'cvd-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slateMuted dark:text-neutral-300 hover:text-charcoal dark:hover:text-white';
+        });
+      }
+
+      function buildExportCode() {
+        const { surface, ink, primary, accent } = state.palette;
+        const ramp = generateScale(primary);
+        if (state.exportTab === 'css') {
+          const rampLines = ramp.map((s) => `  --color-primary-${s.stop}: ${s.hex};`).join('\n');
+          return `:root {\n  --color-surface: ${surface};\n  --color-ink: ${ink};\n  --color-primary: ${primary};\n  --color-accent: ${accent};\n\n  /* Primary 50-950 Scale */\n${rampLines}\n}`;
+        }
+        if (state.exportTab === 'tailwind') {
+          const stops = ramp.map((s) => `          ${s.stop}: '${s.hex}'`).join(',\n');
+          return `// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n        surface: '${surface}',\n        ink: '${ink}',\n        accent: '${accent}',\n        primary: {\n          DEFAULT: '${primary}',\n${stops}\n        }\n      }\n    }\n  }\n};`;
+        }
+        const jsonObj = {
+          $schema: 'https://tr.designtokens.org/format/',
+          color: {
+            surface: { $value: surface, $type: 'color' },
+            ink: { $value: ink, $type: 'color' },
+            primary: { $value: primary, $type: 'color' },
+            accent: { $value: accent, $type: 'color' },
+            scale: Object.fromEntries(ramp.map((s) => [String(s.stop), { $value: s.hex, $type: 'color' }]))
+          }
+        };
+        return JSON.stringify(jsonObj, null, 2);
+      }
+
+      function renderExportPanel() {
+        document.getElementById('exportCodeOutput').textContent = buildExportCode();
+        document.querySelectorAll('.export-tab-btn').forEach((btn) => {
+          const active = btn.dataset.exportTab === state.exportTab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'export-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-neutral-800 text-charcoal dark:text-white shadow-sm'
+            : 'export-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-slateMuted dark:text-neutral-400 hover:text-charcoal dark:hover:text-white';
+        });
+      }
+
+      function getSavedPalettes() {
+        try {
+          const raw = localStorage.getItem(SAVED_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function renderSavedPalettes() {
+        const list = getSavedPalettes();
+        const wrap = document.getElementById('savedPalettesWrap');
+        const listEl = document.getElementById('savedPalettesList');
+        if (list.length === 0) {
+          wrap.classList.add('hidden');
+          listEl.innerHTML = '';
+          return;
+        }
+        wrap.classList.remove('hidden');
+        listEl.innerHTML = list.map((item, idx) => `
+          <div class="inline-flex items-center rounded-full bg-charcoal/5 dark:bg-white/10 border border-charcoal/10 dark:border-white/10 overflow-hidden">
+            <button
+              type="button"
+              data-load-saved="${idx}"
+              class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium text-charcoal dark:text-neutral-100 hover:bg-charcoal/5 dark:hover:bg-white/10"
+            >
+              <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background:${item.primary}"></span>
+              <span>${item.name.replace(/</g, '&lt;')}</span>
+            </button>
+            <button
+              type="button"
+              data-delete-saved="${idx}"
+              aria-label="Delete saved palette ${item.name.replace(/"/g, '')}"
+              class="px-2 py-1 text-xs text-slateMuted hover:text-rose-600"
+            >&times;</button>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        renderTokenEditors();
+        renderContrastDashboard();
+        renderShadeScale();
+        renderPreview();
+        renderExportPanel();
+      }
+
+      // =================================================================
+      // 6. EVENT WIRING
+      // =================================================================
+      const themeToggle = document.getElementById('themeToggle');
+      function syncThemeAria() {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      syncThemeAria();
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeAria();
+      });
+
+      document.getElementById('presetChips').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset-idx]');
+        if (!btn) return;
+        const p = PRESETS[Number(btn.dataset.presetIdx)];
+        if (!p) return;
+        state.palette = { surface: p.surface, ink: p.ink, primary: p.primary, accent: p.accent };
+        syncHashFromState();
+        renderAll();
+        showToast('Loaded preset: ' + p.name);
+      });
+
+      document.getElementById('tokenEditors').addEventListener('input', (e) => {
+        const pickerKey = e.target.dataset.tokenPicker;
+        if (pickerKey) {
+          state.palette[pickerKey] = e.target.value.toUpperCase();
+          const hexInput = document.getElementById('hex-' + pickerKey);
+          if (hexInput) hexInput.value = state.palette[pickerKey];
+          syncHashFromState();
+          renderContrastDashboard();
+          renderShadeScale();
+          renderPreview();
+          renderExportPanel();
+          return;
+        }
+        const hexKey = e.target.dataset.tokenHex;
+        if (hexKey) {
+          const valid = normalizeHex(e.target.value);
+          if (valid) {
+            state.palette[hexKey] = valid;
+            const picker = document.querySelector(`[data-token-picker="${hexKey}"]`);
+            if (picker) picker.value = valid;
+            syncHashFromState();
+            renderContrastDashboard();
+            renderShadeScale();
+            renderPreview();
+            renderExportPanel();
+          }
+        }
+      });
+
+      document.getElementById('swapSurfaceInkBtn').addEventListener('click', () => {
+        const prevSurface = state.palette.surface;
+        state.palette.surface = state.palette.ink;
+        state.palette.ink = prevSurface;
+        syncHashFromState();
+        renderAll();
+        showToast('Swapped Surface and Ink tokens');
+      });
+
+      document.addEventListener('click', (e) => {
+        const fixBtn = e.target.closest('[data-autofix]');
+        if (fixBtn) {
+          const mode = fixBtn.dataset.autofix;
+          if (mode === 'ink-aa') {
+            state.palette.ink = tuneLightnessForContrast(state.palette.ink, state.palette.surface, 4.55);
+            showToast('Ink tuned to pass WCAG AA (4.5:1)');
+          } else if (mode === 'ink-aaa') {
+            state.palette.ink = tuneLightnessForContrast(state.palette.ink, state.palette.surface, 7.05);
+            showToast('Ink tuned to pass WCAG AAA (7.0:1)');
+          } else if (mode === 'primary-btn') {
+            const targetText = bestTextColor(state.palette.primary).hex;
+            state.palette.primary = tuneLightnessForContrast(state.palette.primary, targetText, 4.55);
+            showToast('Primary tuned for accessible button contrast');
+          } else if (mode === 'primary-surface') {
+            state.palette.primary = tuneLightnessForContrast(state.palette.primary, state.palette.surface, 4.55);
+            showToast('Primary tuned for link legibility on surface');
+          }
+          syncHashFromState();
+          renderAll();
+          return;
+        }
+
+        const rampBtn = e.target.closest('[data-ramp-source]');
+        if (rampBtn) {
+          state.rampSource = rampBtn.dataset.rampSource;
+          renderShadeScale();
+          return;
+        }
+
+        const copyHexBtn = e.target.closest('[data-copy-hex]');
+        if (copyHexBtn) {
+          copyText(copyHexBtn.dataset.copyHex, copyHexBtn.dataset.copyHex);
+          return;
+        }
+
+        const cvdBtn = e.target.closest('[data-cvd]');
+        if (cvdBtn) {
+          state.cvdMode = cvdBtn.dataset.cvd;
+          renderPreview();
+          return;
+        }
+
+        const exportTabBtn = e.target.closest('[data-export-tab]');
+        if (exportTabBtn) {
+          state.exportTab = exportTabBtn.dataset.exportTab;
+          renderExportPanel();
+          return;
+        }
+
+        const loadBtn = e.target.closest('[data-load-saved]');
+        if (loadBtn) {
+          const list = getSavedPalettes();
+          const item = list[Number(loadBtn.dataset.loadSaved)];
+          if (item) {
+            state.palette = { surface: item.surface, ink: item.ink, primary: item.primary, accent: item.accent };
+            syncHashFromState();
+            renderAll();
+            showToast('Loaded saved palette: ' + item.name);
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest('[data-delete-saved]');
+        if (delBtn) {
+          const list = getSavedPalettes();
+          list.splice(Number(delBtn.dataset.deleteSaved), 1);
+          try { localStorage.setItem(SAVED_KEY, JSON.stringify(list)); } catch (err) {}
+          renderSavedPalettes();
+          showToast('Removed saved palette');
+        }
+      });
+
+      document.getElementById('scrimSlider').addEventListener('input', (e) => {
+        state.scrim = Number(e.target.value);
+        renderPreview();
+      });
+
+      document.getElementById('savePaletteForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('paletteNameInput');
+        const name = (input.value || '').trim() || ('Palette ' + state.palette.primary);
+        const list = getSavedPalettes();
+        list.unshift({ name, ...state.palette });
+        try { localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(0, 12))); } catch (err) {}
+        input.value = '';
+        renderSavedPalettes();
+        showToast('Saved "' + name + '"');
+      });
+
+      function triggerRandomize() {
+        const mode = document.getElementById('harmonySelect').value;
+        generateHarmoniousPalette(mode);
+        showToast('Generated ' + mode + ' palette');
+      }
+
+      document.getElementById('randomizeBtn').addEventListener('click', triggerRandomize);
+      document.getElementById('mobileRandomizeBtn').addEventListener('click', triggerRandomize);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          triggerRandomize();
+        }
+      });
+
+      document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+        syncHashFromState();
+        copyText(window.location.href, 'Share URL');
+      });
+
+      document.getElementById('copyCodeBtn').addEventListener('click', () => {
+        copyText(buildExportCode(), state.exportTab.toUpperCase() + ' tokens');
+      });
+
+      document.getElementById('downloadCodeBtn').addEventListener('click', () => {
+        const extMap = { css: 'tokens.css', tailwind: 'tailwind.tokens.js', json: 'tokens.json' };
+        const blob = new Blob([buildExportCode()], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = extMap[state.exportTab] || 'tokens.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded ' + a.download);
+      });
+
+      // Init
+      loadPaletteFromHash();
+      renderPresets();
+      renderSavedPalettes();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
